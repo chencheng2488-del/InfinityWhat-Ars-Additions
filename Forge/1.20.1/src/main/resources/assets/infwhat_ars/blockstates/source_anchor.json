@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "enabled=true": { "model": "infwhat_ars:block/source_anchor" },
+    "enabled=false": { "model": "infwhat_ars:block/source_anchor" }
+  }
+}

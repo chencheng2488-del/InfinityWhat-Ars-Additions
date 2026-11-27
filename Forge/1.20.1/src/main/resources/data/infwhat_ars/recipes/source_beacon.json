@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GJG",
+    " S "
+  ],
+  "key": {
+    "G": {
+      "item": "ars_nouveau:gilded_sourcestone_large_bricks"
+    },
+    "J": {
+      "item": "ars_nouveau:source_jar"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    }
+  },
+  "result": {
+    "item": "infwhat_ars:source_beacon"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "infwhat_ars:block/source_beacon_base",
+    "base": "infwhat_ars:block/source_beacon_base",
+    "body": "infwhat_ars:block/source_beacon_body",
+    "gold": "infwhat_ars:block/source_beacon_gold",
+    "crystal": "infwhat_ars:block/source_beacon_crystal",
+    "top": "infwhat_ars:block/source_beacon_top"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "down": { "texture": "#base" },
+        "up": { "texture": "#base" },
+        "north": { "texture": "#base" },
+        "south": { "texture": "#base" },
+        "west": { "texture": "#base" },
+        "east": { "texture": "#base" }
+      }
+    },
+    {
+      "name": "gold_step",
+      "from": [2, 2, 2],
+      "to": [14, 4, 14],
+      "faces": {
+        "down": { "texture": "#gold" },
+        "up": { "texture": "#top" },
+        "north": { "texture": "#gold" },
+        "south": { "texture": "#gold" },
+        "west": { "texture": "#gold" },
+        "east": { "texture": "#gold" }
+      }
+    },
+    {
+      "name": "body",
+      "from": [5, 4, 5],
+      "to": [11, 12, 11],
+      "faces": {
+        "down": { "texture": "#body" },
+        "up": { "texture": "#body" },
+        "north": { "texture": "#body" },
+        "south": { "texture": "#body" },
+        "west": { "texture": "#body" },
+        "east": { "texture": "#body" }
+      }
+    },
+    {
+      "name": "fin_nw",
+      "from": [3, 4, 3],
+      "to": [5, 11, 5],
+      "faces": {
+        "down": { "texture": "#body" },
+        "up": { "texture": "#gold" },
+        "north": { "texture": "#body" },
+        "south": { "texture": "#body" },
+        "west": { "texture": "#body" },
+        "east": { "texture": "#body" }
+      }
+    },
+    {
+      "name": "fin_ne",
+      "from": [11, 4, 3],
+      "to": [13, 11, 5],
+      "faces": {
+        "down": { "texture": "#body" },
+        "up": { "texture": "#gold" },
+        "north": { "texture": "#body" },
+        "south": { "texture": "#body" },
+        "west": { "texture": "#body" },
+        "east": { "texture": "#body" }
+      }
+    },
+    {
+      "name": "fin_sw",
+      "from": [3, 4, 11],
+      "to": [5, 11, 13],
+      "faces": {
+        "down": { "texture": "#body" },
+        "up": { "texture": "#gold" },
+        "north": { "texture": "#body" },
+        "south": { "texture": "#body" },
+        "west": { "texture": "#body" },
+        "east": { "texture": "#body" }
+      }
+    },
+    {
+      "name": "fin_se",
+      "from": [11, 4, 11],
+      "to": [13, 11, 13],
+      "faces": {
+        "down": { "texture": "#body" },
+        "up": { "texture": "#gold" },
+        "north": { "texture": "#body" },
+        "south": { "texture": "#body" },
+        "west": { "texture": "#body" },
+        "east": { "texture": "#body" }
+      }
+    },
+    {
+      "name": "collar",
+      "from": [4, 12, 4],
+      "to": [12, 14, 12],
+      "faces": {
+        "down": { "texture": "#gold" },
+        "up": { "texture": "#gold" },
+        "north": { "texture": "#gold" },
+        "south": { "texture": "#gold" },
+        "west": { "texture": "#gold" },
+        "east": { "texture": "#gold" }
+      }
+    },
+    {
+      "name": "crystal",
+      "from": [6, 14, 6],
+      "to": [10, 16, 10],
+      "faces": {
+        "down": { "texture": "#crystal" },
+        "up": { "texture": "#crystal" },
+        "north": { "texture": "#crystal" },
+        "south": { "texture": "#crystal" },
+        "west": { "texture": "#crystal" },
+        "east": { "texture": "#crystal" }
+      }
+    }
+  ]
+}

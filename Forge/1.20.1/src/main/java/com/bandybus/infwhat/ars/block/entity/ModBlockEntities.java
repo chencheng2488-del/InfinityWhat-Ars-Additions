@@ -1,0 +1,43 @@
+package com.bandybus.infwhat.ars.block.entity;
+
+import com.bandybus.infwhat.ars.InfinityWhatArs;
+import com.bandybus.infwhat.ars.block.ModBlocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/** Block-entity registration for the Ars Nouveau addition. */
+public final class ModBlockEntities {
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, InfinityWhatArs.MOD_ID);
+
+    public static final RegistryObject<BlockEntityType<SourceWellTile>> SOURCE_WELL =
+            BLOCK_ENTITIES.register("source_well", () -> BlockEntityType.Builder.of(
+                    SourceWellTile::new, ModBlocks.SOURCE_WELL.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<SourceBeaconTile>> SOURCE_BEACON =
+            BLOCK_ENTITIES.register("source_beacon", () -> BlockEntityType.Builder.of(
+                    SourceBeaconTile::new, ModBlocks.SOURCE_BEACON.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<SourceAnchorTile>> SOURCE_ANCHOR =
+            BLOCK_ENTITIES.register("source_anchor", () -> BlockEntityType.Builder.of(
+                    SourceAnchorTile::new, ModBlocks.SOURCE_ANCHOR.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<BetterRitualBrazierTile>> BETTER_RITUAL_BRAZIER =
+            BLOCK_ENTITIES.register("better_ritual_brazier", () -> BlockEntityType.Builder.of(
+                    BetterRitualBrazierTile::new, ModBlocks.BETTER_RITUAL_BRAZIER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<ArcaneAcceleratorTile>> ARCANE_ACCELERATOR =
+            BLOCK_ENTITIES.register("arcane_accelerator", () -> BlockEntityType.Builder.of(
+                    ArcaneAcceleratorTile::new, ModBlocks.ARCANE_ACCELERATOR.get()).build(null));
+
+    private ModBlockEntities() {
+    }
+
+    public static void register(IEventBus eventBus) {
+        BLOCK_ENTITIES.register(eventBus);
+    }
+}

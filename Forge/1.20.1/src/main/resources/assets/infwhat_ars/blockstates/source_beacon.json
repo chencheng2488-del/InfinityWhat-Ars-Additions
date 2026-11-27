@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "enabled=true": { "model": "infwhat_ars:block/source_beacon" },
+    "enabled=false": { "model": "infwhat_ars:block/source_beacon_off" }
+  }
+}

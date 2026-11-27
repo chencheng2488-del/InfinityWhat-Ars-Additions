@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GSG",
+    "SBS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "B": {
+      "item": "ars_nouveau:ritual_brazier"
+    }
+  },
+  "result": {
+    "item": "infwhat_ars:better_ritual_brazier"
+  }
+}

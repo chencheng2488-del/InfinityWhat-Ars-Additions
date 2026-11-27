@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "infwhat_ars:block/better_ritual_brazier" },
+    "lit=true": { "model": "infwhat_ars:block/better_ritual_brazier" }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GSG",
+    " J ",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "ars_nouveau:sourcestone"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "J": {
+      "item": "ars_nouveau:source_jar"
+    }
+  },
+  "result": {
+    "item": "infwhat_ars:source_anchor"
+  }
+}

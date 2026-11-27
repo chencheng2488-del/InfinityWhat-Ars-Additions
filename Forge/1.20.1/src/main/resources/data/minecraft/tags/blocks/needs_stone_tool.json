@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "infwhat_ars:source_well",
+    "infwhat_ars:source_beacon",
+    "infwhat_ars:source_anchor",
+    "infwhat_ars:better_ritual_brazier",
+    "infwhat_ars:arcane_accelerator"
+  ]
+}

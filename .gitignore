@@ -1,0 +1,25 @@
+# 本地工作区（多版本并列）通用忽略规则
+**/build/
+**/.gradle/
+**/out/
+**/bin/
+**/run/
+**/runs/
+**/run-data/
+**/logs/
+**/repo/
+**/libs/
+**/.idea/
+**/.vscode/
+**/.settings/
+**/.metadata/
+**/.eclipse/
+**/.classpath
+**/.project
+**/*.iml
+**/*.ipr
+**/*.iws
+**/*.launch
+**/*.log
+**/hs_err_pid*
+**/*.hprof

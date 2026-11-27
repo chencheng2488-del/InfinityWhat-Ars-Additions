@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GSG",
+    "SMS",
+    "GSG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "M": {
+      "item": "ars_nouveau:magebloom"
+    }
+  },
+  "result": {
+    "item": "infwhat_ars:arcane_accelerator"
+  }
+}
