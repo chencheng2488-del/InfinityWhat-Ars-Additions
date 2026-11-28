@@ -10,10 +10,16 @@ import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.device.SourceDeviceHost;
 import com.bandybus.infwhat.ars.device.SourceDeviceState;
 import com.bandybus.infwhat.ars.device.SourceLinkEntry;
+import com.bandybus.infwhat.ars.familiar.FamiliarPactColors;
 import com.bandybus.infwhat.ars.item.ModItems;
+import com.hollingsworth.arsnouveau.api.event.FamiliarSummonEvent;
 import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
+import com.hollingsworth.arsnouveau.api.familiar.IFamiliar;
 import com.hollingsworth.arsnouveau.api.registry.FamiliarRegistry;
+import com.hollingsworth.arsnouveau.client.particle.ParticleUtil;
+import com.hollingsworth.arsnouveau.common.capability.FamiliarData;
 import com.hollingsworth.arsnouveau.common.capability.IPlayerCap;
+import com.hollingsworth.arsnouveau.common.entity.familiar.FamiliarEntity;
 import com.hollingsworth.arsnouveau.common.network.Networking;
 import com.hollingsworth.arsnouveau.common.network.PacketSyncPlayerCap;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
@@ -24,9 +30,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkEvent;
@@ -584,17 +592,21 @@ public final class ModNetwork {
 
     public static final class SelectFamiliar {
         private final ResourceLocation familiarId;
+        private final String color;
 
-        public SelectFamiliar(ResourceLocation familiarId) {
+        public SelectFamiliar(ResourceLocation familiarId, @Nullable String color) {
             this.familiarId = familiarId;
+            this.color = color == null ? "" : color;
         }
 
         public SelectFamiliar(FriendlyByteBuf buffer) {
             this.familiarId = buffer.readResourceLocation();
+            this.color = buffer.readUtf(32);
         }
 
         public void encode(FriendlyByteBuf buffer) {
             buffer.writeResourceLocation(familiarId);
+            buffer.writeUtf(color, 32);
         }
 
         public static void handle(SelectFamiliar message, Supplier<NetworkEvent.Context> supplier) {
@@ -611,7 +623,8 @@ public final class ModNetwork {
                 return;
             }
             AbstractFamiliarHolder holder = FamiliarRegistry.getFamiliarHolderMap().get(message.familiarId);
-            if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)) {
+            if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)
+                    || !FamiliarPactColors.allows(message.familiarId, message.color)) {
                 player.displayClientMessage(
                         Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
                 context.setPacketHandled(true);
@@ -627,24 +640,54 @@ public final class ModNetwork {
                 context.setPacketHandled(true);
                 return;
             }
-            if (cap.ownsFamiliar(holder)) {
+
+            // Unlock first when needed; then summon the newly-created familiar data.
+            if (!cap.ownsFamiliar(holder) && !cap.unlockFamiliar(holder)) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.owned"), true);
+                        Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
                 context.setPacketHandled(true);
                 return;
             }
-            if (cap.unlockFamiliar(holder)) {
-                if (ArsAdditionConfig.consumeFamiliarPact() && !player.getAbilities().instabuild) {
-                    ItemStack stack = player.getItemInHand(hand);
-                    stack.shrink(1);
-                }
-                Networking.INSTANCE.send(
-                        PacketDistributor.PLAYER.with(() -> player),
-                        new PacketSyncPlayerCap(cap.serializeNBT()));
+            FamiliarData data = cap.getFamiliarData(message.familiarId);
+            if (data == null) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.unlocked",
-                                holder.getLangName()), true);
+                        Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
+                context.setPacketHandled(true);
+                return;
             }
+
+            ServerLevel level = (ServerLevel) player.level();
+            IFamiliar familiar = data.getEntity(level);
+            Entity entity = familiar.getThisEntity();
+            if (!message.color.isEmpty() && entity instanceof FamiliarEntity familiarEntity) {
+                familiarEntity.setColor(message.color);
+            }
+            familiar.setOwnerID(player.getUUID());
+            entity.setPos(player.getX(), player.getY(), player.getZ());
+
+            FamiliarSummonEvent summonEvent = new FamiliarSummonEvent(entity, player);
+            MinecraftForge.EVENT_BUS.post(summonEvent);
+            if (summonEvent.isCanceled()) {
+                player.displayClientMessage(
+                        Component.translatable("message.infwhat_ars.familiar_pact.summon_failed"), true);
+                context.setPacketHandled(true);
+                return;
+            }
+
+            level.addFreshEntity(entity);
+            ParticleUtil.spawnPoof(level, entity.blockPosition());
+            cap.setLastSummonedFamiliar(message.familiarId);
+            Networking.INSTANCE.send(
+                    PacketDistributor.PLAYER.with(() -> player),
+                    new PacketSyncPlayerCap(cap.serializeNBT()));
+
+            if (ArsAdditionConfig.consumeFamiliarPact() && !player.getAbilities().instabuild) {
+                ItemStack stack = player.getItemInHand(hand);
+                stack.shrink(1);
+            }
+            player.displayClientMessage(
+                    Component.translatable("message.infwhat_ars.familiar_pact.summoned",
+                            holder.getLangName()), true);
             context.setPacketHandled(true);
         }
 

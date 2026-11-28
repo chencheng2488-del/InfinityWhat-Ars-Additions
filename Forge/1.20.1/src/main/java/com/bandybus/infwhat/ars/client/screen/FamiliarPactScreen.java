@@ -1,10 +1,11 @@
 package com.bandybus.infwhat.ars.client.screen;
 
-import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
+import com.bandybus.infwhat.ars.familiar.FamiliarPactColors;
 import com.bandybus.infwhat.ars.network.ModNetwork;
 import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
 import com.hollingsworth.arsnouveau.api.familiar.IFamiliar;
 import com.hollingsworth.arsnouveau.api.registry.FamiliarRegistry;
+import com.hollingsworth.arsnouveau.common.entity.familiar.FamiliarEntity;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -28,16 +29,18 @@ import java.util.List;
 public final class FamiliarPactScreen extends Screen {
 
     private static final int PANEL_W = 300;
-    private static final int PANEL_H = 220;
+    private static final int PANEL_H = 240;
     private static final int LIST_TOP = 42;
     private static final int ROW_H = 36;
-    private static final int VISIBLE_ROWS = 4;
+    private static final int VISIBLE_ROWS = 3;
+    private static final int COLOR_Y = 158;
 
     private final List<Entry> entries = new ArrayList<>();
     private int left;
     private int top;
     private int selected = -1;
     private int scroll;
+    private String selectedColor = "";
     private Button confirmButton;
     private Button cancelButton;
 
@@ -136,6 +139,7 @@ public final class FamiliarPactScreen extends Screen {
                             this.scroll + 1, Math.max(1, this.entries.size() - VISIBLE_ROWS + 1)),
                     this.left + PANEL_W - 74, this.top + LIST_TOP - 12, 0xFF9A8A70, false);
         }
+        renderColors(graphics, mouseX, mouseY);
         this.confirmButton.active = this.selected >= 0;
         this.cancelButton.active = true;
         super.render(graphics, mouseX, mouseY, partialTick);
@@ -152,8 +156,23 @@ public final class FamiliarPactScreen extends Screen {
                 int rowY = this.top + LIST_TOP + (index - first) * ROW_H;
                 if (mouseX >= rowX && mouseX < rowX + rowW
                         && mouseY >= rowY && mouseY < rowY + ROW_H - 2) {
-                    this.selected = index;
+                    select(index);
                     return true;
+                }
+            }
+            if (this.selected >= 0 && this.selected < this.entries.size()) {
+                Entry entry = this.entries.get(this.selected);
+                List<String> colors = FamiliarPactColors.colorsFor(entry.holder.getRegistryName());
+                for (int i = 0; i < colors.size(); i++) {
+                    int x = this.left + 60 + i * 14;
+                    int y = this.top + COLOR_Y;
+                    if (mouseX >= x && mouseX < x + 11 && mouseY >= y && mouseY < y + 11) {
+                        this.selectedColor = colors.get(i);
+                        if (entry.entity instanceof FamiliarEntity familiar) {
+                            familiar.setColor(this.selectedColor);
+                        }
+                        return true;
+                    }
                 }
             }
         }
@@ -172,12 +191,60 @@ public final class FamiliarPactScreen extends Screen {
         return false;
     }
 
+    private void renderColors(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (this.selected < 0 || this.selected >= this.entries.size()) {
+            return;
+        }
+        Entry entry = this.entries.get(this.selected);
+        List<String> colors = FamiliarPactColors.colorsFor(entry.holder.getRegistryName());
+        if (colors.isEmpty()) {
+            graphics.drawString(this.font,
+                    Component.translatable("gui.infwhat_ars.familiar_pact.no_colors"),
+                    this.left + 12, this.top + COLOR_Y + 2, 0xFF8A7A64, false);
+            return;
+        }
+        graphics.drawString(this.font,
+                Component.translatable("gui.infwhat_ars.familiar_pact.color"),
+                this.left + 12, this.top + COLOR_Y + 2, 0xFFE8D6B0, false);
+        for (int i = 0; i < colors.size(); i++) {
+            String color = colors.get(i);
+            int x = this.left + 60 + i * 14;
+            int y = this.top + COLOR_Y;
+            graphics.fill(x, y, x + 11, y + 11, 0xFF201810);
+            graphics.fill(x + 1, y + 1, x + 10, y + 10, FamiliarPactColors.swatchColor(color));
+            if (color.equals(this.selectedColor)) {
+                graphics.renderOutline(x - 1, y - 1, 13, 13, 0xFFFFFFFF);
+            } else if (mouseX >= x && mouseX < x + 11 && mouseY >= y && mouseY < y + 11) {
+                graphics.renderOutline(x - 1, y - 1, 13, 13, 0xFFD6B05A);
+            }
+        }
+    }
+
+    private void select(int index) {
+        this.selected = index;
+        Entry entry = this.entries.get(index);
+        List<String> colors = FamiliarPactColors.colorsFor(entry.holder.getRegistryName());
+        this.selectedColor = "";
+        if (entry.entity instanceof FamiliarEntity familiar) {
+            String current = familiar.getColor();
+            if (colors.contains(current)) {
+                this.selectedColor = current;
+            }
+        }
+        if (this.selectedColor.isEmpty() && !colors.isEmpty()) {
+            this.selectedColor = colors.get(0);
+            if (entry.entity instanceof FamiliarEntity familiar) {
+                familiar.setColor(this.selectedColor);
+            }
+        }
+    }
+
     private void confirm() {
         if (this.selected < 0 || this.selected >= this.entries.size()) {
             return;
         }
         ResourceLocation id = this.entries.get(this.selected).holder.getRegistryName();
-        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SelectFamiliar(id));
+        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SelectFamiliar(id, this.selectedColor));
         this.onClose();
     }
 
