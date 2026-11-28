@@ -2,6 +2,7 @@ package com.bandybus.infwhat.ars.block.entity;
 
 import com.bandybus.infwhat.ars.block.SourceWellBlock;
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
+import com.bandybus.infwhat.ars.grid.TopolibSetup;
 import com.hollingsworth.arsnouveau.api.source.ISourceTile;
 import com.hollingsworth.arsnouveau.common.block.tile.CreativeSourceJarTile;
 import com.hollingsworth.arsnouveau.common.block.tile.SourceJarTile;
@@ -22,20 +23,28 @@ import java.util.List;
 /**
  * Block entity of the Source Well.
  *
- * <p>It extends Ars Nouveau's {@link SourceJarTile} on purpose: Ars' own {@code SourceUtil} scans
- * for source jars, so every machine (ritual brazier, enchanting apparatus, imbuement chamber,
- * turrets) can pull from the well without any special integration.
+ * <p><b>它是创造/无限源，有两套同时存在的出口：</b></p>
+ * <ol>
+ *   <li><b>网络（Topolib）</b>：节点声明 {@code CREATIVE} 规则，引擎每 tick 按速率把魔源
+ *       直接补进网络缓冲——对网络取之不尽，只有速率与缓冲容量限制；</li>
+ *   <li><b>对外（非 Topolib）</b>：它仍然继承 Ars 的 {@code SourceJarTile}，
+ *       {@link #getSource()} 永远报告有量、{@link #removeSource(int)} 不减少，
+ *       所以 Ars 自己的机器按 {@code ISourceTile} 读它时同样是无限源；
+ *       另外它仍会把每 tick 预算推给附近的魔源容器（与植物魔法附属的井同一种做法）。</li>
+ * </ol>
  *
- * <p>The well is a real buffer, not a fake infinite jar: it regenerates {@code rate} source per
- * tick up to the configured capacity, and machines consume that buffer normally. While disabled,
- * or while the configured rate is zero, the well reports no source at all. It also pushes its
- * regeneration budget into nearby source containers each tick so jars, relays and imbuement
- * chambers stay topped up.
+ * <p>速率只影响"每 tick 能走多少"，不影响总量。</p>
  */
 public class SourceWellTile extends SourceJarTile {
 
     private static final String TAG_TARGETS = "Targets";
     private static final int SCAN_INTERVAL = 20;
+
+    /**
+     * 对 Ars 机器报告的"可用量"。必须是有限值：外部代码会把它当 int 加总/比较，
+     * 用 {@link Integer#MAX_VALUE} 有溢出风险。它不会因为被抽取而减少。
+     */
+    private static final int CREATIVE_BUFFER = 1_000_000;
 
     private final SourceWellSettings settings = new SourceWellSettings();
     private final List<BlockPos> targets = new ArrayList<>();
@@ -49,25 +58,17 @@ public class SourceWellTile extends SourceJarTile {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
-        if (!state.getValue(SourceWellBlock.ENABLED)
-                || !ArsAdditionConfig.sourceWellEnabled()
-                || !ArsAdditionConfig.canOperate(serverLevel)
-                || well.effectiveRate() <= 0) {
+        boolean operational = well.isOperational();
+        // 先把速率/开关同步给引擎：网络那边按这个产出，关掉就立刻停
+        TopolibSetup.syncCreative(serverLevel, pos, well.effectiveRate(), operational);
+        if (!operational) {
             return;
         }
-        well.replenish();
         if (well.scanCooldown-- <= 0) {
             well.rescan(serverLevel);
             well.scanCooldown = SCAN_INTERVAL;
         }
         well.pushSource(serverLevel);
-    }
-
-    private void replenish() {
-        int space = getMaxSource() - super.getSource();
-        if (space > 0) {
-            super.addSource(Math.min(effectiveRate(), space));
-        }
     }
 
     public SourceWellSettings settings() {
@@ -151,7 +152,8 @@ public class SourceWellTile extends SourceJarTile {
     }
 
     private void pushSource(ServerLevel level) {
-        int budget = Math.min(effectiveRate(), super.getSource());
+        // 泉是无限的：预算只看速率，不看自己剩多少
+        int budget = Math.max(0, effectiveRate());
         for (BlockPos target : targets) {
             if (budget <= 0) {
                 return;
@@ -168,22 +170,39 @@ public class SourceWellTile extends SourceJarTile {
                 continue;
             }
             tile.addSource(amount);
-            super.removeSource(amount);
             budget -= amount;
         }
     }
 
+    /** 对 Ars 机器：永远报告有量（有限大值，避免外部 int 加总溢出）。 */
     @Override
     public int getSource() {
-        if (!isOperational()) {
-            return 0;
-        }
-        return super.getSource();
+        return isOperational() ? CREATIVE_BUFFER : 0;
     }
 
     @Override
     public int getMaxSource() {
-        return ArsAdditionConfig.sourceWellMax();
+        return CREATIVE_BUFFER;
+    }
+
+    /** 被抽取不会减少：这就是"对外也是无限源"的那一半。 */
+    @Override
+    public int removeSource(int amount) {
+        if (amount <= 0 || !isOperational()) {
+            return 0;
+        }
+        return Math.min(amount, CREATIVE_BUFFER);
+    }
+
+    /** 不接受回灌（它是源，不是汇）。 */
+    @Override
+    public int addSource(int amount) {
+        return 0;
+    }
+
+    @Override
+    public int setSource(int amount) {
+        return getSource();
     }
 
     @Override
@@ -224,6 +243,10 @@ public class SourceWellTile extends SourceJarTile {
         boolean enabled = !state.getValue(SourceWellBlock.ENABLED);
         if (level != null) {
             level.setBlock(worldPosition, state.setValue(SourceWellBlock.ENABLED, enabled), 3);
+        }
+        // 关闭/开启立刻同步给引擎，不等下一次 tick
+        if (level instanceof ServerLevel serverLevel) {
+            TopolibSetup.syncCreative(serverLevel, worldPosition, effectiveRate(), isOperational());
         }
         return enabled;
     }

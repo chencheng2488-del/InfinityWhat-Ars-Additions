@@ -70,6 +70,10 @@ public class ChannelLinkerItem extends Item {
 
         SourceNodeKind kind = SourceNetworkData.kindAt(serverLevel, pos);
         if (kind == null) {
+            com.bandybus.infwhat.ars.InfinityWhatArs.LOGGER.warn(
+                    "[topolib] linker: no node at {} (block={}, be={})", pos,
+                    serverLevel.getBlockState(pos).getBlock(),
+                    serverLevel.getBlockEntity(pos));
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.invalid"), true);
             return InteractionResult.CONSUME;
@@ -143,6 +147,10 @@ public class ChannelLinkerItem extends Item {
                     "message.infwhat_ars.linker.invalid_pair"), true);
             case SAME_NODE -> player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.same"), true);
+            case STRONG_LIMIT -> player.displayClientMessage(Component.translatable(
+                    "message.infwhat_ars.linker.strong_limit"), true);
+            case STRONG_MERGE -> player.displayClientMessage(Component.translatable(
+                    "message.infwhat_ars.linker.strong_merge"), true);
             case ALREADY -> {
                 clearSource(stack);
                 player.displayClientMessage(Component.translatable(

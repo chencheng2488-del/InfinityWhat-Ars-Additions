@@ -1,6 +1,7 @@
 package com.bandybus.infwhat.ars;
 
 import com.bandybus.infwhat.ars.block.ModBlocks;
+import com.bandybus.infwhat.ars.grid.TopolibSetup;
 import com.bandybus.infwhat.ars.block.entity.ModBlockEntities;
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.item.ModItems;
@@ -31,7 +32,12 @@ public class InfinityWhatArs {
         ModBlockEntities.register(modEventBus);
         ModMenus.register(modEventBus);
         ModNetwork.register();
+        // 魔源网络交给 Topolib：注册节点类型、规则、别名、方块绑定与容器适配器
+        TopolibSetup.register();
         ArsAdditionConfig.register(context);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+                (net.minecraftforge.event.RegisterCommandsEvent event) ->
+                        com.bandybus.infwhat.ars.command.ArsDebugCommand.register(event.getDispatcher()));
         LOGGER.info("Infinity What: Ars Nouveau Additions loaded");
     }
 }

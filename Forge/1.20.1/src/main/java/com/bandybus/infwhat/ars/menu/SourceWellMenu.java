@@ -18,6 +18,8 @@ public class SourceWellMenu extends AbstractContainerMenu {
     private final BlockPos pos;
 
     public static void open(ServerPlayer player, BlockPos pos) {
+        com.bandybus.infwhat.ars.InfinityWhatArs.LOGGER.info(
+                "[topolib] open well menu {}", pos);
         NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (windowId, inventory, p) -> new SourceWellMenu(windowId, inventory, pos),
                         Component.translatable("block.infwhat_ars.source_well")),

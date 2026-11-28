@@ -21,6 +21,8 @@ public class SourceEndpointMenu extends AbstractContainerMenu {
     private SourceDeviceState state;
 
     public static void open(ServerPlayer player, BlockPos pos, SourceDeviceKind kind) {
+        com.bandybus.infwhat.ars.InfinityWhatArs.LOGGER.info(
+                "[topolib] open endpoint menu {} kind={}", pos, kind);
         NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (windowId, inventory, p) -> new SourceEndpointMenu(windowId, inventory,
                                 pos, kind),

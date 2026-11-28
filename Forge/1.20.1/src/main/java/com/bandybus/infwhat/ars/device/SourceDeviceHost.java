@@ -10,6 +10,10 @@ public interface SourceDeviceHost {
 
     SourceDeviceSettings settings();
 
+    /** Called by the settings packets after they mutate {@link #settings()}. */
+    default void settingsChanged() {
+    }
+
     boolean isMasterEnabled();
 
     void setMasterEnabled(boolean enabled);

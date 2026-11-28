@@ -1,0 +1,96 @@
+package com.bandybus.infwhat.ars.command;
+
+import com.bandybus.infwhat.ars.device.SourceNodeKind;
+import com.bandybus.infwhat.ars.grid.SourceNetworkData;
+import com.bandybus.infwhat.ars.grid.TopolibSetup;
+import com.bandybus.topolib.api.NodePos;
+import com.bandybus.topolib.api.NodeType;
+import com.bandybus.topolib.api.TypeId;
+import com.bandybus.topolib.core.Network;
+import com.bandybus.topolib.core.Topology;
+import com.bandybus.topolib.forge.TopolibApi;
+import com.bandybus.topolib.forge.discovery.NodeBindings;
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntity;
+
+/**
+ * 诊断命令：回答"这个方块在库里到底算不算节点、绑定成了什么、引擎认不认"。
+ *
+ * <p>适配出问题时，这三个答案能把问题定位到"绑定表 / 类型注册 / 引擎状态"其中一层，
+ * 不用靠猜。</p>
+ */
+public final class ArsDebugCommand {
+
+    private ArsDebugCommand() {
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("infwhatars")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("debug")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(context -> debug(context.getSource(),
+                                        BlockPosArgument.getLoadedBlockPos(context, "pos")))))
+                .then(Commands.literal("info")
+                        .executes(context -> info(context.getSource()))));
+    }
+
+    private static int debug(CommandSourceStack source, BlockPos pos) {
+        ServerLevel level = source.getLevel();
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        TypeId binding = NodeBindings.resolve(level, pos);
+        SourceNodeKind kind = SourceNetworkData.kindAt(level, pos);
+        line(source, "pos=" + pos
+                + " block=" + level.getBlockState(pos).getBlock()
+                + " be=" + (blockEntity == null ? "null" : blockEntity.getClass().getSimpleName()));
+        line(source, "binding=" + binding + " kindAt=" + kind);
+
+        Topology topology = TopolibSetup.topology(level);
+        if (topology == null) {
+            line(source, "topology=not ready");
+            return 1;
+        }
+        NodePos node = TopolibSetup.nodePos(level, pos);
+        boolean registered = topology.isRegistered(node);
+        line(source, "node=" + node + " registered=" + registered);
+        if (registered) {
+            NodeType type = topology.typeAt(node);
+            Network network = topology.networkAt(node);
+            line(source, "type=" + (type == null ? "null" : type.id())
+                    + " network=" + (network == null ? "null" : network.id())
+                    + " buffer=" + (network == null ? 0L : network.buffer())
+                    + '/' + (network == null ? 0L : network.capacity()));
+            line(source, "settings=" + topology.settingsAt(node)
+                    + " links=" + topology.linksFrom(node).size());
+            line(source, "nodeBuffer=" + topology.nodeBuffer(node)
+                    + '/' + topology.nodeBufferCapacity(node)
+                    + " networkBuffer=" + (network == null ? 0L : network.buffer()));
+        }
+        line(source, "nodes=" + topology.nodeCount()
+                + " networks=" + topology.networks().size()
+                + " types=" + TopolibApi.nodeTypes().all().size());
+        return 1;
+    }
+
+    private static int info(CommandSourceStack source) {
+        Topology topology = TopolibSetup.topology(source.getLevel());
+        line(source, "types=" + TopolibApi.nodeTypes().all().size());
+        if (topology == null) {
+            line(source, "topology=not ready");
+            return 1;
+        }
+        line(source, "nodes=" + topology.nodeCount()
+                + " networks=" + topology.networks().size());
+        return 1;
+    }
+
+    private static void line(CommandSourceStack source, String text) {
+        source.sendSuccess(() -> Component.literal("[infwhat_ars] " + text), false);
+    }
+}

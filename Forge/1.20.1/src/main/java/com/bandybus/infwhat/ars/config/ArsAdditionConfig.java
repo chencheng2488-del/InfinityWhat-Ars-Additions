@@ -39,6 +39,7 @@ public final class ArsAdditionConfig {
         public final ForgeConfigSpec.IntValue maxPerChannel;
         public final ForgeConfigSpec.IntValue lossPercent;
         public final ForgeConfigSpec.BooleanValue allowCrossDimension;
+        public final ForgeConfigSpec.BooleanValue enforceUniqueStrongSource;
         public final ForgeConfigSpec.IntValue maxEndpoints;
         public final ForgeConfigSpec.IntValue wirelessRate;
         public final ForgeConfigSpec.BooleanValue enableOmniscientSpellbook;
@@ -94,7 +95,10 @@ public final class ArsAdditionConfig {
             this.lossPercent = builder
                     .comment("Percentage lost on each wireless deposit. 0 keeps every unit.")
                     .defineInRange("lossPercent", 0, 0, 100);
-            this.allowCrossDimension = builder
+            this.enforceUniqueStrongSource = builder
+                .comment("是否强制一个网络最多一个绝对强源（泉）。默认关闭，允许多个。")
+                .define("enforceUniqueStrongSource", false);
+        this.allowCrossDimension = builder
                     .comment("Allow one channel to link endpoints in different dimensions.")
                     .define("allowCrossDimension", false);
             this.maxEndpoints = builder
@@ -224,6 +228,10 @@ public final class ArsAdditionConfig {
 
     public static boolean allowCrossDimension() {
         return COMMON.allowCrossDimension.get();
+    }
+
+    public static boolean enforceUniqueStrongSource() {
+        return COMMON.enforceUniqueStrongSource.get();
     }
 
     public static int maxEndpoints() {

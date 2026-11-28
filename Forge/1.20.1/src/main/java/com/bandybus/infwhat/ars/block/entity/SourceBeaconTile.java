@@ -2,104 +2,35 @@ package com.bandybus.infwhat.ars.block.entity;
 
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.device.SourceDeviceState;
+import com.bandybus.infwhat.ars.device.SourceNodeKind;
 import com.bandybus.infwhat.ars.grid.SourceNetworkData;
-import com.bandybus.infwhat.ars.util.SourceTileHelper;
-import com.hollingsworth.arsnouveau.api.source.ISourceTile;
-import com.hollingsworth.arsnouveau.common.block.tile.CreativeSourceJarTile;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.List;
-
 /**
- * Moves source from linked containers into the network buffer.
+ * 魔源信标：把相连容器里的魔源收进网络缓冲。
  *
- * <p>A beacon never invents source: it only pulls what a linked storage block actually gives, and
- * it stops pulling when the network buffer is full.
+ * <p><b>搬运不在这里。</b>信标在 Topolib 里声明的是 {@code SINK_PULL + WIRELESS_TX} 规则，
+ * 引擎每 tick 按规则从入边邻居抽进网络缓冲。这个方块实体只做两件事：
+ * 把 GUI 设置同步给引擎、把引擎算出的缓冲/连接显示出来。</p>
  */
 public class SourceBeaconTile extends AbstractSourceEndpointTile {
-
-    private static final String TAG_BUFFER = "BufferedSource";
-    private static final int BUFFER = 100_000;
-
-    private int bufferedSource;
 
     public SourceBeaconTile(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SOURCE_BEACON.get(), pos, state);
     }
 
     @Override
-    protected com.bandybus.infwhat.ars.device.SourceNodeKind kind() {
-        return com.bandybus.infwhat.ars.device.SourceNodeKind.BEACON;
+    public SourceNodeKind kind() {
+        return SourceNodeKind.BEACON;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state,
                                   SourceBeaconTile beacon) {
-        if (!(level instanceof ServerLevel serverLevel)
-                || !beacon.canOperate(serverLevel)
-                || !beacon.isMasterEnabled()) {
-            return;
-        }
-        SourceNetworkData.get(serverLevel).validateLinks(serverLevel, pos);
-        beacon.tick(serverLevel);
-    }
-
-    private void tick(ServerLevel level) {
-        SourceNetworkData network = SourceNetworkData.get(level);
-        int capacity = ArsAdditionConfig.channelCapacity();
-
-        if (bufferedSource > 0) {
-            int keep = ArsAdditionConfig.applyLoss(bufferedSource);
-            int accepted = (int) network.deposit(level, worldPosition, keep, capacity);
-            if (accepted >= keep) {
-                bufferedSource = 0;
-                setChanged();
-            } else if (accepted > 0) {
-                bufferedSource -= accepted;
-                setChanged();
-            }
-        }
-        if (bufferedSource >= BUFFER) {
-            return;
-        }
-
-        int budget = effectiveRate();
-        if (budget <= 0) {
-            return;
-        }
-        List<BlockPos> sources = network.beaconInputs(level, worldPosition);
-        if (sources.isEmpty()) {
-            return;
-        }
-        int remaining = sources.size();
-        for (BlockPos target : sources) {
-            if (budget <= 0 || bufferedSource >= BUFFER) {
-                return;
-            }
-            ISourceTile tile = SourceTileHelper.find(level, target, null);
-            if (tile == null || tile instanceof CreativeSourceJarTile) {
-                continue;
-            }
-            int share = Math.max(1, budget / Math.max(1, remaining));
-            remaining--;
-            int space = BUFFER - bufferedSource;
-            int amount = Math.min(Math.min(share, space),
-                    Math.min(tile.getSource(), tile.getTransferRate()));
-            if (amount <= 0) {
-                continue;
-            }
-            int before = tile.getSource();
-            tile.removeSource(amount);
-            int removed = Math.min(amount, Math.max(0, before - tile.getSource()));
-            if (removed <= 0) {
-                continue;
-            }
-            bufferedSource += removed;
-            budget -= removed;
-            setChanged();
+        if (level instanceof ServerLevel serverLevel) {
+            beacon.syncSettings(serverLevel);
         }
     }
 
@@ -107,25 +38,9 @@ public class SourceBeaconTile extends AbstractSourceEndpointTile {
     public SourceDeviceState createState(ServerLevel level) {
         SourceNetworkData network = SourceNetworkData.get(level);
         return new SourceDeviceState(settings().rate(), effectiveRate(), isMasterEnabled(),
-                network.buffer(level, worldPosition), ArsAdditionConfig.channelCapacity(),
+                network.nodeBuffer(level, worldPosition), ArsAdditionConfig.channelCapacity(),
                 network.networkName(level, worldPosition),
                 reachX(), reachY(), reachZ(), offsetX(), offsetY(), offsetZ(), showRange(),
                 network.links(level, worldPosition));
-    }
-
-    public int bufferedSource() {
-        return bufferedSource;
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.putInt(TAG_BUFFER, bufferedSource);
-    }
-
-    @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        bufferedSource = Math.max(0, tag.getInt(TAG_BUFFER));
     }
 }

@@ -278,6 +278,7 @@ public final class ModNetwork {
                 if (blockEntity instanceof SourceDeviceHost host) {
                     host.settings().setRate(Math.max(0, message.rate));
                     blockEntity.setChanged();
+                    host.settingsChanged();
                     sendState(player, message.pos, host);
                 }
             }
@@ -339,6 +340,7 @@ public final class ModNetwork {
                             message.offsetX, message.offsetY, message.offsetZ);
                     host.settings().setShowRange(message.showRange);
                     blockEntity.setChanged();
+                    host.settingsChanged();
                     player.level().sendBlockUpdated(message.pos, blockEntity.getBlockState(),
                             blockEntity.getBlockState(), 3);
                     sendState(player, message.pos, host);
@@ -371,6 +373,7 @@ public final class ModNetwork {
                 if (blockEntity instanceof SourceDeviceHost host) {
                     host.settings().clearExcluded();
                     blockEntity.setChanged();
+                    host.settingsChanged();
                     sendState(player, message.pos, host);
                 }
             }

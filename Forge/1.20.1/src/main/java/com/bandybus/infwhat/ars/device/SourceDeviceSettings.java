@@ -103,6 +103,11 @@ public final class SourceDeviceSettings {
         excluded.clear();
     }
 
+    /** 只读副本：同步给 Topolib 的扫描排除表。 */
+    public java.util.Set<BlockPos> excludedTargets() {
+        return java.util.Collections.unmodifiableSet(new java.util.HashSet<>(excluded));
+    }
+
     private static int clampReach(int value) {
         return Math.max(0, Math.min(DeviceRanges.MAX_REACH, value));
     }

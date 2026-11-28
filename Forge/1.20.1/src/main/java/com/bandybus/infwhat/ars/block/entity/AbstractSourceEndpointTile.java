@@ -6,6 +6,8 @@ import com.bandybus.infwhat.ars.device.SourceDeviceHost;
 import com.bandybus.infwhat.ars.device.SourceDeviceSettings;
 import com.bandybus.infwhat.ars.device.SourceNodeKind;
 import com.bandybus.infwhat.ars.grid.SourceNetworkData;
+import com.bandybus.infwhat.ars.grid.TopolibSetup;
+import com.bandybus.topolib.api.NodeSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -18,7 +20,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -37,12 +41,14 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
     private final SourceDeviceSettings settings = new SourceDeviceSettings();
     private final List<BlockPos> clientLinks = new ArrayList<>();
     private final List<BlockPos> autoTargets = new ArrayList<>();
+    private final Set<BlockPos> syncedExcluded = new HashSet<>();
+    private boolean exclusionsInitialized;
 
     protected AbstractSourceEndpointTile(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
-    protected abstract SourceNodeKind kind();
+    public abstract SourceNodeKind kind();
 
     @Nullable
     public UUID getOwnerId() {
@@ -80,6 +86,10 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
                 && state.getValue(AbstractSourceEndpointBlock.ENABLED) != enabled) {
             level.setBlock(worldPosition,
                     state.setValue(AbstractSourceEndpointBlock.ENABLED, enabled), 3);
+            // 立刻同步给引擎，不等下一次 tick：关闭要马上生效
+            if (level instanceof ServerLevel serverLevel) {
+                syncSettings(serverLevel);
+            }
         }
     }
 
@@ -150,11 +160,79 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
                 ArsAdditionConfig.wirelessRate());
     }
 
+    /**
+     * 把方块上的设置同步给引擎，并刷新客户端看到的光束/自动目标。
+     *
+     * <p>这是旧版 tick 里"搬运/扫描"留下的唯一职责：方块仍然持有玩家可编辑的设置，
+     * 引擎持有结算与扫描。两者之间只有这一条同步。</p>
+     */
+    public void syncSettings(ServerLevel level) {
+        SourceNetworkData network = SourceNetworkData.get(level);
+        network.register(level, worldPosition, kind());
+        TopolibSetup.applySettings(level, worldPosition, buildEngineSettings(level));
+
+        if (kind() == SourceNodeKind.ANCHOR) {
+            Set<BlockPos> excluded = settings.excludedTargets();
+            if (!exclusionsInitialized || !excluded.equals(syncedExcluded)) {
+                TopolibSetup.replaceExclusions(level, worldPosition, excluded);
+                syncedExcluded.clear();
+                syncedExcluded.addAll(excluded);
+                exclusionsInitialized = true;
+            }
+        }
+        refreshClientTargets(level);
+    }
+
+    /** 由设置包调用：改完立即同步，不用等下一次 tick。 */
+    @Override
+    public void settingsChanged() {
+        if (level instanceof ServerLevel serverLevel) {
+            syncSettings(serverLevel);
+        }
+    }
+
+    private NodeSettings buildEngineSettings(ServerLevel level) {
+        int rate = Math.max(0, effectiveRate());
+        // 速率 0 在旧实现里是「停止搬运」，而库把 0 当「不限」——所以这里翻成「停用」，
+        // 否则玩家把速率调到 0 会变成全速。
+        boolean active = isMasterEnabled() && canOperate(level) && effectiveRate() > 0;
+        // 严格模型：端点自己的缓冲容量（容器不在端点上，缓冲必须显式给）
+        int bufferCapacity = Math.max(1, ArsAdditionConfig.channelCapacity());
+        if (kind() == SourceNodeKind.ANCHOR) {
+            return new NodeSettings(rate,
+                    Math.max(0, reachX()), Math.max(0, reachY()), Math.max(0, reachZ()),
+                    offsetX(), offsetY(), offsetZ(), showRange(), active, bufferCapacity);
+        }
+        return new NodeSettings(rate, 0, 0, 0, 0, 0, 0, false, active, bufferCapacity);
+    }
+
+    private void refreshClientTargets(ServerLevel level) {
+        SourceNetworkData network = SourceNetworkData.get(level);
+        List<BlockPos> links = network.neighborPositions(level, worldPosition);
+        List<BlockPos> current = network.autoTargets(level, worldPosition);
+        boolean changed = false;
+        if (!links.equals(clientLinks)) {
+            clientLinks.clear();
+            clientLinks.addAll(links);
+            changed = true;
+        }
+        if (!current.equals(autoTargets)) {
+            autoTargets.clear();
+            autoTargets.addAll(current);
+            changed = true;
+        }
+        if (!changed) {
+            return;
+        }
+        setChanged();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
     @Override
     public void onLoad() {
         super.onLoad();
         if (level instanceof ServerLevel serverLevel) {
-            SourceNetworkData.get(serverLevel).register(serverLevel, worldPosition, kind());
+            syncSettings(serverLevel);
         }
     }
 
@@ -166,7 +244,9 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
             tag.putUUID(TAG_OWNER, owner);
         }
         if (level instanceof ServerLevel serverLevel) {
-            SourceNetworkData.writeLinks(tag, serverLevel, worldPosition);
+            // 连线与自动目标都是引擎算出来的，方块只负责把它们打包给客户端。
+            // 这里用缓存而不是再查引擎：存档路径里访问图/容器容易把保存拖死。
+            SourceNetworkData.writeCachedLinks(tag, clientLinks);
         }
         SourceNetworkData.writePositions(tag, TAG_AUTO_TARGETS, autoTargets);
     }
