@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "infwhat_ars:upgrade_template_stronghold_library",
+    "infwhat_ars:upgrade_template_bastion_bridge",
+    "infwhat_ars:upgrade_template_bastion_hoglin_stable",
+    "infwhat_ars:upgrade_template_bastion_other",
+    "infwhat_ars:upgrade_template_bastion_treasure"
+  ]
+}
