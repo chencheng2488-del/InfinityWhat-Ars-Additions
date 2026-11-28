@@ -29,7 +29,7 @@ import java.util.List;
 public final class FamiliarPactScreen extends Screen {
 
     private static final int PANEL_W = 300;
-    private static final int PANEL_H = 240;
+    private static final int PANEL_H = 220;
     private static final int LIST_TOP = 42;
     private static final int ROW_H = 36;
     private static final int VISIBLE_ROWS = 3;
@@ -137,7 +137,7 @@ public final class FamiliarPactScreen extends Screen {
             graphics.drawString(this.font,
                     Component.translatable("gui.infwhat_ars.familiar_pact.scroll",
                             this.scroll + 1, Math.max(1, this.entries.size() - VISIBLE_ROWS + 1)),
-                    this.left + PANEL_W - 74, this.top + LIST_TOP - 12, 0xFF9A8A70, false);
+                    this.left + PANEL_W - 74, this.top + 8, 0xFF9A8A70, false);
         }
         renderColors(graphics, mouseX, mouseY);
         this.confirmButton.active = this.selected >= 0;
