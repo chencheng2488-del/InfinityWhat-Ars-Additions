@@ -99,5 +99,7 @@ public class RitualBrazierUpgradeItem extends Item {
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.infwhat_ars.ritual_brazier_upgrade.warning")
                 .withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("tooltip.infwhat_ars.ritual_brazier_upgrade.meme")
+                .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
     }
 }

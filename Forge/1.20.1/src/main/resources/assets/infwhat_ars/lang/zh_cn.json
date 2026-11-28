@@ -104,6 +104,7 @@
   "item.infwhat_ars.ritual_brazier_upgrade": "仪式火盆升级",
   "tooltip.infwhat_ars.ritual_brazier_upgrade": "右键原版仪式火盆，原地升级并保留正在进行的仪式。",
   "tooltip.infwhat_ars.ritual_brazier_upgrade.warning": "会保留仪式进度与内容，升级前建议备份存档。",
+  "tooltip.infwhat_ars.ritual_brazier_upgrade.meme": "我带坏了100个模组——吓哭十亿老玩家的某模板",
   "message.infwhat_ars.brazier.upgraded": "仪式火盆已升级",
   "message.infwhat_ars.brazier.already_upgraded": "这个火盆已经是强化火盆",
   "message.infwhat_ars.brazier.upgrade_invalid": "这个方块不能升级",

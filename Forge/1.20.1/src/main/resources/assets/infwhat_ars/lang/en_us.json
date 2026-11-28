@@ -102,6 +102,7 @@
   "item.infwhat_ars.ritual_brazier_upgrade": "Ritual Brazier Upgrade",
   "tooltip.infwhat_ars.ritual_brazier_upgrade": "Right-click a vanilla ritual brazier to upgrade it in place.",
   "tooltip.infwhat_ars.ritual_brazier_upgrade.warning": "Keeps the running ritual, progress and contents. Back up first.",
+  "tooltip.infwhat_ars.ritual_brazier_upgrade.meme": "I broke 100 mods — the template that scared a billion veterans",
   "message.infwhat_ars.brazier.upgraded": "Ritual brazier upgraded",
   "message.infwhat_ars.brazier.already_upgraded": "This brazier is already enhanced",
   "message.infwhat_ars.brazier.upgrade_invalid": "This block cannot be upgraded",
