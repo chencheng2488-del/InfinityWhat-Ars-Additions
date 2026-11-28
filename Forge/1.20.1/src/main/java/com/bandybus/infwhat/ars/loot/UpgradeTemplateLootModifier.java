@@ -6,7 +6,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
@@ -18,10 +17,10 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * 把原版锻造模板的掉落按 1:1 概率替换成升级模板。
+ * 在原版锻造模板之外独立追加升级模板。
  *
- * <p>只对 JSON 里指定了 loot_table_id 的表生效；原版模板不在掉落里时什么都不做。
- * 这样既不会额外多塞一份模板，也能让升级模板和原版模板保持同等稀有度。
+ * <p>原版模板仍按原概率出现，不会减少或替换；这里只负责在条件命中时额外塞一份。
+ * 每个目标表的独立概率写在该表的 loot_modifiers JSON 里。
  */
 public class UpgradeTemplateLootModifier extends LootModifier {
 
@@ -44,16 +43,10 @@ public class UpgradeTemplateLootModifier extends LootModifier {
 
     @Override
     protected @NotNull ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        for (int i = 0; i < generatedLoot.size(); i++) {
-            ItemStack stack = generatedLoot.get(i);
-            if (!stack.is(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)
-                    && !stack.is(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE)) {
-                continue;
-            }
-            // 1:1：原版模板和升级模板各占一半，箱子里仍然只出一份模板。
-            if (context.getRandom().nextBoolean()) {
-                generatedLoot.set(i, new ItemStack(ModItems.RITUAL_BRAZIER_UPGRADE.get(), stack.getCount()));
-            }
+        boolean alreadyPresent = generatedLoot.stream()
+                .anyMatch(stack -> stack.is(ModItems.RITUAL_BRAZIER_UPGRADE.get()));
+        if (!alreadyPresent) {
+            generatedLoot.add(new ItemStack(ModItems.RITUAL_BRAZIER_UPGRADE.get()));
         }
         return generatedLoot;
     }
