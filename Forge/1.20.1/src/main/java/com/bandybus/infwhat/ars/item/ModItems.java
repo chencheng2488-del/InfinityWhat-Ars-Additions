@@ -33,6 +33,12 @@ public final class ModItems {
                     .stacksTo(1)
                     .rarity(Rarity.RARE)));
 
+    public static final RegistryObject<Item> FAMILIAR_PACT = ITEMS.register(
+            "familiar_pact",
+            () -> new FamiliarPactItem(new Item.Properties()
+                    .stacksTo(16)
+                    .rarity(Rarity.RARE)));
+
     private ModItems() {
     }
 

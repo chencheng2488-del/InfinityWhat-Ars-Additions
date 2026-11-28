@@ -6,14 +6,25 @@ import com.bandybus.infwhat.ars.block.entity.ArcaneAcceleratorTile;
 import com.bandybus.infwhat.ars.block.entity.BetterRitualBrazierTile;
 import com.bandybus.infwhat.ars.block.entity.SourceWellTile;
 import com.bandybus.infwhat.ars.client.ClientStateReceiver;
+import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.device.SourceDeviceHost;
 import com.bandybus.infwhat.ars.device.SourceDeviceState;
 import com.bandybus.infwhat.ars.device.SourceLinkEntry;
+import com.bandybus.infwhat.ars.item.ModItems;
+import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
+import com.hollingsworth.arsnouveau.api.registry.FamiliarRegistry;
+import com.hollingsworth.arsnouveau.common.capability.IPlayerCap;
+import com.hollingsworth.arsnouveau.common.network.Networking;
+import com.hollingsworth.arsnouveau.common.network.PacketSyncPlayerCap;
+import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
@@ -92,6 +103,11 @@ public final class ModNetwork {
                 .encoder(SetAcceleratorSettings::encode)
                 .decoder(SetAcceleratorSettings::new)
                 .consumerMainThread(SetAcceleratorSettings::handle)
+                .add();
+        CHANNEL.messageBuilder(SelectFamiliar.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SelectFamiliar::encode)
+                .decoder(SelectFamiliar::new)
+                .consumerMainThread(SelectFamiliar::handle)
                 .add();
     }
 
@@ -563,6 +579,83 @@ public final class ModNetwork {
                 tile.applySettings(message.multiplier, message.enabled);
             }
             context.setPacketHandled(true);
+        }
+    }
+
+    public static final class SelectFamiliar {
+        private final ResourceLocation familiarId;
+
+        public SelectFamiliar(ResourceLocation familiarId) {
+            this.familiarId = familiarId;
+        }
+
+        public SelectFamiliar(FriendlyByteBuf buffer) {
+            this.familiarId = buffer.readResourceLocation();
+        }
+
+        public void encode(FriendlyByteBuf buffer) {
+            buffer.writeResourceLocation(familiarId);
+        }
+
+        public static void handle(SelectFamiliar message, Supplier<NetworkEvent.Context> supplier) {
+            NetworkEvent.Context context = supplier.get();
+            ServerPlayer player = context.getSender();
+            if (player == null) {
+                context.setPacketHandled(true);
+                return;
+            }
+            if (!ArsAdditionConfig.familiarPactEnabled()) {
+                player.displayClientMessage(
+                        Component.translatable("message.infwhat_ars.familiar_pact.disabled"), true);
+                context.setPacketHandled(true);
+                return;
+            }
+            AbstractFamiliarHolder holder = FamiliarRegistry.getFamiliarHolderMap().get(message.familiarId);
+            if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)) {
+                player.displayClientMessage(
+                        Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
+                context.setPacketHandled(true);
+                return;
+            }
+            InteractionHand hand = findPactHand(player);
+            if (hand == null) {
+                context.setPacketHandled(true);
+                return;
+            }
+            IPlayerCap cap = CapabilityRegistry.getPlayerDataCap(player).orElse(null);
+            if (cap == null) {
+                context.setPacketHandled(true);
+                return;
+            }
+            if (cap.ownsFamiliar(holder)) {
+                player.displayClientMessage(
+                        Component.translatable("message.infwhat_ars.familiar_pact.owned"), true);
+                context.setPacketHandled(true);
+                return;
+            }
+            if (cap.unlockFamiliar(holder)) {
+                if (ArsAdditionConfig.consumeFamiliarPact() && !player.getAbilities().instabuild) {
+                    ItemStack stack = player.getItemInHand(hand);
+                    stack.shrink(1);
+                }
+                Networking.INSTANCE.send(
+                        PacketDistributor.PLAYER.with(() -> player),
+                        new PacketSyncPlayerCap(cap.serializeNBT()));
+                player.displayClientMessage(
+                        Component.translatable("message.infwhat_ars.familiar_pact.unlocked",
+                                holder.getLangName()), true);
+            }
+            context.setPacketHandled(true);
+        }
+
+        private static @Nullable InteractionHand findPactHand(ServerPlayer player) {
+            if (player.getMainHandItem().is(ModItems.FAMILIAR_PACT.get())) {
+                return InteractionHand.MAIN_HAND;
+            }
+            if (player.getOffhandItem().is(ModItems.FAMILIAR_PACT.get())) {
+                return InteractionHand.OFF_HAND;
+            }
+            return null;
         }
     }
 }

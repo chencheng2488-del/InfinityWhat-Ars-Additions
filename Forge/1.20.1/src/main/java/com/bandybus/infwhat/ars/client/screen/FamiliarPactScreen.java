@@ -1,0 +1,193 @@
+package com.bandybus.infwhat.ars.client.screen;
+
+import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
+import com.bandybus.infwhat.ars.network.ModNetwork;
+import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
+import com.hollingsworth.arsnouveau.api.familiar.IFamiliar;
+import com.hollingsworth.arsnouveau.api.registry.FamiliarRegistry;
+import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Familiar selection screen. It lists every registered Ars familiar with a live entity preview,
+ * its display name and registry id, and only sends the unlock request after an explicit confirm.
+ */
+public final class FamiliarPactScreen extends Screen {
+
+    private static final int PANEL_W = 300;
+    private static final int PANEL_H = 220;
+    private static final int LIST_TOP = 42;
+    private static final int ROW_H = 36;
+    private static final int VISIBLE_ROWS = 4;
+
+    private final List<Entry> entries = new ArrayList<>();
+    private int left;
+    private int top;
+    private int selected = -1;
+    private int scroll;
+    private Button confirmButton;
+    private Button cancelButton;
+
+    public static void open() {
+        Minecraft.getInstance().setScreen(new FamiliarPactScreen());
+    }
+
+    private FamiliarPactScreen() {
+        super(Component.translatable("gui.infwhat_ars.familiar_pact.title"));
+        if (Minecraft.getInstance().level == null) {
+            return;
+        }
+        FamiliarRegistry.getFamiliarHolderMap().values().stream()
+                .sorted(Comparator.comparing(holder -> holder.getRegistryName().toString()))
+                .forEach(holder -> {
+                    try {
+                        IFamiliar familiar = holder.getSummonEntity(Minecraft.getInstance().level, new CompoundTag());
+                        if (familiar != null && familiar.getThisEntity() instanceof LivingEntity living) {
+                            living.setYRot(0.0F);
+                            living.setYBodyRot(0.0F);
+                            living.setYHeadRot(0.0F);
+                            living.setXRot(0.0F);
+                            entries.add(new Entry(holder, living));
+                        }
+                    } catch (RuntimeException ignored) {
+                        // A broken third-party familiar must not take the whole screen down.
+                    }
+                });
+    }
+
+    @Override
+    protected void init() {
+        this.left = (this.width - PANEL_W) / 2;
+        this.top = (this.height - PANEL_H) / 2;
+        this.confirmButton = this.addRenderableWidget(Button.builder(
+                        Component.translatable("gui.infwhat_ars.familiar_pact.confirm"),
+                        button -> confirm())
+                .bounds(this.left + PANEL_W / 2 - 85, this.top + PANEL_H - 30, 80, 20)
+                .build());
+        this.cancelButton = this.addRenderableWidget(Button.builder(
+                        Component.translatable("gui.infwhat_ars.familiar_pact.cancel"),
+                        button -> this.onClose())
+                .bounds(this.left + PANEL_W / 2 + 5, this.top + PANEL_H - 30, 80, 20)
+                .build());
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        this.renderBackground(graphics);
+        graphics.fill(this.left, this.top, this.left + PANEL_W, this.top + PANEL_H, 0xE0181020);
+        graphics.renderOutline(this.left, this.top, PANEL_W, PANEL_H, 0xFF8A6A3A);
+        graphics.drawCenteredString(this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
+        graphics.drawCenteredString(this.font,
+                Component.translatable("gui.infwhat_ars.familiar_pact.hint"),
+                this.width / 2, this.top + 24, 0xFF9A8A70);
+
+        int rowX = this.left + 10;
+        int rowW = PANEL_W - 20;
+        int first = Math.min(this.scroll, Math.max(0, this.entries.size() - VISIBLE_ROWS));
+        int last = Math.min(this.entries.size(), first + VISIBLE_ROWS);
+        for (int index = first; index < last; index++) {
+            Entry entry = this.entries.get(index);
+            int rowY = this.top + LIST_TOP + (index - first) * ROW_H;
+            boolean hovered = mouseX >= rowX && mouseX < rowX + rowW
+                    && mouseY >= rowY && mouseY < rowY + ROW_H - 2;
+            if (index == this.selected) {
+                graphics.fill(rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x803A2A12);
+                graphics.renderOutline(rowX, rowY, rowW, ROW_H - 2, 0xFFD6B05A);
+            } else if (hovered) {
+                graphics.fill(rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x403A2A12);
+            }
+
+            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
+                    rowX + 22, rowY + ROW_H - 5, 17,
+                    (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H - 5 - mouseY),
+                    entry.entity);
+
+            graphics.drawString(this.font, entry.holder.getLangName(),
+                    rowX + 48, rowY + 6, 0xFFF2E5C8, false);
+            graphics.drawString(this.font,
+                    Component.literal(entry.holder.getRegistryName().toString())
+                            .withStyle(ChatFormatting.GRAY),
+                    rowX + 48, rowY + 18, 0xFF8A7A64, false);
+
+            if (isUnlocked(entry.holder)) {
+                graphics.drawString(this.font,
+                        Component.translatable("gui.infwhat_ars.familiar_pact.owned")
+                                .withStyle(ChatFormatting.GREEN),
+                        rowX + rowW - 50, rowY + 12, 0xFF7FD08A, false);
+            }
+        }
+
+        if (this.entries.size() > VISIBLE_ROWS) {
+            graphics.drawString(this.font,
+                    Component.translatable("gui.infwhat_ars.familiar_pact.scroll",
+                            this.scroll + 1, Math.max(1, this.entries.size() - VISIBLE_ROWS + 1)),
+                    this.left + PANEL_W - 74, this.top + LIST_TOP - 12, 0xFF9A8A70, false);
+        }
+        this.confirmButton.active = this.selected >= 0;
+        this.cancelButton.active = true;
+        super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0) {
+            int rowX = this.left + 10;
+            int rowW = PANEL_W - 20;
+            int first = Math.min(this.scroll, Math.max(0, this.entries.size() - VISIBLE_ROWS));
+            int last = Math.min(this.entries.size(), first + VISIBLE_ROWS);
+            for (int index = first; index < last; index++) {
+                int rowY = this.top + LIST_TOP + (index - first) * ROW_H;
+                if (mouseX >= rowX && mouseX < rowX + rowW
+                        && mouseY >= rowY && mouseY < rowY + ROW_H - 2) {
+                    this.selected = index;
+                    return true;
+                }
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        int maxScroll = Math.max(0, this.entries.size() - VISIBLE_ROWS);
+        this.scroll = Math.max(0, Math.min(maxScroll, this.scroll - (int) Math.signum(delta)));
+        return true;
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+
+    private void confirm() {
+        if (this.selected < 0 || this.selected >= this.entries.size()) {
+            return;
+        }
+        ResourceLocation id = this.entries.get(this.selected).holder.getRegistryName();
+        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SelectFamiliar(id));
+        this.onClose();
+    }
+
+    private boolean isUnlocked(AbstractFamiliarHolder holder) {
+        return Minecraft.getInstance().player != null
+                && CapabilityRegistry.getPlayerDataCap(Minecraft.getInstance().player)
+                .map(cap -> cap.ownsFamiliar(holder))
+                .orElse(false);
+    }
+
+    private record Entry(AbstractFamiliarHolder holder, LivingEntity entity) {
+    }
+}

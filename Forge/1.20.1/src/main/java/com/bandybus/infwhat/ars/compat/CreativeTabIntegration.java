@@ -44,5 +44,7 @@ public final class CreativeTabIntegration {
                 CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         event.accept(new ItemStack(ModItems.MANA_RING.get()),
                 CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+        event.accept(new ItemStack(ModItems.FAMILIAR_PACT.get()),
+                CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 }

@@ -56,6 +56,9 @@ public final class ArsAdditionConfig {
         public final ForgeConfigSpec.IntValue arcaneAcceleratorRadius;
         public final ForgeConfigSpec.BooleanValue enableManaRing;
         public final ForgeConfigSpec.IntValue manaRingRegen;
+        public final ForgeConfigSpec.BooleanValue enableFamiliarPact;
+        public final ForgeConfigSpec.BooleanValue consumeFamiliarPact;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> allowedFamiliars;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> dimensionBlacklist;
 
         private Common(ForgeConfigSpec.Builder builder) {
@@ -178,6 +181,23 @@ public final class ArsAdditionConfig {
                     .defineInRange("regenPerTick", 100, 1, 10000);
             builder.pop();
 
+            builder.comment("Familiar Pact").push("familiar_pact");
+            this.enableFamiliarPact = builder
+                    .comment("Enable the Familiar Pact.",
+                            "Right-click opens a GUI listing every registered Ars familiar.",
+                            "Confirming a familiar unlocks it for the player; this is a strong",
+                            "progression skip, so it is opt-in.")
+                    .define("enable", false);
+            this.consumeFamiliarPact = builder
+                    .comment("Consume one Familiar Pact when it unlocks a new familiar.")
+                    .define("consumeOnUse", true);
+            this.allowedFamiliars = builder
+                    .comment("Familiar ids allowed by the pact. Empty means all registered familiars.",
+                            "Example: [\"ars_nouveau:starbuncle\", \"ars_nouveau:drygmy\"].")
+                    .defineList("allowedFamiliars", List.of(),
+                            obj -> obj instanceof String s && s.contains(":"));
+            builder.pop();
+
             builder.comment("Dimensions in which the addition must not operate.").push("dimensions");
             this.dimensionBlacklist = builder
                     .comment("Dimension ids, for example \"minecraft:the_nether\".")
@@ -296,6 +316,19 @@ public final class ArsAdditionConfig {
 
     public static int manaRingRegen() {
         return COMMON.manaRingRegen.get();
+    }
+
+    public static boolean familiarPactEnabled() {
+        return COMMON.enableFamiliarPact.get();
+    }
+
+    public static boolean consumeFamiliarPact() {
+        return COMMON.consumeFamiliarPact.get();
+    }
+
+    public static boolean familiarPactAllowed(ResourceLocation familiarId) {
+        List<? extends String> allowed = COMMON.allowedFamiliars.get();
+        return allowed.isEmpty() || allowed.contains(familiarId.toString());
     }
 
     /** Runtime gate for the Arcane Accelerator. */

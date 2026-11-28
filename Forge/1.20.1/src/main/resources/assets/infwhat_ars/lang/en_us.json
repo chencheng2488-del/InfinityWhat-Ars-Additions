@@ -118,5 +118,20 @@
   "tooltip.infwhat_ars.mana_ring.hint": "Only affects spell mana, not source machines.",
   "tooltip.infwhat_ars.mana_ring.enabled": "Enabled in the server config.",
   "tooltip.infwhat_ars.mana_ring.disabled": "Disabled in the server config.",
-  "tooltip.infwhat_ars.mana_ring.rate": "Restore: %s per tick"
+  "tooltip.infwhat_ars.mana_ring.rate": "Restore: %s per tick",
+  "item.infwhat_ars.familiar_pact": "Familiar Pact",
+  "tooltip.infwhat_ars.familiar_pact": "Right-click to choose and confirm a familiar to unlock.",
+  "tooltip.infwhat_ars.familiar_pact.hint": "Servers may disable this; a successful unlock consumes one pact.",
+  "tooltip.infwhat_ars.familiar_pact.enabled": "Enabled in the server config.",
+  "tooltip.infwhat_ars.familiar_pact.disabled": "Disabled in the server config.",
+  "gui.infwhat_ars.familiar_pact.title": "Familiar Pact",
+  "gui.infwhat_ars.familiar_pact.hint": "Select a familiar, then confirm; unlocks only, does not summon",
+  "gui.infwhat_ars.familiar_pact.confirm": "Confirm",
+  "gui.infwhat_ars.familiar_pact.cancel": "Cancel",
+  "gui.infwhat_ars.familiar_pact.owned": "Unlocked",
+  "gui.infwhat_ars.familiar_pact.scroll": "%s / %s",
+  "message.infwhat_ars.familiar_pact.disabled": "The Familiar Pact is disabled on this server.",
+  "message.infwhat_ars.familiar_pact.invalid": "That familiar is not in the allowed list.",
+  "message.infwhat_ars.familiar_pact.owned": "You already unlocked that familiar.",
+  "message.infwhat_ars.familiar_pact.unlocked": "Unlocked familiar: %s"
 }
