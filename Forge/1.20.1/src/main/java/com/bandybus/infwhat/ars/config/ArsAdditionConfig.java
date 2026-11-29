@@ -40,6 +40,7 @@ public final class ArsAdditionConfig {
         public final ForgeConfigSpec.IntValue lossPercent;
         public final ForgeConfigSpec.BooleanValue allowCrossDimension;
         public final ForgeConfigSpec.BooleanValue enforceUniqueStrongSource;
+        public final ForgeConfigSpec.BooleanValue showAdvancedFilter;
         public final ForgeConfigSpec.IntValue maxEndpoints;
         public final ForgeConfigSpec.IntValue wirelessRate;
         public final ForgeConfigSpec.BooleanValue enableOmniscientSpellbook;
@@ -91,6 +92,11 @@ public final class ArsAdditionConfig {
             this.enableWireless = builder
                     .comment("Master switch for the Source Beacon, Source Anchor and Channel Linker.")
                     .define("enableWireless", true);
+            this.showAdvancedFilter = builder
+                    .comment("Show the advanced Topolib filter button on source endpoint screens.",
+                            "This is a technical/debug entry point; normal players should not need it.",
+                            "Default false.")
+                    .define("showAdvancedFilter", false);
             this.maxPerChannel = builder
                     .comment("Maximum source a single channel can buffer.",
                             "Beacons stop extracting when the channel is full, so source is never voided.")
@@ -229,6 +235,11 @@ public final class ArsAdditionConfig {
 
     public static boolean wirelessEnabled() {
         return COMMON.enableWireless.get();
+    }
+
+    /** 是否在节点界面显示 Topolib 高级过滤入口；默认 false。 */
+    public static boolean showAdvancedFilter() {
+        return COMMON.showAdvancedFilter.get();
     }
 
     public static int channelCapacity() {
