@@ -5,6 +5,9 @@ import com.bandybus.infwhat.ars.device.SourceDeviceState;
 import com.bandybus.infwhat.ars.device.SourceLinkEntry;
 import com.bandybus.infwhat.ars.menu.SourceEndpointMenu;
 import com.bandybus.infwhat.ars.network.ModNetwork;
+import com.bandybus.topolib.forge.client.EndpointScreen;
+import com.bandybus.topolib.forge.menu.EndpointMenu;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -199,6 +202,8 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
                     Component.translatable(screenPage == Page.SETTINGS
                             ? "gui.infwhat_ars.back" : "gui.infwhat_ars.settings"));
         }
+        drawSmallButton(graphics, 112, 6, false,
+                Component.translatable("gui.infwhat_ars.filter"));
         drawSmallButton(graphics, 188, 6, state != null && state.enabled(),
                 Component.translatable(state != null && state.enabled()
                         ? "gui.infwhat_ars.on" : "gui.infwhat_ars.off"));
@@ -411,6 +416,16 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
                 }
                 applyVisibility();
                 populateFromState();
+                return true;
+            }
+            if (x >= 112 && x < 136 && y >= 6 && y < 20) {
+                Minecraft minecraft = Minecraft.getInstance();
+                if (minecraft.player != null) {
+                    minecraft.setScreen(new EndpointScreen(
+                            new EndpointMenu(0, minecraft.player.getInventory(), menu.pos()),
+                            minecraft.player.getInventory(),
+                            Component.translatable("topolib.screen.title")));
+                }
                 return true;
             }
             if (x >= 188 && x < 212 && y >= 6 && y < 20) {

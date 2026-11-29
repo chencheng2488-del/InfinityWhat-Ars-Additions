@@ -137,5 +137,6 @@
   "message.infwhat_ars.familiar_pact.owned": "You already unlocked that familiar.",
   "message.infwhat_ars.familiar_pact.unlocked": "Unlocked familiar: %s",
   "message.infwhat_ars.familiar_pact.summoned": "Summoned familiar: %s",
-  "message.infwhat_ars.familiar_pact.summon_failed": "The summon was cancelled by an event."
+  "message.infwhat_ars.familiar_pact.summon_failed": "The summon was cancelled by an event.",
+  "gui.infwhat_ars.filter": "Filter"
 }
