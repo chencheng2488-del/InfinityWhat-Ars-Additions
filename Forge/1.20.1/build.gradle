@@ -101,7 +101,7 @@ dependencies {
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
     // 运行期仍需把 topolib-forge 作为独立模组放进 mods（mods.toml 已声明依赖）。
-    implementation 'com.github.chencheng2488-del:Bandybus-Topolib:v0.1.0-alpha.4'
+    implementation 'com.bandybus.topolib:topolib-forge:0.2.0-beta.0'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

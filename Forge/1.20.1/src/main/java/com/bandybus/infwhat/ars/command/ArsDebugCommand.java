@@ -3,6 +3,7 @@ package com.bandybus.infwhat.ars.command;
 import com.bandybus.infwhat.ars.device.SourceNodeKind;
 import com.bandybus.infwhat.ars.grid.SourceNetworkData;
 import com.bandybus.infwhat.ars.grid.TopolibSetup;
+import com.bandybus.infwhat.ars.grid.TopolibEventAudit;
 import com.bandybus.topolib.api.NodePos;
 import com.bandybus.topolib.api.NodeType;
 import com.bandybus.topolib.api.TypeId;
@@ -38,7 +39,9 @@ public final class ArsDebugCommand {
                                 .executes(context -> debug(context.getSource(),
                                         BlockPosArgument.getLoadedBlockPos(context, "pos")))))
                 .then(Commands.literal("info")
-                        .executes(context -> info(context.getSource()))));
+                        .executes(context -> info(context.getSource())))
+                .then(Commands.literal("events")
+                        .executes(context -> events(context.getSource()))));
     }
 
     private static int debug(CommandSourceStack source, BlockPos pos) {
@@ -87,6 +90,11 @@ public final class ArsDebugCommand {
         }
         line(source, "nodes=" + topology.nodeCount()
                 + " networks=" + topology.networks().size());
+        return 1;
+    }
+
+    private static int events(CommandSourceStack source) {
+        line(source, TopolibEventAudit.summary());
         return 1;
     }
 
