@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "SGS",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "ars_nouveau:blank_parchment"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "infwhat_ars:familiar_pact"
+  }
+}

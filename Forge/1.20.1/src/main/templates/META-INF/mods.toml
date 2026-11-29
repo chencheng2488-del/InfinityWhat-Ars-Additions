@@ -44,3 +44,10 @@ description='''${mod_description}'''
     versionRange="[4.12,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.4.0,)"
+    ordering="AFTER"
+    side="BOTH"
