@@ -1,5 +1,6 @@
 package com.bandybus.infwhat.ars.client.screen;
 
+import com.bandybus.infwhat.ars.InfinityWhatArs;
 import com.bandybus.infwhat.ars.familiar.FamiliarPactColors;
 import com.bandybus.infwhat.ars.network.ModNetwork;
 import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
@@ -45,6 +46,7 @@ public final class FamiliarPactScreen extends Screen {
     private String selectedColor = "";
     private Button confirmButton;
     private Button cancelButton;
+    private static boolean previewLogged;
 
     public static void open() {
         Minecraft.getInstance().setScreen(new FamiliarPactScreen());
@@ -119,9 +121,17 @@ public final class FamiliarPactScreen extends Screen {
                 graphics.fill(rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x403A2A12);
             }
 
+            if (!previewLogged) {
+                previewLogged = true;
+                InfinityWhatArs.LOGGER.info("[preview_entity] class={} level={} invisible={} renderer={}",
+                        entry.entity.getClass().getName(), entry.entity.level() != null,
+                        entry.entity.isInvisible(),
+                        Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entry.entity));
+            }
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
-                    rowX + 22, rowY + ROW_H - 5, 17, 0, 0, 0, 0.0F, 0.0F, entry.entity);
-
+                    rowX + 4, rowY + 2, rowX + 40, rowY + ROW_H - 4, 17, 0.0F,
+                    (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H / 2 - mouseY),
+                    entry.entity);
             graphics.drawString(this.font, entry.holder.getLangName(),
                     rowX + 48, rowY + 6, 0xFFF2E5C8, false);
             graphics.drawString(this.font,

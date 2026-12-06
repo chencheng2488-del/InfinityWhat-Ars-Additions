@@ -44,5 +44,6 @@ RCON topolib stats     -> 节点 3  网络 0  版本 4
 
 截图：`docs/client-gui-familiar-pact-1.21.1-neoforge.png`
 
-说明：Familiar Pact 界面已正常渲染，文字/按钮可用；1.21.1 的
-`renderEntityInInventoryFollowsMouse` 三维预览目前没有画出，记为待修项。
+说明：Familiar Pact 界面、文字、按钮和 Amethyst Golem / Bookwyrm / Drygmy
+的 3D 预览均已渲染。1.21.1 的 `renderEntityInInventoryFollowsMouse` 参数为
+`(graphics, x1, y1, x2, y2, scale, yOffset, mouseX, mouseY, entity)`。
