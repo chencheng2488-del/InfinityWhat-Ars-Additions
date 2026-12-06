@@ -24,13 +24,13 @@ Infinity What 1.21.1-neoforge 2.2.0
 ## 服务端
 
 ```text
-[Server thread/INFO] [minecraft/DedicatedServer]: Done (5.579s)!
+[Server thread/INFO] [minecraft/DedicatedServer]: Done (5.978s)!
 [TopolibSetup]: [topolib] registered 5 node types
 [TopolibServer]: Topolib loaded 0 nodes from save
 [TopolibEventAudit]: Topolib 事件审计已安装
 
-RCON infwhatars events -> settlements=131
-RCON topolib stats     -> 节点 3  网络 0  版本 4
+RCON infwhatars events -> settlements=354
+RCON topolib stats     -> 节点 1  网络 0  版本 2
 ```
 
 ## 真实客户端
