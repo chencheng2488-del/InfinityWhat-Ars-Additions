@@ -43,6 +43,10 @@ public class InfinityWhatArs {
                 com.bandybus.infwhat.ars.grid.TopolibEventAudit::onServerStarted);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 com.bandybus.infwhat.ars.grid.TopolibEventAudit::onServerStopping);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()
+                && Boolean.getBoolean("infwhat_ars.gui_test")) {
+            com.bandybus.infwhat.ars.client.ClientGuiSmokeTest.register();
+        }
         LOGGER.info("Infinity What: Ars Nouveau Additions loaded");
     }
 }
