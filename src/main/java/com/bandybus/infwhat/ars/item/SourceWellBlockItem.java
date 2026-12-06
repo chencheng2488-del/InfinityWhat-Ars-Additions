@@ -23,10 +23,10 @@ public class SourceWellBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.source_well.rate",
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.source_well.rate",
                 ArsAdditionConfig.sourceWellRate(), ArsAdditionConfig.sourceWellMax())
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.source_well.hint")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.source_well.hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

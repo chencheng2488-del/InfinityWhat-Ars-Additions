@@ -39,7 +39,7 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
     protected void init() {
         super.init();
         this.multiplierField = new EditBox(this.font, leftPos + 70, topPos + 32, 44, 8,
-                Component.empty());
+                net.minecraft.network.chat.TextComponent.EMPTY);
         this.multiplierField.setBordered(false);
         this.multiplierField.setTextColor(0xFFF7E5FF);
         this.multiplierField.setMaxLength(4);
@@ -106,49 +106,49 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
         boolean freeItemsAllowed = tile != null && tile.configAllowsFreeItems();
         int max = tile == null ? 1 : tile.maxMultiplier();
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.speed"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.speed"),
                 10, 32, COLOR_LABEL);
         font.draw(graphics, "x", 124, 32, COLOR_HINT);
         font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT);
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_source"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.free_source"),
                 10, 58, COLOR_LABEL);
         drawButton(graphics, 162, 54, 44, 14, freeSource && freeSourceAllowed,
                 !freeSourceAllowed || !enabled,
-                Component.translatable(freeSource && freeSourceAllowed
+                new net.minecraft.network.chat.TranslatableComponent(freeSource && freeSourceAllowed
                         ? "gui.infwhat_ars.source_well.on"
                         : "gui.infwhat_ars.source_well.off"));
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_items"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.free_items"),
                 10, 82, COLOR_LABEL);
         drawButton(graphics, 162, 78, 44, 14, freeItems && freeItemsAllowed,
                 !freeItemsAllowed || !enabled,
-                Component.translatable(freeItems && freeItemsAllowed
+                new net.minecraft.network.chat.TranslatableComponent(freeItems && freeItemsAllowed
                         ? "gui.infwhat_ars.source_well.on"
                         : "gui.infwhat_ars.source_well.off"));
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_items.hint"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.free_items.hint"),
                 10, 96, COLOR_HINT);
 
         drawButton(graphics, 70, 112, 80, 18, enabled, !enabled,
-                Component.translatable("gui.infwhat_ars.brazier.apply"));
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.apply"));
 
         String ritualName = tile == null ? null : tile.ritualName();
         font.draw(graphics, ritualName == null
-                        ? Component.translatable("gui.infwhat_ars.brazier.no_ritual")
-                        : Component.translatable("gui.infwhat_ars.brazier.ritual", ritualName),
+                        ? new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.no_ritual")
+                        : new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.ritual", ritualName),
                 10, 134, COLOR_HINT);
 
         if (tile == null) {
             return;
         }
         if (!enabled) {
-            font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.disabled"),
+            font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.disabled"),
                     10, 146, 0xFFFF5555);
         } else {
-            font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.status",
+            font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.status",
                     tile.storedMultiplier(), max), 10, 146, COLOR_LABEL);
         }
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.warning"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.brazier.warning"),
                 10, 158, COLOR_HINT);
     }
 

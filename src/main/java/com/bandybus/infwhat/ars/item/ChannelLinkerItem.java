@@ -74,14 +74,14 @@ public class ChannelLinkerItem extends Item {
                     "[topolib] linker: no node at {} (block={}, be={})", pos,
                     serverLevel.getBlockState(pos).getBlock(),
                     serverLevel.getBlockEntity(pos));
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.invalid"), true);
             return InteractionResult.CONSUME;
         }
         BlockEntity blockEntity = serverLevel.getBlockEntity(pos);
         if (blockEntity instanceof AbstractSourceEndpointTile endpoint
                 && endpoint.getOwnerId() != null && !endpoint.isOwnedBy(player.getUUID())) {
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.not_owner"), true);
             return InteractionResult.CONSUME;
         }
@@ -90,28 +90,28 @@ public class ChannelLinkerItem extends Item {
             CompoundTag tag = stack.getOrCreateTag();
             tag.putString(TAG_SOURCE_DIMENSION, serverLevel.dimension().location().toString());
             tag.putLong(TAG_SOURCE_POS, pos.asLong());
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.selected", label(serverLevel, pos)), true);
             return InteractionResult.CONSUME;
         }
 
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(TAG_SOURCE_POS)) {
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.no_source"), true);
             return InteractionResult.CONSUME;
         }
         String dimension = tag.getString(TAG_SOURCE_DIMENSION);
         if (!dimension.equals(serverLevel.dimension().location().toString())) {
             clearSource(stack);
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.missing"), true);
             return InteractionResult.CONSUME;
         }
         BlockPos source = BlockPos.of(tag.getLong(TAG_SOURCE_POS));
         if (SourceNetworkData.kindAt(serverLevel, source) == null) {
             clearSource(stack);
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.missing"), true);
             return InteractionResult.CONSUME;
         }
@@ -129,7 +129,7 @@ public class ChannelLinkerItem extends Item {
                 excluded = excludeAutoTarget(serverLevel, source, pos);
             }
             clearSource(stack);
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     excluded ? "message.infwhat_ars.linker.unlinked_auto"
                             : "message.infwhat_ars.linker.unlinked",
                     sourceLabel, targetLabel), true);
@@ -140,25 +140,25 @@ public class ChannelLinkerItem extends Item {
         switch (result.result()) {
             case OK -> {
                 clearSource(stack);
-                player.displayClientMessage(Component.translatable(
+                player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                         "message.infwhat_ars.linker.linked", sourceLabel, targetLabel), true);
             }
-            case INVALID_PAIR -> player.displayClientMessage(Component.translatable(
+            case INVALID_PAIR -> player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.invalid_pair"), true);
-            case SAME_NODE -> player.displayClientMessage(Component.translatable(
+            case SAME_NODE -> player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.same"), true);
-            case STRONG_LIMIT -> player.displayClientMessage(Component.translatable(
+            case STRONG_LIMIT -> player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.strong_limit"), true);
-            case STRONG_MERGE -> player.displayClientMessage(Component.translatable(
+            case STRONG_MERGE -> player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.linker.strong_merge"), true);
             case ALREADY -> {
                 clearSource(stack);
-                player.displayClientMessage(Component.translatable(
+                player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                         "message.infwhat_ars.linker.already"), true);
             }
             default -> {
                 clearSource(stack);
-                player.displayClientMessage(Component.translatable(
+                player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                         "message.infwhat_ars.linker.missing"), true);
             }
         }
@@ -173,7 +173,7 @@ public class ChannelLinkerItem extends Item {
             boolean hadSource = tag != null && tag.contains(TAG_SOURCE_POS);
             clearSource(stack);
             if (hadSource) {
-                player.displayClientMessage(Component.translatable(
+                player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                         "message.infwhat_ars.linker.cleared"), true);
             }
         }
@@ -209,15 +209,15 @@ public class ChannelLinkerItem extends Item {
         super.appendHoverText(stack, level, tooltip, flag);
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(TAG_SOURCE_POS)) {
-            tooltip.add(Component.translatable("tooltip.infwhat_ars.channel_linker.empty")
+            tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.channel_linker.empty")
                     .withStyle(ChatFormatting.GRAY));
         } else {
             BlockPos source = BlockPos.of(tag.getLong(TAG_SOURCE_POS));
-            tooltip.add(Component.translatable("tooltip.infwhat_ars.channel_linker.selected",
+            tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.channel_linker.selected",
                             source.getX() + ", " + source.getY() + ", " + source.getZ())
                     .withStyle(ChatFormatting.AQUA));
         }
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.channel_linker.usage")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.channel_linker.usage")
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

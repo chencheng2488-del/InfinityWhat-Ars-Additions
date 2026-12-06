@@ -231,7 +231,7 @@ public class SourceWellTile extends SourceJarTile {
 
     /** The well has no fill property, so no block update is needed on source changes. */
     @Override
-    public boolean updateBlock() {
+    public void updateBlock() {
         return true;
     }
 

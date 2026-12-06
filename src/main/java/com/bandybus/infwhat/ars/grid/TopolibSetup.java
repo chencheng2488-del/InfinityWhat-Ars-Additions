@@ -20,7 +20,7 @@ import com.bandybus.topolib.forge.v1_18_2.TopolibApi;
 import com.bandybus.topolib.forge.v1_18_2.TopolibServer;
 import com.bandybus.topolib.forge.v1_18_2.discovery.NodeBindings;
 import com.bandybus.topolib.graph.EdgeAttrs;
-import com.bandybus.topolib.mc.convert.Converters;
+
 import com.bandybus.topolib.mc.world.StorageResolver;
 import com.hollingsworth.arsnouveau.api.source.ISourceTile;
 import com.hollingsworth.arsnouveau.common.block.tile.CreativeSourceJarTile;
@@ -137,7 +137,7 @@ public final class TopolibSetup {
     }
 
     public static NodePos nodePos(ServerLevel level, BlockPos pos) {
-        return Converters.of(level.dimension().location(), pos);
+        return NodeBindings.nodePos(level, pos);
     }
 
     public static SourceNodeKind kindOf(TypeId id) {

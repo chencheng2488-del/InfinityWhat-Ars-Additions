@@ -23,12 +23,12 @@ public class BetterRitualBrazierBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.better_ritual_brazier")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.better_ritual_brazier")
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.better_ritual_brazier.warning")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.better_ritual_brazier.warning")
                 .withStyle(ChatFormatting.DARK_GRAY));
         boolean enabled = ArsAdditionConfig.betterBrazierEnabled();
-        tooltip.add(Component.translatable(enabled
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent(enabled
                         ? "tooltip.infwhat_ars.better_ritual_brazier.enabled"
                         : "tooltip.infwhat_ars.better_ritual_brazier.disabled")
                 .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.RED));

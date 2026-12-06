@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, InfinityWhatArs.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITIES, InfinityWhatArs.MOD_ID);
 
     public static final RegistryObject<BlockEntityType<SourceWellTile>> SOURCE_WELL =
             BLOCK_ENTITIES.register("source_well", () -> BlockEntityType.Builder.of(

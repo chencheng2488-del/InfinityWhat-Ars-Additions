@@ -19,11 +19,11 @@ public enum SourceDeviceKind {
     }
 
     public Component title() {
-        return Component.translatable(titleKey);
+        return new net.minecraft.network.chat.TranslatableComponent(titleKey);
     }
 
     public Component rateLabel() {
-        return Component.translatable("gui.infwhat_ars.rate");
+        return new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.rate");
     }
 
     public boolean showBuffer() {

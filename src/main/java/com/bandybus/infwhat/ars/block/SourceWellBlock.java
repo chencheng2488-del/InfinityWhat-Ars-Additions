@@ -8,7 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -127,7 +127,7 @@ public class SourceWellBlock extends BaseEntityBlock {
         }
         if (player.isShiftKeyDown()) {
             boolean enabled = well.toggleEnabled();
-            player.displayClientMessage(Component.translatable(enabled
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(enabled
                     ? "message.infwhat_ars.source_well.on"
                     : "message.infwhat_ars.source_well.off"), true);
         } else if (player instanceof ServerPlayer serverPlayer) {
@@ -137,7 +137,7 @@ public class SourceWellBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+    public void animateTick(BlockState state, Level level, BlockPos pos, Random random) {
         if (!state.getValue(ENABLED) || random.nextInt(3) != 0) {
             return;
         }

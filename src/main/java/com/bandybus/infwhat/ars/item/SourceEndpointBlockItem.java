@@ -25,8 +25,8 @@ public class SourceEndpointBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(Component.translatable(tooltipKey).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.endpoint.hint")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent(tooltipKey).withStyle(ChatFormatting.GRAY));
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.endpoint.hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

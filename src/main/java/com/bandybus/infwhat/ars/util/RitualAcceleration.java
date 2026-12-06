@@ -84,18 +84,18 @@ public final class RitualAcceleration {
 
     private static boolean paySource(RitualBrazierTile tile, AbstractRitual ritual,
                                      boolean freeSource) {
-        if (!ritual.consumesSource() || !ritual.needsSourceNow()) {
+        if (!ritual.consumesSource() || !ritual.needsManaNow()) {
             return true;
         }
         if (freeSource) {
-            ritual.setNeedsSource(false);
+            ritual.setNeedsMana(false);
             return true;
         }
         if (SourceUtil.takeSource(tile.getBlockPos(), tile.getLevel(), 6,
-                ritual.getSourceCost()) == null) {
+                ritual.getManaCost()) == null) {
             return false;
         }
-        ritual.setNeedsSource(false);
+        ritual.setNeedsMana(false);
         return true;
     }
 

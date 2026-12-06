@@ -20,7 +20,7 @@ public class BetterRitualBrazierMenu extends AbstractContainerMenu {
     public static void open(ServerPlayer player, BlockPos pos) {
         NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (windowId, inventory, p) -> new BetterRitualBrazierMenu(windowId, inventory, pos),
-                        Component.translatable("block.infwhat_ars.better_ritual_brazier")),
+                        new net.minecraft.network.chat.TranslatableComponent("block.infwhat_ars.better_ritual_brazier")),
                 buffer -> buffer.writeBlockPos(pos));
     }
 

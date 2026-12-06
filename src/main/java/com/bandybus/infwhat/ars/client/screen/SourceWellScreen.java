@@ -65,7 +65,7 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
     }
 
     private EditBox field(int x, int y, int width, int maxLength, boolean signed) {
-        EditBox box = new EditBox(this.font, x, y, width, 10, Component.empty());
+        EditBox box = new EditBox(this.font, x, y, width, 10, net.minecraft.network.chat.TextComponent.EMPTY);
         box.setBordered(false);
         box.setTextColor(0xFFF7E5FF);
         box.setMaxLength(maxLength);
@@ -146,38 +146,38 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
         boolean enabled = well != null && well.getBlockState().hasProperty(SourceWellBlock.ENABLED)
                 && well.getBlockState().getValue(SourceWellBlock.ENABLED);
         drawButton(graphics, 162, 6, 48, 14, enabled,
-                Component.translatable(enabled
+                new net.minecraft.network.chat.TranslatableComponent(enabled
                         ? "gui.infwhat_ars.source_well.on" : "gui.infwhat_ars.source_well.off"));
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.rate"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.rate"),
                 10, 32, COLOR_LABEL);
         font.draw(graphics, "/t", 128, 32, COLOR_HINT);
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.range"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.range"),
                 10, 62, COLOR_LABEL);
         font.draw(graphics, "X", 70, 50, COLOR_HINT);
         font.draw(graphics, "Y", 110, 50, COLOR_HINT);
         font.draw(graphics, "Z", 150, 50, COLOR_HINT);
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.offset"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.offset"),
                 10, 92, COLOR_LABEL);
         font.draw(graphics, "X", 70, 80, COLOR_HINT);
         font.draw(graphics, "Y", 110, 80, COLOR_HINT);
         font.draw(graphics, "Z", 150, 80, COLOR_HINT);
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.show_range"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.show_range"),
                 10, 124, COLOR_LABEL);
         drawButton(graphics, 162, 120, 48, 14, showRange,
-                Component.translatable(showRange
+                new net.minecraft.network.chat.TranslatableComponent(showRange
                         ? "gui.infwhat_ars.source_well.on" : "gui.infwhat_ars.source_well.off"));
 
         drawButton(graphics, 70, 146, 70, 18, true,
-                Component.translatable("gui.infwhat_ars.source_well.apply"));
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.apply"));
 
-        Component hint = Component.translatable("gui.infwhat_ars.source_well.hint");
+        Component hint = new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.hint");
         font.draw(graphics, hint, 10, 176, COLOR_HINT);
         if (well != null) {
-            Component buffer = Component.translatable("gui.infwhat_ars.source_well.buffer",
+            Component buffer = new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.source_well.buffer",
                     well.getSource(), well.getMaxSource());
             font.draw(graphics, buffer, 10, 188, COLOR_HINT);
         }

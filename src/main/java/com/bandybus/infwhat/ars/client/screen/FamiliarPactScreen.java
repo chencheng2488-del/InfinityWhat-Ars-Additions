@@ -50,7 +50,7 @@ public final class FamiliarPactScreen extends Screen {
     }
 
     private FamiliarPactScreen() {
-        super(Component.translatable("gui.infwhat_ars.familiar_pact.title"));
+        super(new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.title"));
         if (Minecraft.getInstance().level == null) {
             return;
         }
@@ -81,11 +81,11 @@ public final class FamiliarPactScreen extends Screen {
         this.top = (this.height - PANEL_H) / 2;
         this.confirmButton = this.addRenderableWidget(new Button(
                 this.left + PANEL_W / 2 - 85, this.top + PANEL_H - 30, 80, 20,
-                Component.translatable("gui.infwhat_ars.familiar_pact.confirm"),
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.confirm"),
                 button -> confirm()));
         this.cancelButton = this.addRenderableWidget(new Button(
                 this.left + PANEL_W / 2 + 5, this.top + PANEL_H - 30, 80, 20,
-                Component.translatable("gui.infwhat_ars.familiar_pact.cancel"),
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.cancel"),
                 button -> this.onClose()));
     }
 
@@ -96,7 +96,7 @@ public final class FamiliarPactScreen extends Screen {
         
         drawCenteredString(graphics, this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
         drawCenteredString(graphics, this.font,
-                Component.translatable("gui.infwhat_ars.familiar_pact.hint"),
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.hint"),
                 this.width / 2, this.top + 24, 0xFF9A8A70);
 
         int rowX = this.left + 10;
@@ -125,13 +125,13 @@ public final class FamiliarPactScreen extends Screen {
             this.font.draw(graphics, entry.holder.getLangName(),
                     rowX + 48, rowY + 6, 0xFFF2E5C8);
             this.font.draw(graphics,
-                    Component.literal(entry.holder.getRegistryName().toString())
+                    new net.minecraft.network.chat.TextComponent(entry.holder.getRegistryName().toString())
                             .withStyle(ChatFormatting.GRAY),
                     rowX + 48, rowY + 18, 0xFF8A7A64);
 
             if (isUnlocked(entry.holder)) {
                 this.font.draw(graphics,
-                        Component.translatable("gui.infwhat_ars.familiar_pact.owned")
+                        new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.owned")
                                 .withStyle(ChatFormatting.GREEN),
                         rowX + rowW - 50, rowY + 12, 0xFF7FD08A);
             }
@@ -139,7 +139,7 @@ public final class FamiliarPactScreen extends Screen {
 
         if (this.entries.size() > VISIBLE_ROWS) {
             this.font.draw(graphics,
-                    Component.translatable("gui.infwhat_ars.familiar_pact.scroll",
+                    new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.scroll",
                             this.scroll + 1, Math.max(1, this.entries.size() - VISIBLE_ROWS + 1)),
                     this.left + PANEL_W - 74, this.top + 8, 0xFF9A8A70);
         }
@@ -203,12 +203,12 @@ public final class FamiliarPactScreen extends Screen {
         List<String> colors = FamiliarPactColors.colorsFor(entry.holder.getRegistryName());
         if (colors.isEmpty()) {
             this.font.draw(graphics,
-                    Component.translatable("gui.infwhat_ars.familiar_pact.no_colors"),
+                    new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.no_colors"),
                     this.left + 12, this.top + COLOR_Y + 2, 0xFF8A7A64);
             return;
         }
         this.font.draw(graphics,
-                Component.translatable("gui.infwhat_ars.familiar_pact.color"),
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.color"),
                 this.left + 12, this.top + COLOR_Y + 2, 0xFFE8D6B0);
         for (int i = 0; i < colors.size(); i++) {
             String color = colors.get(i);

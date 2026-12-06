@@ -619,7 +619,7 @@ public final class ModNetwork {
             }
             if (!ArsAdditionConfig.familiarPactEnabled()) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.disabled"), true);
+                        new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.disabled"), true);
                 context.setPacketHandled(true);
                 return;
             }
@@ -632,7 +632,7 @@ public final class ModNetwork {
             if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)
                     || !FamiliarPactColors.allows(message.familiarId, message.color)) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
+                        new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.invalid"), true);
                 context.setPacketHandled(true);
                 return;
             }
@@ -650,14 +650,14 @@ public final class ModNetwork {
             // Unlock first when needed; then summon the newly-created familiar data.
             if (!cap.ownsFamiliar(holder) && !cap.unlockFamiliar(holder)) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
+                        new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.invalid"), true);
                 context.setPacketHandled(true);
                 return;
             }
             FamiliarData data = cap.getFamiliarData(message.familiarId);
             if (data == null) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.invalid"), true);
+                        new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.invalid"), true);
                 context.setPacketHandled(true);
                 return;
             }
@@ -675,7 +675,7 @@ public final class ModNetwork {
             MinecraftForge.EVENT_BUS.post(summonEvent);
             if (summonEvent.isCanceled()) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.familiar_pact.summon_failed"), true);
+                        new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.summon_failed"), true);
                 context.setPacketHandled(true);
                 return;
             }
@@ -692,7 +692,7 @@ public final class ModNetwork {
                 stack.shrink(1);
             }
             player.displayClientMessage(
-                    Component.translatable("message.infwhat_ars.familiar_pact.summoned",
+                    new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.summoned",
                             holder.getLangName()), true);
             context.setPacketHandled(true);
         }

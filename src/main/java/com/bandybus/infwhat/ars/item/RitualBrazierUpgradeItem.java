@@ -87,7 +87,7 @@ public class RitualBrazierUpgradeItem extends Item {
 
     private static void message(@Nullable Player player, Level level, String key) {
         if (!level.isClientSide && player != null) {
-            player.displayClientMessage(Component.translatable(key), true);
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(key), true);
         }
     }
 
@@ -95,11 +95,11 @@ public class RitualBrazierUpgradeItem extends Item {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.ritual_brazier_upgrade")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.ritual_brazier_upgrade")
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.ritual_brazier_upgrade.warning")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.ritual_brazier_upgrade.warning")
                 .withStyle(ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.ritual_brazier_upgrade.meme")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.ritual_brazier_upgrade.meme")
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
     }
 }

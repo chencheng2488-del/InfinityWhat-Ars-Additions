@@ -22,7 +22,7 @@ public class SourceWellMenu extends AbstractContainerMenu {
                 "[topolib] open well menu {}", pos);
         NetworkHooks.openScreen(player, new SimpleMenuProvider(
                         (windowId, inventory, p) -> new SourceWellMenu(windowId, inventory, pos),
-                        Component.translatable("block.infwhat_ars.source_well")),
+                        new net.minecraft.network.chat.TranslatableComponent("block.infwhat_ars.source_well")),
                 buffer -> buffer.writeBlockPos(pos));
     }
 

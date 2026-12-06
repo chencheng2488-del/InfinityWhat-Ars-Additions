@@ -82,7 +82,7 @@ public abstract class AbstractSourceEndpointBlock extends BaseEntityBlock {
                     && endpoint.getOwnerId() != null
                     && !endpoint.isOwnedBy(player.getUUID())) {
                 player.displayClientMessage(
-                        Component.translatable("message.infwhat_ars.linker.not_owner"), true);
+                        new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.linker.not_owner"), true);
             } else {
                 SourceEndpointMenu.open(serverPlayer, pos, kind());
             }
@@ -94,7 +94,7 @@ public abstract class AbstractSourceEndpointBlock extends BaseEntityBlock {
         if (!level.isClientSide
                 && level.getBlockEntity(pos) instanceof AbstractSourceEndpointTile endpoint) {
             boolean enabled = endpoint.toggleEnabled();
-            player.displayClientMessage(Component.translatable(enabled
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(enabled
                     ? "message.infwhat_ars.endpoint.on"
                     : "message.infwhat_ars.endpoint.off"), true);
         }

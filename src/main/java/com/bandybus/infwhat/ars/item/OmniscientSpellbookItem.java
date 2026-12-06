@@ -40,14 +40,14 @@ public class OmniscientSpellbookItem extends Item {
             return InteractionResultHolder.sidedSuccess(stack, true);
         }
         if (!ArsAdditionConfig.omniscientSpellbookEnabled()) {
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.spellbook.disabled"), true);
             return InteractionResultHolder.fail(stack);
         }
 
         IPlayerCap cap = CapabilityRegistry.getPlayerDataCap(player).orElse(null);
         if (cap == null) {
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.spellbook.no_cap"), true);
             return InteractionResultHolder.fail(stack);
         }
@@ -66,14 +66,14 @@ public class OmniscientSpellbookItem extends Item {
             }
         }
         if (added == 0) {
-            player.displayClientMessage(Component.translatable(
+            player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                     "message.infwhat_ars.spellbook.already_known"), true);
             return InteractionResultHolder.success(stack);
         }
 
         cap.setKnownGlyphs(unlocked);
         CapabilityRegistry.EventHandler.syncPlayerCap(player);
-        player.displayClientMessage(Component.translatable(
+        player.displayClientMessage(new net.minecraft.network.chat.TranslatableComponent(
                 "message.infwhat_ars.spellbook.unlocked", added), true);
         if (ArsAdditionConfig.consumeOmniscientSpellbook()
                 && !player.getAbilities().instabuild) {
@@ -86,12 +86,12 @@ public class OmniscientSpellbookItem extends Item {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.omniscient_spellbook")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.omniscient_spellbook")
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.omniscient_spellbook.warning")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.omniscient_spellbook.warning")
                 .withStyle(ChatFormatting.DARK_GRAY));
         boolean enabled = ArsAdditionConfig.omniscientSpellbookEnabled();
-        tooltip.add(Component.translatable(enabled
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent(enabled
                         ? "tooltip.infwhat_ars.omniscient_spellbook.enabled"
                         : "tooltip.infwhat_ars.omniscient_spellbook.disabled")
                 .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.RED));

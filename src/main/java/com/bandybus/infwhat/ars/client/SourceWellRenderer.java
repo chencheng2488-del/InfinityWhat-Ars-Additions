@@ -14,7 +14,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.RandomSource;
+import java.util.Random;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Objects;
@@ -64,7 +64,7 @@ public class SourceWellRenderer implements BlockEntityRenderer<SourceWellTile> {
         BlockState state = well.getBlockState();
         BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.cutout());
-        RandomSource random = RandomSource.create(42L);
+        Random random = Random.create(42L);
         PoseStack.Pose pose = poseStack.last();
         for (Direction direction : Direction.values()) {
             for (BakedQuad quad : model.getQuads(state, direction, random)) {

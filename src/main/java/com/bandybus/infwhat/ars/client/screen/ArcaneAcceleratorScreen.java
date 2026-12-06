@@ -48,7 +48,7 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
     protected void init() {
         super.init();
         this.multiplierField = new EditBox(this.font, leftPos + 70, topPos + 32, 44, 8,
-                Component.empty());
+                net.minecraft.network.chat.TextComponent.EMPTY);
         this.multiplierField.setBordered(false);
         this.multiplierField.setTextColor(0xFFF7E5FF);
         this.multiplierField.setMaxLength(4);
@@ -140,34 +140,34 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
         boolean operational = tile != null && tile.displayEnabled();
         int max = tile == null ? 1 : tile.maxMultiplier();
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.speed"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.accelerator.speed"),
                 10, 32, COLOR_LABEL);
         font.draw(graphics, "x", 124, 32, COLOR_HINT);
         font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT);
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.enabled"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.accelerator.enabled"),
                 10, 58, COLOR_LABEL);
         drawButton(graphics, 162, 54, 44, 14, enabled && operational, !operational,
-                Component.translatable(enabled && operational
+                new net.minecraft.network.chat.TranslatableComponent(enabled && operational
                         ? "gui.infwhat_ars.on" : "gui.infwhat_ars.off"));
 
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.targets",
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.accelerator.targets",
                 targets), 10, 84, COLOR_LABEL);
 
         drawButton(graphics, 70, 104, 80, 18, operational, !operational,
-                Component.translatable("gui.infwhat_ars.apply"));
+                new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.apply"));
 
         if (tile == null) {
             return;
         }
         if (!operational) {
-            font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.disabled"),
+            font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.accelerator.disabled"),
                     10, 130, 0xFFFF5555);
         } else {
-            font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.status",
+            font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.accelerator.status",
                     tile.storedMultiplier()), 10, 130, COLOR_LABEL);
         }
-        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.hint"),
+        font.draw(graphics, new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.accelerator.hint"),
                 10, 144, COLOR_HINT);
     }
 

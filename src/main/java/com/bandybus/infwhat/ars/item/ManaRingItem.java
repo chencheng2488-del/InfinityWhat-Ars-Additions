@@ -50,17 +50,17 @@ public class ManaRingItem extends Item implements ICurioItem {
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.mana_ring")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.mana_ring")
                 .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.infwhat_ars.mana_ring.hint")
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.mana_ring.hint")
                 .withStyle(ChatFormatting.DARK_GRAY));
         boolean enabled = ArsAdditionConfig.manaRingEnabled();
-        tooltip.add(Component.translatable(enabled
+        tooltip.add(new net.minecraft.network.chat.TranslatableComponent(enabled
                         ? "tooltip.infwhat_ars.mana_ring.enabled"
                         : "tooltip.infwhat_ars.mana_ring.disabled")
                 .withStyle(enabled ? ChatFormatting.GREEN : ChatFormatting.RED));
         if (enabled) {
-            tooltip.add(Component.translatable("tooltip.infwhat_ars.mana_ring.rate",
+            tooltip.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.infwhat_ars.mana_ring.rate",
                     ArsAdditionConfig.manaRingRegen()).withStyle(ChatFormatting.GRAY));
         }
     }
