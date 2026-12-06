@@ -30,7 +30,20 @@ Infinity What 1.18.2-forge 2.2.0
 RCON infwhatars events -> settlements=0 networks=0 links=0
 ```
 
-## 客户端
+'## 客户端
+
+真实客户端通过：
+
+```text
+Connected to a modded server.
+[InfinityWhatArs]: [SELFTEST] gui_open familiar_pact
+[InfinityWhatArs]: [SELFTEST] screenshot_saved
+```
+
+截图：`docs/client-gui-familiar-pact-1.18.2-forge.png`
+
+说明：Ars 2.9 只有 Bookwyrm / Drygmy / Starbuncle 三个 familiar，
+界面和模型正常显示。'
 
 `D:\xrk\versions\1.18.2-Forge_40.3.12` 启动失败：
 
