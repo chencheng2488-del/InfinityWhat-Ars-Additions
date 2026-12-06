@@ -15,6 +15,10 @@ group = mod_group_id
 repositories {
     mavenCentral()
     maven {
+        // GeckoLib（MIT）；不把 jar 打进仓库
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+    }
+    maven {
         url = 'https://maven.minecraftforge.net'
     }
     maven {
@@ -97,7 +101,7 @@ dependencies {
     compileOnly "com.hollingsworth.ars_nouveau:ars_nouveau-1.20.1:${ars_version}"
     // RitualBrazierTile implements GeckoLib's GeoBlockEntity, so the type has to be on the
     // compile classpath. The jar is already shipped by Ars at runtime and is not bundled.
-    compileOnly files('libs/geckolib-forge-1.20.1-4.8.5.jar')
+    compileOnly 'software.bernie.geckolib:geckolib-forge-1.20.1:4.8.5'
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
     // 运行期仍需把 topolib-forge 作为独立模组放进 mods（mods.toml 已声明依赖）。
