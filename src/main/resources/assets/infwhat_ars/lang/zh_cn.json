@@ -116,7 +116,7 @@
   "gui.infwhat_ars.accelerator.disabled": "服务器配置已禁用",
   "gui.infwhat_ars.accelerator.hint": "加速半径内的仪式火盆、附魔装置与灌注室。",
   "item.infwhat_ars.mana_ring": "无限魔力之环",
-  "tooltip.infwhat_ars.mana_ring": "放在物品栏中时，每 tick 回复魔力。",
+  "tooltip.infwhat_ars.mana_ring": "装备在 Curios 戒指栏时，每 tick 回复魔力。",
   "tooltip.infwhat_ars.mana_ring.hint": "只影响施法魔力，不影响魔源机器。",
   "tooltip.infwhat_ars.mana_ring.enabled": "服务器配置中已启用。",
   "tooltip.infwhat_ars.mana_ring.disabled": "服务器配置中已禁用。",

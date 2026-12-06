@@ -15,6 +15,10 @@ group = mod_group_id
 repositories {
     mavenCentral()
     maven {
+        // Curios API
+        url = 'https://maven.theillusivec4.top/'
+    }
+    maven {
         // GeckoLib（MIT）；不把 jar 打进仓库
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
     }
@@ -102,6 +106,7 @@ dependencies {
     // RitualBrazierTile implements GeckoLib's GeoBlockEntity, so the type has to be on the
     // compile classpath. The jar is already shipped by Ars at runtime and is not bundled.
     compileOnly 'software.bernie.geckolib:geckolib-forge-1.20.1:4.8.5'
+    compileOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
     // 运行期仍需把 topolib-forge 作为独立模组放进 mods（mods.toml 已声明依赖）。
@@ -121,7 +126,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_version              : mod_version,
             mod_authors              : mod_authors,
             mod_description          : mod_description,
-            topolib_version_range    : topolib_version_range
+            topolib_version_range    : topolib_version_range,
+            curios_version_range     : curios_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

@@ -43,7 +43,7 @@ Infinity What 的可选 **Ars Nouveau（新生魔艺）** 联动附属。它把 
 - **Ars Nouveau** >= 4.12
 - **GeckoLib** >= 4.4
 - **Topolib** >= 1.0.0
-- **Curios**（Ars Nouveau 的前置）
+- **Curios**（附属显式依赖；Ars Nouveau 本身也依赖）
 
 本附属是客户端 + 服务端模组，两边需要同一个 jar。
 

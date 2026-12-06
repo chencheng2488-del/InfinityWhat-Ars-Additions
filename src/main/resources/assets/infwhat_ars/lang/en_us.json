@@ -114,7 +114,7 @@
   "gui.infwhat_ars.accelerator.disabled": "Disabled by the server config",
   "gui.infwhat_ars.accelerator.hint": "Accelerates braziers, enchanting apparatus and imbuement chambers.",
   "item.infwhat_ars.mana_ring": "Mana Ring",
-  "tooltip.infwhat_ars.mana_ring": "Restores mana every tick while carried in the inventory.",
+  "tooltip.infwhat_ars.mana_ring": "Restores mana every tick while equipped in a Curios ring slot.",
   "tooltip.infwhat_ars.mana_ring.hint": "Only affects spell mana, not source machines.",
   "tooltip.infwhat_ars.mana_ring.enabled": "Enabled in the server config.",
   "tooltip.infwhat_ars.mana_ring.disabled": "Disabled in the server config.",
