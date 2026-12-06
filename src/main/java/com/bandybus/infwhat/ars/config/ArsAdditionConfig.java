@@ -179,7 +179,7 @@ public final class ArsAdditionConfig {
             builder.comment("Mana Ring").push("mana_ring");
             this.enableManaRing = builder
                     .comment("Enable the Mana Ring.",
-                            "When enabled and carried in the inventory, the ring restores mana",
+                            "When enabled and equipped in a Curios ring slot, the ring restores mana",
                             "every tick. This removes the spell mana constraint, so it is opt-in.")
                     .define("enable", false);
             this.manaRingRegen = builder

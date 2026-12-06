@@ -89,6 +89,7 @@ Java 17。产物：`build/libs/Infwhat_Ars_Additions-1.20.1-Forge-<version>.jar`
 ## 状态
 
 - 1.20.1 Forge 功能完成；生产 Forge 服务器实测通过（Ars 4.12.7，Topolib 事件审计 `settlements=837`、`nodes=32`）。
+- Mana Ring Curios 自测通过：`curios_capability=true`、`ring_slot=mana_ring`、`mana delta=100/tick`。
 - 尚未发布到 CurseForge / Modrinth。
 
 ## 许可
