@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 
 /** Tall gilded obelisk that pulls source from adjacent containers and sends it by channel. */
 public class SourceBeaconBlock extends AbstractSourceEndpointBlock {

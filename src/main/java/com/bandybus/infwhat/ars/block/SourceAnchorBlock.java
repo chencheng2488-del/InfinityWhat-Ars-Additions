@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3f;
+import com.mojang.math.Vector3f;
 
 /** Low rune dais that receives channel source and pushes it into adjacent containers. */
 public class SourceAnchorBlock extends AbstractSourceEndpointBlock {
