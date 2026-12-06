@@ -105,7 +105,7 @@ dependencies {
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
     // 运行期仍需把 topolib-forge 作为独立模组放进 mods（mods.toml 已声明依赖）。
-    implementation 'com.github.chencheng2488-del.Bandybus-Topolib:topolib-forge-1.20.1:v1.0.2'
+    implementation "com.github.chencheng2488-del.Bandybus-Topolib:topolib-forge-1.20.1:${topolib_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -120,7 +120,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_license              : mod_license,
             mod_version              : mod_version,
             mod_authors              : mod_authors,
-            mod_description          : mod_description
+            mod_description          : mod_description,
+            topolib_version_range    : topolib_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties
