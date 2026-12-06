@@ -681,6 +681,7 @@ public final class ModNetwork {
             }
 
             level.addFreshEntity(entity);
+            InfinityWhatArs.LOGGER.info("[SELFTEST] familiar_summoned {} color={}", message.familiarId, message.color);
             ParticleUtil.spawnPoof(level, entity.blockPosition());
             com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry.EventHandler.syncPlayerCap(player);
 

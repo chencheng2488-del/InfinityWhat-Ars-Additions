@@ -59,6 +59,10 @@ public final class FamiliarPactScreen extends Screen {
         return screen;
     }
 
+    public void confirmForTest() {
+        confirm();
+    }
+
     public void selectFirstSupported() {
         for (int i = 0; i < this.entries.size(); i++) {
             if (!FamiliarPactColors.colorsFor(idOf(this.entries.get(i).holder)).isEmpty()) {
