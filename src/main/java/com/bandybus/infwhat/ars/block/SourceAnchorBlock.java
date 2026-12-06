@@ -22,6 +22,13 @@ import org.joml.Vector3f;
 
 /** Low rune dais that receives channel source and pushes it into adjacent containers. */
 public class SourceAnchorBlock extends AbstractSourceEndpointBlock {
+    public static final com.mojang.serialization.MapCodec<SourceAnchorBlock> CODEC =
+            net.minecraft.world.level.block.state.BlockBehaviour.simpleCodec(SourceAnchorBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return CODEC;
+    }
 
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(0, 0, 0, 16, 2, 16),

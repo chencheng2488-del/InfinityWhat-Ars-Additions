@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -115,7 +116,7 @@ public final class SourceLinkRenderer {
 
         Set<Beam> autoBeams = collectAutoBeams(level, player);
         Set<Beam> beams = collectBeams(level, player, autoBeams);
-        if (beams.isEmpty() && autoBeams.isEmpty() && linker.getTag() == null) {
+        if (beams.isEmpty() && autoBeams.isEmpty() && linker.get(DataComponents.CUSTOM_DATA) == null) {
             return;
         }
 
@@ -226,7 +227,7 @@ public final class SourceLinkRenderer {
     }
 
     private static BlockPos readSource(ItemStack stack, ClientLevel level) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = stack.get(DataComponents.CUSTOM_DATA) == null ? null : stack.get(DataComponents.CUSTOM_DATA).copyTag();
         if (tag == null || !tag.contains(TAG_SOURCE_POS)) {
             return null;
         }
@@ -286,9 +287,8 @@ public final class SourceLinkRenderer {
 
     private static void vertex(Matrix4f matrix, VertexConsumer consumer, Vec3 pos,
                                float red, float green, float blue, float alpha) {
-        consumer.vertex(matrix, (float) pos.x, (float) pos.y, (float) pos.z)
-                .color(red, green, blue, alpha)
-                .endVertex();
+        consumer.addVertex(matrix, (float) pos.x, (float) pos.y, (float) pos.z)
+                .setColor(red, green, blue, alpha);
     }
 
     /** Undirected pair with a stable order, so both endpoints do not draw the same beam twice. */

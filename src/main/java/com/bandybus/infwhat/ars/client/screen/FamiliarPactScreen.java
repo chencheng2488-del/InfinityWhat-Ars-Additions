@@ -88,8 +88,12 @@ public final class FamiliarPactScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // Do not blur/dim the custom panel.
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics, mouseX, mouseY, partialTick);
         graphics.fill(this.left, this.top, this.left + PANEL_W, this.top + PANEL_H, 0xE0181020);
         graphics.renderOutline(this.left, this.top, PANEL_W, PANEL_H, 0xFF8A6A3A);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
@@ -178,9 +182,9 @@ public final class FamiliarPactScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY) {
         int maxScroll = Math.max(0, this.entries.size() - VISIBLE_ROWS);
-        this.scroll = Math.max(0, Math.min(maxScroll, this.scroll - (int) Math.signum(delta)));
+        this.scroll = Math.max(0, Math.min(maxScroll, this.scroll - (int) Math.signum(deltaY)));
         return true;
     }
 
@@ -248,9 +252,8 @@ public final class FamiliarPactScreen extends Screen {
 
     private boolean isUnlocked(AbstractFamiliarHolder holder) {
         return Minecraft.getInstance().player != null
-                && CapabilityRegistry.getPlayerDataCap(Minecraft.getInstance().player)
-                .map(cap -> cap.ownsFamiliar(holder))
-                .orElse(false);
+                && CapabilityRegistry.getPlayerDataCap(Minecraft.getInstance().player) != null
+                && CapabilityRegistry.getPlayerDataCap(Minecraft.getInstance().player).ownsFamiliar(holder);
     }
 
     private record Entry(AbstractFamiliarHolder holder, LivingEntity entity) {

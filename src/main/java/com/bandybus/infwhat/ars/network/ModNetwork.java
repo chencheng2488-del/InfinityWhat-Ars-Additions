@@ -583,8 +583,9 @@ public final class ModNetwork {
 
         public static void handle(StateMessage message, Supplier<LegacyContext> supplier) {
             LegacyContext context = supplier.get();
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                    () -> () -> ClientStateReceiver.receive(message.pos, message.state));
+            if (FMLEnvironment.dist.isClient()) {
+                ClientStateReceiver.receive(message.pos, message.state);
+            }
             context.setPacketHandled(true);
         }
     }
@@ -754,9 +755,7 @@ public final class ModNetwork {
             level.addFreshEntity(entity);
             ParticleUtil.spawnPoof(level, entity.blockPosition());
             cap.setLastSummonedFamiliar(message.familiarId);
-            Networking.INSTANCE.send(
-                    PacketDistributor.PLAYER.with(() -> player),
-                    new PacketSyncPlayerCap(cap.serializeNBT()));
+            CapabilityRegistry.EventHandler.syncPlayerCap(player);
 
             if (ArsAdditionConfig.consumeFamiliarPact() && !player.getAbilities().instabuild) {
                 ItemStack stack = player.getItemInHand(hand);

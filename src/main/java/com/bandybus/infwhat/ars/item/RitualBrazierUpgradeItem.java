@@ -61,7 +61,7 @@ public class RitualBrazierUpgradeItem extends Item {
         BlockState state = level.getBlockState(pos);
         boolean lit = state.hasProperty(RitualBrazierBlock.LIT)
                 && state.getValue(RitualBrazierBlock.LIT);
-        CompoundTag saved = blockEntity.saveWithoutMetadata();
+        CompoundTag saved = blockEntity.saveWithoutMetadata(level.registryAccess());
 
         BlockState upgraded = ModBlocks.BETTER_RITUAL_BRAZIER.get().defaultBlockState();
         if (upgraded.hasProperty(RitualBrazierBlock.LIT)) {
@@ -71,7 +71,7 @@ public class RitualBrazierUpgradeItem extends Item {
             return InteractionResult.FAIL;
         }
         if (level.getBlockEntity(pos) instanceof BetterRitualBrazierTile tile) {
-            tile.load(saved);
+            tile.loadWithComponents(saved, level.registryAccess());
             tile.setChanged();
             level.sendBlockUpdated(pos, upgraded, upgraded, 3);
         }

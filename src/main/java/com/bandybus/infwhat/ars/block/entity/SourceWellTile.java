@@ -268,11 +268,6 @@ public class SourceWellTile extends SourceJarTile {
         }
     }
 
-    @Override
-    public AABB getRenderBoundingBox() {
-        int padding = SourceWellSettings.MAX_REACH + SourceWellSettings.MAX_OFFSET + 1;
-        return new AABB(worldPosition).inflate(padding);
-    }
 
     @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {

@@ -37,8 +37,10 @@ public class ManaRingItem extends Item implements ICurioItem {
         if (!ArsAdditionConfig.manaRingEnabled()) {
             return;
         }
-        CapabilityRegistry.getMana(player).ifPresent(mana ->
-                mana.addMana(ArsAdditionConfig.manaRingRegen()));
+        var mana = CapabilityRegistry.getMana(player);
+        if (mana != null) {
+            mana.addMana(ArsAdditionConfig.manaRingRegen());
+        }
     }
 
     @Override

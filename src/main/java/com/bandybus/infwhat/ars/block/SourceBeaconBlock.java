@@ -22,6 +22,13 @@ import org.joml.Vector3f;
 
 /** Tall gilded obelisk that pulls source from adjacent containers and sends it by channel. */
 public class SourceBeaconBlock extends AbstractSourceEndpointBlock {
+    public static final com.mojang.serialization.MapCodec<SourceBeaconBlock> CODEC =
+            net.minecraft.world.level.block.state.BlockBehaviour.simpleCodec(SourceBeaconBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return CODEC;
+    }
 
     private static final VoxelShape SHAPE = Shapes.or(
             Block.box(0, 0, 0, 16, 2, 16),

@@ -7,6 +7,8 @@ import com.bandybus.infwhat.ars.grid.SourceNetworkData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -43,22 +45,34 @@ public class ChannelLinkerItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null || !player.isShiftKeyDown()) {
-            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
-        return handle(context.getLevel(), player, stack, context.getClickedPos());
+        return handle(context.getLevel(), player, stack, context.getClickedPos()).result();
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null) {
-            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         return handle(context.getLevel(), player, context.getItemInHand(),
-                context.getClickedPos());
+                context.getClickedPos()).result();
     }
 
     /** Shared with the endpoint block so sneak-right-click works even though vanilla skips useOn. */
+    private static CompoundTag getTag(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? null : data.copyTag();
+    }
+
+    private static CompoundTag getOrCreateTag(ItemStack stack) {
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        CompoundTag tag = data == null ? new CompoundTag() : data.copyTag();
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return tag;
+    }
+
     public static net.minecraft.world.ItemInteractionResult handle(Level level, Player player, ItemStack stack,
                                            BlockPos pos) {
         if (level.isClientSide) {
@@ -87,7 +101,7 @@ public class ChannelLinkerItem extends Item {
         }
 
         if (player.isShiftKeyDown()) {
-            CompoundTag tag = stack.getOrCreateTag();
+            CompoundTag tag = getOrCreateTag(stack);
             tag.putString(TAG_SOURCE_DIMENSION, serverLevel.dimension().location().toString());
             tag.putLong(TAG_SOURCE_POS, pos.asLong());
             player.displayClientMessage(Component.translatable(
@@ -95,7 +109,7 @@ public class ChannelLinkerItem extends Item {
             return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = getTag(stack);
         if (tag == null || !tag.contains(TAG_SOURCE_POS)) {
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.no_source"), true);
@@ -169,7 +183,7 @@ public class ChannelLinkerItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide) {
-            CompoundTag tag = stack.getTag();
+            CompoundTag tag = getTag(stack);
             boolean hadSource = tag != null && tag.contains(TAG_SOURCE_POS);
             clearSource(stack);
             if (hadSource) {
@@ -181,7 +195,7 @@ public class ChannelLinkerItem extends Item {
     }
 
     private static void clearSource(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = getTag(stack);
         if (tag != null) {
             tag.remove(TAG_SOURCE_DIMENSION);
             tag.remove(TAG_SOURCE_POS);
@@ -207,7 +221,7 @@ public class ChannelLinkerItem extends Item {
     public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> tooltip,
                                 TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = getTag(stack);
         if (tag == null || !tag.contains(TAG_SOURCE_POS)) {
             tooltip.add(Component.translatable("tooltip.infwhat_ars.channel_linker.empty")
                     .withStyle(ChatFormatting.GRAY));

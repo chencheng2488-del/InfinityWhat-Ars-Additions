@@ -80,13 +80,11 @@ public class SourceWellRenderer implements BlockEntityRenderer<SourceWellTile> {
     private static void drawBeam(PoseStack poseStack, VertexConsumer consumer,
                                  double x1, double y1, double z1,
                                  double x2, double y2, double z2) {
-        consumer.vertex(poseStack.last().pose(), (float) x1, (float) y1, (float) z1)
-                .color(1.0F, 0.12F, 0.72F, 0.65F)
-                .normal(0.0F, 1.0F, 0.0F)
-                .endVertex();
-        consumer.vertex(poseStack.last().pose(), (float) x2, (float) y2, (float) z2)
-                .color(1.0F, 0.12F, 0.72F, 0.65F)
-                .normal(0.0F, 1.0F, 0.0F)
-                .endVertex();
+        consumer.addVertex(poseStack.last().pose(), (float) x1, (float) y1, (float) z1)
+                .setColor(1.0F, 0.12F, 0.72F, 0.65F)
+                .setNormal(0.0F, 1.0F, 0.0F);
+        consumer.addVertex(poseStack.last().pose(), (float) x2, (float) y2, (float) z2)
+                .setColor(1.0F, 0.12F, 0.72F, 0.65F)
+                .setNormal(0.0F, 1.0F, 0.0F);
     }
 }

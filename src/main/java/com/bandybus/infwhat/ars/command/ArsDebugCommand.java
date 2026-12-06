@@ -116,7 +116,7 @@ public final class ArsDebugCommand {
         boolean capability = CuriosApi.getCurio(stack).isPresent();
         line(source, "curios_capability=" + capability);
 
-        var handler = CuriosApi.getCuriosInventory(fake).resolve().orElse(null);
+        var handler = CuriosApi.getCuriosInventory(fake).orElse(null);
         if (handler == null) {
             line(source, "curios_inventory=null");
             return 0;

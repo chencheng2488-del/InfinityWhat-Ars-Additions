@@ -44,6 +44,10 @@ public class InfinityWhatArs {
                 com.bandybus.infwhat.ars.grid.TopolibEventAudit::onServerStarted);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 com.bandybus.infwhat.ars.grid.TopolibEventAudit::onServerStopping);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()
+                && Boolean.getBoolean("infwhat_ars.gui_test")) {
+            com.bandybus.infwhat.ars.client.ClientGuiSmokeTest.register();
+        }
         LOGGER.info("Infinity What: Ars Nouveau Additions loaded");
     }
 }
