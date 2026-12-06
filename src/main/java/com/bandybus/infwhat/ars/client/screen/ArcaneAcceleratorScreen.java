@@ -9,7 +9,7 @@ import com.hollingsworth.arsnouveau.common.block.tile.EnchantingApparatusTile;
 import com.hollingsworth.arsnouveau.common.block.tile.ImbuementTile;
 import com.hollingsworth.arsnouveau.common.block.tile.RitualBrazierTile;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
@@ -117,41 +117,41 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME_INNER);
-        graphics.fill(leftPos, topPos, leftPos + WIDTH, topPos + 1, COLOR_FRAME);
-        graphics.fill(leftPos, topPos + HEIGHT - 1, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
-        graphics.fill(leftPos, topPos, leftPos + 1, topPos + HEIGHT, COLOR_FRAME);
-        graphics.fill(leftPos + WIDTH - 1, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
-        graphics.fill(leftPos + 1, topPos + 1, leftPos + WIDTH - 1, topPos + 2, COLOR_FRAME_TOP);
+    protected void renderBg(PoseStack graphics, float partialTick, int mouseX, int mouseY) {
+        fill(graphics, leftPos, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME_INNER);
+        fill(graphics, leftPos, topPos, leftPos + WIDTH, topPos + 1, COLOR_FRAME);
+        fill(graphics, leftPos, topPos + HEIGHT - 1, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
+        fill(graphics, leftPos, topPos, leftPos + 1, topPos + HEIGHT, COLOR_FRAME);
+        fill(graphics, leftPos + WIDTH - 1, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
+        fill(graphics, leftPos + 1, topPos + 1, leftPos + WIDTH - 1, topPos + 2, COLOR_FRAME_TOP);
         drawFieldFrame(graphics, leftPos + 66, topPos + 28, 52, 16);
     }
 
-    private void drawFieldFrame(GuiGraphics graphics, int x, int y, int width, int height) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, COLOR_FRAME_INNER);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, COLOR_FRAME_TOP);
+    private void drawFieldFrame(PoseStack graphics, int x, int y, int width, int height) {
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1, COLOR_FRAME_INNER);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2, COLOR_FRAME_TOP);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 10, 8, COLOR_TITLE, false);
+    protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
+        font.draw(graphics, title, 10, 8, COLOR_TITLE, false);
         ArcaneAcceleratorTile tile = accelerator();
         boolean operational = tile != null && tile.displayEnabled();
         int max = tile == null ? 1 : tile.maxMultiplier();
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.accelerator.speed"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.speed"),
                 10, 32, COLOR_LABEL, false);
-        graphics.drawString(font, "x", 124, 32, COLOR_HINT, false);
-        graphics.drawString(font, "/ " + max, 134, 32, COLOR_HINT, false);
+        font.draw(graphics, "x", 124, 32, COLOR_HINT, false);
+        font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.accelerator.enabled"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.enabled"),
                 10, 58, COLOR_LABEL, false);
         drawButton(graphics, 162, 54, 44, 14, enabled && operational, !operational,
                 Component.translatable(enabled && operational
                         ? "gui.infwhat_ars.on" : "gui.infwhat_ars.off"));
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.accelerator.targets",
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.targets",
                 targets), 10, 84, COLOR_LABEL, false);
 
         drawButton(graphics, 70, 104, 80, 18, operational, !operational,
@@ -161,25 +161,25 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
             return;
         }
         if (!operational) {
-            graphics.drawString(font, Component.translatable("gui.infwhat_ars.accelerator.disabled"),
+            font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.disabled"),
                     10, 130, 0xFFFF5555, false);
         } else {
-            graphics.drawString(font, Component.translatable("gui.infwhat_ars.accelerator.status",
+            font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.status",
                     tile.storedMultiplier()), 10, 130, COLOR_LABEL, false);
         }
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.accelerator.hint"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.hint"),
                 10, 144, COLOR_HINT, false);
     }
 
-    private void drawButton(GuiGraphics graphics, int x, int y, int width, int height,
+    private void drawButton(PoseStack graphics, int x, int y, int width, int height,
                             boolean active, boolean locked, Component label) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1,
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1,
                 locked ? 0xFF3A2E48 : active ? 0xFFC29C2A : 0xFF4B3B5D);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2,
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2,
                 locked ? 0xFF4B3B5D : active ? 0xFFDCC545 : 0xFF684B6D);
         int color = locked ? 0xFF8E7FAF : active ? 0xFF2B1F3B : 0xFFE8D8FF;
-        graphics.drawString(font, label, x + width / 2 - font.width(label) / 2,
+        font.draw(graphics, label, x + width / 2 - font.width(label) / 2,
                 y + (height - 8) / 2, color, false);
     }
 

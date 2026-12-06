@@ -8,7 +8,7 @@ import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.menu.SourceWellMenu;
 import com.bandybus.infwhat.ars.network.ModNetwork;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -121,8 +121,8 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, WIDTH, HEIGHT);
+    protected void renderBg(PoseStack graphics, float partialTick, int mouseX, int mouseY) {
+        blit(graphics, TEXTURE, leftPos, topPos, 0, 0, WIDTH, HEIGHT);
         drawFieldFrame(graphics, leftPos + 62, topPos + 28, 60, 16);
         drawFieldFrame(graphics, leftPos + 62, topPos + 58, 32, 16);
         drawFieldFrame(graphics, leftPos + 102, topPos + 58, 32, 16);
@@ -132,15 +132,15 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
         drawFieldFrame(graphics, leftPos + 142, topPos + 88, 32, 16);
     }
 
-    private void drawFieldFrame(GuiGraphics graphics, int x, int y, int width, int height) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, COLOR_FRAME_INNER);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, COLOR_FRAME_TOP);
+    private void drawFieldFrame(PoseStack graphics, int x, int y, int width, int height) {
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1, COLOR_FRAME_INNER);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2, COLOR_FRAME_TOP);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 10, 8, COLOR_TITLE, false);
+    protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
+        font.draw(graphics, title, 10, 8, COLOR_TITLE, false);
 
         SourceWellTile well = well();
         boolean enabled = well != null && well.getBlockState().hasProperty(SourceWellBlock.ENABLED)
@@ -149,23 +149,23 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
                 Component.translatable(enabled
                         ? "gui.infwhat_ars.source_well.on" : "gui.infwhat_ars.source_well.off"));
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.source_well.rate"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.rate"),
                 10, 32, COLOR_LABEL, false);
-        graphics.drawString(font, "/t", 128, 32, COLOR_HINT, false);
+        font.draw(graphics, "/t", 128, 32, COLOR_HINT, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.source_well.range"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.range"),
                 10, 62, COLOR_LABEL, false);
-        graphics.drawString(font, "X", 70, 50, COLOR_HINT, false);
-        graphics.drawString(font, "Y", 110, 50, COLOR_HINT, false);
-        graphics.drawString(font, "Z", 150, 50, COLOR_HINT, false);
+        font.draw(graphics, "X", 70, 50, COLOR_HINT, false);
+        font.draw(graphics, "Y", 110, 50, COLOR_HINT, false);
+        font.draw(graphics, "Z", 150, 50, COLOR_HINT, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.source_well.offset"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.offset"),
                 10, 92, COLOR_LABEL, false);
-        graphics.drawString(font, "X", 70, 80, COLOR_HINT, false);
-        graphics.drawString(font, "Y", 110, 80, COLOR_HINT, false);
-        graphics.drawString(font, "Z", 150, 80, COLOR_HINT, false);
+        font.draw(graphics, "X", 70, 80, COLOR_HINT, false);
+        font.draw(graphics, "Y", 110, 80, COLOR_HINT, false);
+        font.draw(graphics, "Z", 150, 80, COLOR_HINT, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.source_well.show_range"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.show_range"),
                 10, 124, COLOR_LABEL, false);
         drawButton(graphics, 162, 120, 48, 14, showRange,
                 Component.translatable(showRange
@@ -175,23 +175,23 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
                 Component.translatable("gui.infwhat_ars.source_well.apply"));
 
         Component hint = Component.translatable("gui.infwhat_ars.source_well.hint");
-        graphics.drawString(font, hint, 10, 176, COLOR_HINT, false);
+        font.draw(graphics, hint, 10, 176, COLOR_HINT, false);
         if (well != null) {
             Component buffer = Component.translatable("gui.infwhat_ars.source_well.buffer",
                     well.getSource(), well.getMaxSource());
-            graphics.drawString(font, buffer, 10, 188, COLOR_HINT, false);
+            font.draw(graphics, buffer, 10, 188, COLOR_HINT, false);
         }
     }
 
-    private void drawButton(GuiGraphics graphics, int x, int y, int width, int height,
+    private void drawButton(PoseStack graphics, int x, int y, int width, int height,
                             boolean active, Component label) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1,
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1,
                 active ? 0xFFC29C2A : 0xFF4B3B5D);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2,
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2,
                 active ? 0xFFDCC545 : 0xFF684B6D);
         int color = active ? 0xFF2B1F3B : 0xFFE8D8FF;
-        graphics.drawString(font, label, x + width / 2 - font.width(label) / 2,
+        font.draw(graphics, label, x + width / 2 - font.width(label) / 2,
                 y + (height - 8) / 2, color, false);
     }
 

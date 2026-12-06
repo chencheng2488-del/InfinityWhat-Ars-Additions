@@ -19,7 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+import com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry;
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.item.ModItems;
 import net.minecraft.world.item.ItemStack;

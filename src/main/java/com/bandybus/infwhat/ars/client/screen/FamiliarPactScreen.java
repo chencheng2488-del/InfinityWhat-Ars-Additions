@@ -6,10 +6,10 @@ import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
 import com.hollingsworth.arsnouveau.api.familiar.IFamiliar;
 import com.hollingsworth.arsnouveau.api.registry.FamiliarRegistry;
 import com.hollingsworth.arsnouveau.common.entity.familiar.FamiliarEntity;
-import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+import com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -88,9 +88,9 @@ public final class FamiliarPactScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(PoseStack graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);
-        graphics.fill(this.left, this.top, this.left + PANEL_W, this.top + PANEL_H, 0xE0181020);
+        fill(graphics, this.left, this.top, this.left + PANEL_W, this.top + PANEL_H, 0xE0181020);
         graphics.renderOutline(this.left, this.top, PANEL_W, PANEL_H, 0xFF8A6A3A);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
         graphics.drawCenteredString(this.font,
@@ -107,10 +107,10 @@ public final class FamiliarPactScreen extends Screen {
             boolean hovered = mouseX >= rowX && mouseX < rowX + rowW
                     && mouseY >= rowY && mouseY < rowY + ROW_H - 2;
             if (index == this.selected) {
-                graphics.fill(rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x803A2A12);
+                fill(graphics, rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x803A2A12);
                 graphics.renderOutline(rowX, rowY, rowW, ROW_H - 2, 0xFFD6B05A);
             } else if (hovered) {
-                graphics.fill(rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x403A2A12);
+                fill(graphics, rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x403A2A12);
             }
 
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
@@ -118,7 +118,7 @@ public final class FamiliarPactScreen extends Screen {
                     (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H - 5 - mouseY),
                     entry.entity);
 
-            graphics.drawString(this.font, entry.holder.getLangName(),
+            this.font.draw(graphics, entry.holder.getLangName(),
                     rowX + 48, rowY + 6, 0xFFF2E5C8, false);
             graphics.drawString(this.font,
                     Component.literal(entry.holder.getRegistryName().toString())
@@ -191,7 +191,7 @@ public final class FamiliarPactScreen extends Screen {
         return false;
     }
 
-    private void renderColors(GuiGraphics graphics, int mouseX, int mouseY) {
+    private void renderColors(PoseStack graphics, int mouseX, int mouseY) {
         if (this.selected < 0 || this.selected >= this.entries.size()) {
             return;
         }
@@ -210,8 +210,8 @@ public final class FamiliarPactScreen extends Screen {
             String color = colors.get(i);
             int x = this.left + 60 + i * 14;
             int y = this.top + COLOR_Y;
-            graphics.fill(x, y, x + 11, y + 11, 0xFF201810);
-            graphics.fill(x + 1, y + 1, x + 10, y + 10, FamiliarPactColors.swatchColor(color));
+            fill(graphics, x, y, x + 11, y + 11, 0xFF201810);
+            fill(graphics, x + 1, y + 1, x + 10, y + 10, FamiliarPactColors.swatchColor(color));
             if (color.equals(this.selectedColor)) {
                 graphics.renderOutline(x - 1, y - 1, 13, 13, 0xFFFFFFFF);
             } else if (mouseX >= x && mouseX < x + 11 && mouseY >= y && mouseY < y + 11) {

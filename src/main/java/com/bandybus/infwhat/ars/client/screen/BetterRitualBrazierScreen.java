@@ -4,7 +4,7 @@ import com.bandybus.infwhat.ars.block.entity.BetterRitualBrazierTile;
 import com.bandybus.infwhat.ars.menu.BetterRitualBrazierMenu;
 import com.bandybus.infwhat.ars.network.ModNetwork;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -80,25 +80,25 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME_INNER);
-        graphics.fill(leftPos, topPos, leftPos + WIDTH, topPos + 1, COLOR_FRAME);
-        graphics.fill(leftPos, topPos + HEIGHT - 1, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
-        graphics.fill(leftPos, topPos, leftPos + 1, topPos + HEIGHT, COLOR_FRAME);
-        graphics.fill(leftPos + WIDTH - 1, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
-        graphics.fill(leftPos + 1, topPos + 1, leftPos + WIDTH - 1, topPos + 2, COLOR_FRAME_TOP);
+    protected void renderBg(PoseStack graphics, float partialTick, int mouseX, int mouseY) {
+        fill(graphics, leftPos, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME_INNER);
+        fill(graphics, leftPos, topPos, leftPos + WIDTH, topPos + 1, COLOR_FRAME);
+        fill(graphics, leftPos, topPos + HEIGHT - 1, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
+        fill(graphics, leftPos, topPos, leftPos + 1, topPos + HEIGHT, COLOR_FRAME);
+        fill(graphics, leftPos + WIDTH - 1, topPos, leftPos + WIDTH, topPos + HEIGHT, COLOR_FRAME);
+        fill(graphics, leftPos + 1, topPos + 1, leftPos + WIDTH - 1, topPos + 2, COLOR_FRAME_TOP);
         drawFieldFrame(graphics, leftPos + 66, topPos + 28, 52, 16);
     }
 
-    private void drawFieldFrame(GuiGraphics graphics, int x, int y, int width, int height) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, COLOR_FRAME_INNER);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, COLOR_FRAME_TOP);
+    private void drawFieldFrame(PoseStack graphics, int x, int y, int width, int height) {
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1, COLOR_FRAME_INNER);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2, COLOR_FRAME_TOP);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 10, 8, COLOR_TITLE, false);
+    protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
+        font.draw(graphics, title, 10, 8, COLOR_TITLE, false);
 
         BetterRitualBrazierTile tile = brazier();
         boolean enabled = tile != null && tile.displayEnabled();
@@ -106,12 +106,12 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
         boolean freeItemsAllowed = tile != null && tile.configAllowsFreeItems();
         int max = tile == null ? 1 : tile.maxMultiplier();
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.speed"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.speed"),
                 10, 32, COLOR_LABEL, false);
-        graphics.drawString(font, "x", 124, 32, COLOR_HINT, false);
-        graphics.drawString(font, "/ " + max, 134, 32, COLOR_HINT, false);
+        font.draw(graphics, "x", 124, 32, COLOR_HINT, false);
+        font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.free_source"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_source"),
                 10, 58, COLOR_LABEL, false);
         drawButton(graphics, 162, 54, 44, 14, freeSource && freeSourceAllowed,
                 !freeSourceAllowed || !enabled,
@@ -119,21 +119,21 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
                         ? "gui.infwhat_ars.source_well.on"
                         : "gui.infwhat_ars.source_well.off"));
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.free_items"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_items"),
                 10, 82, COLOR_LABEL, false);
         drawButton(graphics, 162, 78, 44, 14, freeItems && freeItemsAllowed,
                 !freeItemsAllowed || !enabled,
                 Component.translatable(freeItems && freeItemsAllowed
                         ? "gui.infwhat_ars.source_well.on"
                         : "gui.infwhat_ars.source_well.off"));
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.free_items.hint"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_items.hint"),
                 10, 96, COLOR_HINT, false);
 
         drawButton(graphics, 70, 112, 80, 18, enabled, !enabled,
                 Component.translatable("gui.infwhat_ars.brazier.apply"));
 
         String ritualName = tile == null ? null : tile.ritualName();
-        graphics.drawString(font, ritualName == null
+        font.draw(graphics, ritualName == null
                         ? Component.translatable("gui.infwhat_ars.brazier.no_ritual")
                         : Component.translatable("gui.infwhat_ars.brazier.ritual", ritualName),
                 10, 134, COLOR_HINT, false);
@@ -142,25 +142,25 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
             return;
         }
         if (!enabled) {
-            graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.disabled"),
+            font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.disabled"),
                     10, 146, 0xFFFF5555, false);
         } else {
-            graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.status",
+            font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.status",
                     tile.storedMultiplier(), max), 10, 146, COLOR_LABEL, false);
         }
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.brazier.warning"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.warning"),
                 10, 158, COLOR_HINT, false);
     }
 
-    private void drawButton(GuiGraphics graphics, int x, int y, int width, int height,
+    private void drawButton(PoseStack graphics, int x, int y, int width, int height,
                             boolean active, boolean locked, Component label) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1,
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1,
                 locked ? 0xFF3A2E48 : active ? 0xFFC29C2A : 0xFF4B3B5D);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2,
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2,
                 locked ? 0xFF4B3B5D : active ? 0xFFDCC545 : 0xFF684B6D);
         int color = locked ? 0xFF8E7FAF : active ? 0xFF2B1F3B : 0xFFE8D8FF;
-        graphics.drawString(font, label, x + width / 2 - font.width(label) / 2,
+        font.draw(graphics, label, x + width / 2 - font.width(label) / 2,
                 y + (height - 8) / 2, color, false);
     }
 

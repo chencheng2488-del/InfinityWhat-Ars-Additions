@@ -22,7 +22,7 @@ import com.hollingsworth.arsnouveau.common.capability.IPlayerCap;
 import com.hollingsworth.arsnouveau.common.entity.familiar.FamiliarEntity;
 import com.hollingsworth.arsnouveau.common.network.Networking;
 import com.hollingsworth.arsnouveau.common.network.PacketSyncPlayerCap;
-import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+import com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -123,7 +123,7 @@ public final class ModNetwork {
         if (player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D) > 64.0D) {
             return null;
         }
-        BlockEntity blockEntity = player.level().getBlockEntity(pos);
+        BlockEntity blockEntity = player.getLevel().getBlockEntity(pos);
         return blockEntity instanceof SourceWellTile well ? well : null;
     }
 
@@ -131,7 +131,7 @@ public final class ModNetwork {
         if (player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D) > 64.0D) {
             return null;
         }
-        BlockEntity blockEntity = player.level().getBlockEntity(pos);
+        BlockEntity blockEntity = player.getLevel().getBlockEntity(pos);
         if (!(blockEntity instanceof SourceDeviceHost)) {
             return null;
         }
@@ -143,7 +143,7 @@ public final class ModNetwork {
     }
 
     private static void sendState(ServerPlayer player, BlockPos pos, SourceDeviceHost host) {
-        if (player.level() instanceof ServerLevel level) {
+        if (player.getLevel() instanceof ServerLevel level) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
                     new StateMessage(pos, host.createState(level)));
         }
@@ -207,7 +207,7 @@ public final class ModNetwork {
                 if (well != null) {
                     well.applySettings(message.rate, message.reachX, message.reachY, message.reachZ,
                             message.offsetX, message.offsetY, message.offsetZ, message.showRange);
-                    player.level().sendBlockUpdated(message.pos, well.getBlockState(),
+                    player.getLevel().sendBlockUpdated(message.pos, well.getBlockState(),
                             well.getBlockState(), 3);
                 }
             }
@@ -237,7 +237,7 @@ public final class ModNetwork {
                 SourceWellTile well = wellAt(player, message.pos);
                 if (well != null) {
                     well.toggleEnabled();
-                    player.level().sendBlockUpdated(message.pos, well.getBlockState(),
+                    player.getLevel().sendBlockUpdated(message.pos, well.getBlockState(),
                             well.getBlockState(), 3);
                 }
             }
@@ -365,7 +365,7 @@ public final class ModNetwork {
                     host.settings().setShowRange(message.showRange);
                     blockEntity.setChanged();
                     host.settingsChanged();
-                    player.level().sendBlockUpdated(message.pos, blockEntity.getBlockState(),
+                    player.getLevel().sendBlockUpdated(message.pos, blockEntity.getBlockState(),
                             blockEntity.getBlockState(), 3);
                     sendState(player, message.pos, host);
                 }
@@ -546,7 +546,7 @@ public final class ModNetwork {
             if (player != null
                     && player.distanceToSqr(message.pos.getX() + 0.5D, message.pos.getY() + 0.5D,
                     message.pos.getZ() + 0.5D) <= 64.0D
-                    && player.level().getBlockEntity(message.pos) instanceof BetterRitualBrazierTile tile) {
+                    && player.getLevel().getBlockEntity(message.pos) instanceof BetterRitualBrazierTile tile) {
                 tile.applySettings(message.multiplier, message.freeSource, message.freeItems);
             }
             context.setPacketHandled(true);
@@ -583,7 +583,7 @@ public final class ModNetwork {
             if (player != null
                     && player.distanceToSqr(message.pos.getX() + 0.5D, message.pos.getY() + 0.5D,
                     message.pos.getZ() + 0.5D) <= 64.0D
-                    && player.level().getBlockEntity(message.pos) instanceof ArcaneAcceleratorTile tile) {
+                    && player.getLevel().getBlockEntity(message.pos) instanceof ArcaneAcceleratorTile tile) {
                 tile.applySettings(message.multiplier, message.enabled);
             }
             context.setPacketHandled(true);
@@ -656,7 +656,7 @@ public final class ModNetwork {
                 return;
             }
 
-            ServerLevel level = (ServerLevel) player.level();
+            ServerLevel level = (ServerLevel) player.getLevel();
             IFamiliar familiar = data.getEntity(level);
             Entity entity = familiar.getThisEntity();
             if (!message.color.isEmpty() && entity instanceof FamiliarEntity familiarEntity) {

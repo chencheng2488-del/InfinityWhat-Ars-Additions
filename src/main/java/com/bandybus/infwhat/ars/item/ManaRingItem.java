@@ -1,7 +1,7 @@
 package com.bandybus.infwhat.ars.item;
 
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
-import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
+import com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,7 +31,7 @@ public class ManaRingItem extends Item implements ICurioItem {
     @Override
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         LivingEntity wearer = slotContext.entity();
-        if (!(wearer instanceof Player player) || player.level().isClientSide) {
+        if (!(wearer instanceof Player player) || player.getLevel().isClientSide) {
             return;
         }
         if (!ArsAdditionConfig.manaRingEnabled()) {

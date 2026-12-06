@@ -68,7 +68,7 @@ public class SourceEndpointMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D) <= 64.0D
-                && player.level().getBlockEntity(pos) instanceof SourceDeviceHost;
+                && player.getLevel().getBlockEntity(pos) instanceof SourceDeviceHost;
     }
 
     @Override

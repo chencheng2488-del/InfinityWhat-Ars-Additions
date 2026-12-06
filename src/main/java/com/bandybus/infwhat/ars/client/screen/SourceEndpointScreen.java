@@ -9,7 +9,7 @@ import com.bandybus.infwhat.ars.network.ModNetwork;
 import com.bandybus.topolib.forge.v1_19_2.client.EndpointScreen;
 import com.bandybus.topolib.forge.v1_19_2.menu.EndpointMenu;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -165,8 +165,8 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
     }
 
     @Override
-    protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, WIDTH, HEIGHT);
+    protected void renderBg(PoseStack graphics, float partialTick, int mouseX, int mouseY) {
+        blit(graphics, TEXTURE, leftPos, topPos, 0, 0, WIDTH, HEIGHT);
         if (screenPage == Page.RUN) {
             drawFieldFrame(graphics, leftPos + 72, topPos + 27, 60, 16);
         } else {
@@ -179,23 +179,23 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
         }
     }
 
-    private void drawFieldFrame(GuiGraphics graphics, int x, int y, int width, int height) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFF1E1428);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, 0xFF5A3A1E);
+    private void drawFieldFrame(PoseStack graphics, int x, int y, int width, int height) {
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1, 0xFF1E1428);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2, 0xFF5A3A1E);
     }
 
     @Override
-    protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
         SourceDeviceState state = menu.state();
         SourceDeviceKind kind = menu.kind();
 
-        graphics.drawString(font, kind.title(), 10, 7, COLOR_TEXT, false);
+        font.draw(graphics, kind.title(), 10, 7, COLOR_TEXT, false);
         String network = state == null ? "" : state.networkName();
         if (network == null || network.isEmpty()) {
             network = Component.translatable("gui.infwhat_ars.network.none").getString();
         }
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.network",
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.network",
                 trim(network, 132)).getString(), 10, 18, COLOR_SUBTLE, false);
 
         if (kind.hasRange()) {
@@ -218,23 +218,23 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
         }
     }
 
-    private void renderRunPage(GuiGraphics graphics, int mouseX, int mouseY,
+    private void renderRunPage(PoseStack graphics, int mouseX, int mouseY,
                                SourceDeviceState state, SourceDeviceKind kind) {
-        graphics.drawString(font, kind.rateLabel(), 10, 31, COLOR_TEXT, false);
-        graphics.drawString(font, "/t", 162, 31, COLOR_SUBTLE, false);
+        font.draw(graphics, kind.rateLabel(), 10, 31, COLOR_TEXT, false);
+        font.draw(graphics, "/t", 162, 31, COLOR_SUBTLE, false);
         drawApplyButton(graphics, 132, 27);
 
         if (kind.showBuffer() && state != null) {
-            graphics.drawString(font, Component.translatable("gui.infwhat_ars.buffer"),
+            font.draw(graphics, Component.translatable("gui.infwhat_ars.buffer"),
                     10, 45, COLOR_TEXT, false);
             drawBufferBar(graphics, 70, 44, 140, 12, state.buffer(), state.bufferMax());
-            graphics.drawString(font, formatMana(state.buffer()) + " / " + formatMana(state.bufferMax()),
+            font.draw(graphics, formatMana(state.buffer()) + " / " + formatMana(state.bufferMax()),
                     90, 46, 0xFF2B1F3B, false);
         }
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.links"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.links"),
                 10, 62, COLOR_TEXT, false);
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.direction"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.direction"),
                 188, 62, COLOR_SUBTLE, false);
 
         if (state == null) {
@@ -242,7 +242,7 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
         }
         List<SourceLinkEntry> links = state.links();
         if (links.isEmpty()) {
-            graphics.drawString(font, Component.translatable("gui.infwhat_ars.no_links"),
+            font.draw(graphics, Component.translatable("gui.infwhat_ars.no_links"),
                     12, 78, COLOR_SUBTLE, false);
             return;
         }
@@ -258,51 +258,51 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
             boolean hovered = mouseX >= leftPos + 8 && mouseX < leftPos + 212
                     && mouseY >= topPos + y && mouseY < topPos + y + 19;
             if (hovered) {
-                graphics.fill(8, y, 212, y + 19, 0x33FF6FE0);
+                fill(graphics, 8, y, 212, y + 19, 0x33FF6FE0);
             }
-            graphics.drawString(font, arrow(entry.direction()), 12, y + 8,
+            font.draw(graphics, arrow(entry.direction()), 12, y + 8,
                     directionColor(entry.direction()), false);
-            graphics.drawString(font, trim(entry.label(), 100), 26, y + 3, COLOR_TEXT, false);
+            font.draw(graphics, trim(entry.label(), 100), 26, y + 3, COLOR_TEXT, false);
             if (entry.auto()) {
-                graphics.drawString(font, Component.translatable("gui.infwhat_ars.auto"),
+                font.draw(graphics, Component.translatable("gui.infwhat_ars.auto"),
                         136, y + 3, 0xFFFF4FD8, false);
             }
-            graphics.drawString(font, entry.pos().getX() + ", " + entry.pos().getY() + ", "
+            font.draw(graphics, entry.pos().getX() + ", " + entry.pos().getY() + ", "
                     + entry.pos().getZ(), 26, y + 12, COLOR_SUBTLE, false);
             Component direction = Component.translatable(directionKey(entry.direction()));
-            graphics.drawString(font, direction, 212 - font.width(direction), y + 8,
+            font.draw(graphics, direction, 212 - font.width(direction), y + 8,
                     directionColor(entry.direction()), false);
         }
 
         int pages = pageCount(links.size());
         if (pages > 1) {
             if (listPage > 0) {
-                graphics.blit(TEXTURE, 96, 194, 224, 32, 12, 12);
+                blit(graphics, TEXTURE, 96, 194, 224, 32, 12, 12);
             }
             if (listPage < pages - 1) {
-                graphics.blit(TEXTURE, 140, 194, 238, 32, 12, 12);
+                blit(graphics, TEXTURE, 140, 194, 238, 32, 12, 12);
             }
             // The arrows sit at 96..108 and 140..152, so 124 is the visual midpoint.
             String pageText = (listPage + 1) + "/" + pages;
-            graphics.drawString(font, pageText, 124 - font.width(pageText) / 2, 196,
+            font.draw(graphics, pageText, 124 - font.width(pageText) / 2, 196,
                     COLOR_NUMBER, true);
         }
     }
 
-    private void renderSettingsPage(GuiGraphics graphics) {
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.range"),
+    private void renderSettingsPage(PoseStack graphics) {
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.range"),
                 10, 44, COLOR_TEXT, false);
-        graphics.drawString(font, "X", 60, 30, COLOR_SUBTLE, false);
-        graphics.drawString(font, "Y", 100, 30, COLOR_SUBTLE, false);
-        graphics.drawString(font, "Z", 140, 30, COLOR_SUBTLE, false);
+        font.draw(graphics, "X", 60, 30, COLOR_SUBTLE, false);
+        font.draw(graphics, "Y", 100, 30, COLOR_SUBTLE, false);
+        font.draw(graphics, "Z", 140, 30, COLOR_SUBTLE, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.offset"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.offset"),
                 10, 74, COLOR_TEXT, false);
-        graphics.drawString(font, "X", 60, 60, COLOR_SUBTLE, false);
-        graphics.drawString(font, "Y", 100, 60, COLOR_SUBTLE, false);
-        graphics.drawString(font, "Z", 140, 60, COLOR_SUBTLE, false);
+        font.draw(graphics, "X", 60, 60, COLOR_SUBTLE, false);
+        font.draw(graphics, "Y", 100, 60, COLOR_SUBTLE, false);
+        font.draw(graphics, "Z", 140, 60, COLOR_SUBTLE, false);
 
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.show_range"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.show_range"),
                 10, 104, COLOR_TEXT, false);
         drawSmallButton(graphics, 176, 101, showRange,
                 Component.translatable(showRange
@@ -311,7 +311,7 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
                 Component.translatable("gui.infwhat_ars.apply_settings"));
         drawWideButton(graphics, 118, 126, 60, 16,
                 Component.translatable("gui.infwhat_ars.reset_auto"));
-        graphics.drawString(font, Component.translatable("gui.infwhat_ars.range.hint"),
+        font.draw(graphics, Component.translatable("gui.infwhat_ars.range.hint"),
                 10, 150, COLOR_SUBTLE, false);
     }
 
@@ -345,30 +345,30 @@ public class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpoint
         return 0xFF9B6CFF;
     }
 
-    private void drawSmallButton(GuiGraphics graphics, int x, int y, boolean on, Component label) {
-        graphics.blit(TEXTURE, x, y, 224, on ? 0 : 16, 24, 14);
+    private void drawSmallButton(PoseStack graphics, int x, int y, boolean on, Component label) {
+        blit(graphics, TEXTURE, x, y, 224, on ? 0 : 16, 24, 14);
         int color = on ? 0xFFF7E5FF : 0xFFE8D8FF;
-        graphics.drawString(font, label, x + 12 - font.width(label) / 2, y + 3, color, false);
+        font.draw(graphics, label, x + 12 - font.width(label) / 2, y + 3, color, false);
     }
 
-    private void drawApplyButton(GuiGraphics graphics, int x, int y) {
+    private void drawApplyButton(PoseStack graphics, int x, int y) {
         drawWideButton(graphics, x, y, 26, 16,
                 Component.translatable("gui.infwhat_ars.apply"));
     }
 
-    private void drawWideButton(GuiGraphics graphics, int x, int y, int width, int height,
+    private void drawWideButton(PoseStack graphics, int x, int y, int width, int height,
                                 Component label) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFFC29C2A);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 2, 0xFFDCC545);
-        graphics.drawString(font, label, x + width / 2 - font.width(label) / 2, y + 4,
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1, 0xFFC29C2A);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + 2, 0xFFDCC545);
+        font.draw(graphics, label, x + width / 2 - font.width(label) / 2, y + 4,
                 0xFF2B1F3B, false);
     }
 
-    private void drawBufferBar(GuiGraphics graphics, int x, int y, int width, int height,
+    private void drawBufferBar(PoseStack graphics, int x, int y, int width, int height,
                                long value, long max) {
-        graphics.fill(x, y, x + width, y + height, COLOR_FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, COLOR_WELL);
+        fill(graphics, x, y, x + width, y + height, COLOR_FRAME);
+        fill(graphics, x + 1, y + 1, x + width - 1, y + height - 1, COLOR_WELL);
         if (max > 0L) {
             int filled = (int) Math.round((width - 2) * Math.min(1.0D, value / (double) max));
             if (filled > 0) {
