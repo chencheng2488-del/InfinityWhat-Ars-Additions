@@ -2,7 +2,7 @@
 
 简体中文 | [English](#english)
 
-> **当前 `main` 分支对应 Minecraft 1.20.1 / Forge。**
+> **当前分支对应 Minecraft 1.21.1 / NeoForge。**
 
 Infinity What 的可选 **Ars Nouveau（新生魔艺）** 联动附属。它把 Ars Nouveau 里重复出现的魔源生产、魔源布线、仪式读条、法术解锁、附魔/灌注等待和使魔绑定，做成可配置的方块与物品。
 
@@ -33,7 +33,7 @@ Infinity What 的可选 **Ars Nouveau（新生魔艺）** 联动附属。它把 
 
 | 分支 | Minecraft | 加载器 | Ars Nouveau | Infinity What | Topolib | Java |
 |---|---|---|---|---|---|---|
-| `main` | 1.20.1 | Forge 47.4.10 | 4.12.7+ | 2.2.0+ | 1.0.0+ | 17 |
+| `1.21.1-NeoForge` | 1.21.1 | NeoForge 21.1.268 | 5.14.0+ | 2.2.0+ | 1.0.0-rc.1+ | 21 |\n| `main` | 1.20.1 | Forge 47.4.10 | 4.12.7+ | 2.2.0+ | 1.0.0+ | 17 |
 
 ## 依赖
 
@@ -84,7 +84,7 @@ dependencies {
 ./gradlew build
 ```
 
-Java 17。产物：`build/libs/Infwhat_Ars_Additions-1.20.1-Forge-<version>.jar`。
+Java 17。产物：`build/libs/Infwhat_Ars_Additions-1.21.1-NeoForge-<version>.jar`。
 
 ## 状态
 
@@ -148,7 +148,7 @@ dependencies {
 ./gradlew build
 ```
 
-Java 17. Output: `build/libs/Infwhat_Ars_Additions-1.20.1-Forge-<version>.jar`.
+Java 17. Output: `build/libs/Infwhat_Ars_Additions-1.21.1-NeoForge-<version>.jar`.
 
 ### Status
 
