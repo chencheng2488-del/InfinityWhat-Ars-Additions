@@ -47,4 +47,4 @@ RCON topolib stats     -> 节点 3  网络 0  版本 4
 说明：Familiar Pact 界面、文字、按钮和 Amethyst Golem / Bookwyrm / Drygmy
 的 3D 预览均已渲染。1.21.1 的 `renderEntityInInventoryFollowsMouse` 参数为
 `(graphics, x1, y1, x2, y2, scale, yOffset, mouseX, mouseY, entity)`，
-mouseX/mouseY 必须传绝对坐标，模型会跟随鼠标转动。
+mouseX/mouseY 必须传绝对坐标，模型会跟随鼠标转动；传差值会变成反向。

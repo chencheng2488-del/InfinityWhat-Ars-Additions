@@ -130,8 +130,7 @@ public final class FamiliarPactScreen extends Screen {
             }
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
                     rowX + 4, rowY + 2, rowX + 40, rowY + ROW_H - 4, 17, 0.0F,
-                    (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H / 2 - mouseY),
-                    entry.entity);
+                    (float) mouseX, (float) mouseY, entry.entity);
             graphics.drawString(this.font, entry.holder.getLangName(),
                     rowX + 48, rowY + 6, 0xFFF2E5C8, false);
             graphics.drawString(this.font,
