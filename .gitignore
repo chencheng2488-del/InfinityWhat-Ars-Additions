@@ -35,3 +35,6 @@ reference/
 release/
 *.log.gz
 *.log.err
+
+# local compile-only 1.21.1 mod jars (not redistributed)
+libs/*.jar

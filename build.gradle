@@ -2,11 +2,7 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev.legacyforge' version '2.0.148'
-}
-
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
+    id 'net.neoforged.moddev' version '2.0.148'
 }
 
 version = mod_version
@@ -14,65 +10,38 @@ group = mod_group_id
 
 repositories {
     mavenCentral()
-    maven {
-        // Curios API
-        url = 'https://maven.theillusivec4.top/'
-    }
-    maven {
-        // GeckoLib（MIT）；不把 jar 打进仓库
-        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-    }
-    maven {
-        url = 'https://maven.minecraftforge.net'
-    }
-    maven {
-        // Ars Nouveau, Botania and other BlameJared-hosted mods.
-        url = 'https://maven.blamejared.com'
-    }
-    mavenLocal()
-    maven {
-        // Topolib 的 JitPack 构建
-        url = 'https://jitpack.io'
-    }
+    maven { url = 'https://maven.theillusivec4.top/' }
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    maven { url = 'https://maven.blamejared.com' }
+    maven { url = 'https://jitpack.io' }
 }
 
 base {
-    archivesName = "Infwhat_Ars_Additions_${project.minecraft_version}Forge_${project.mod_version}"
+    archivesName = "Infwhat_Ars_Additions_${project.minecraft_version}NeoForge_${project.mod_version}"
 }
 
 tasks.named('jar', Jar).configure {
-    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-Forge-${project.mod_version}.jar"
+    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-NeoForge-${project.mod_version}.jar"
 }
 
-tasks.matching { it.name == 'reobfJar' }.configureEach {
-    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-Forge-${project.mod_version}.jar"
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '500']
 }
 
-// Mojang ships Java 17 to end users in 1.20.1.
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-legacyForge {
-    enable {
-        forgeVersion = project.minecraft_version + '-' + project.forge_version
-    }
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
+neoForge {
+    version = project.neo_version
 
     runs {
         client {
             client()
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
-
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
         }
-
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
@@ -92,42 +61,29 @@ sourceSets.main.resources {
     exclude("**/.cache/**")
 }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-}
-obfuscation {
-    createRemappingConfiguration(configurations.localRuntime)
-}
-
 dependencies {
-    // Ars Nouveau is required at runtime. Its Maven artifact is already deobfuscated,
-    // so it is a compile-only dependency and is never bundled into this add-on.
-    compileOnly "com.hollingsworth.ars_nouveau:ars_nouveau-1.20.1:${ars_version}"
-    // RitualBrazierTile implements GeckoLib's GeoBlockEntity, so the type has to be on the
-    // compile classpath. The jar is already shipped by Ars at runtime and is not bundled.
-    compileOnly 'software.bernie.geckolib:geckolib-forge-1.20.1:4.8.5'
-    compileOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
-
-    // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
-    // 运行期仍需把 topolib-forge 作为独立模组放进 mods（mods.toml 已声明依赖）。
-    implementation "com.github.chencheng2488-del.Bandybus-Topolib:topolib-forge-1.20.1:${topolib_version}"
+    compileOnly files(
+            "libs/ars_nouveau-1.21.1-5.14.0.jar",
+            "libs/geckolib-neoforge-1.21.1-4.9.6.jar",
+            "libs/curios-neoforge-9.6.1+1.21.1.jar")
+    implementation "com.github.chencheng2488-del.Bandybus-Topolib:${topolib_module}:${topolib_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
             minecraft_version        : minecraft_version,
             minecraft_version_range  : minecraft_version_range,
-            forge_version            : forge_version,
-            forge_version_range      : forge_version_range,
+            neo_version              : neo_version,
+            neo_version_range        : loader_version_range,
             loader_version_range     : loader_version_range,
-            mod_id                   : mod_id,
-            mod_name                 : mod_name,
-            mod_license              : mod_license,
-            mod_version              : mod_version,
-            mod_authors              : mod_authors,
-            mod_description          : mod_description,
-            topolib_version_range    : topolib_version_range,
-            curios_version_range     : curios_version_range
+            ars_version              : ars_version,
+            ars_version_range        : ars_version_range,
+            curios_version           : curios_version,
+            curios_version_range     : curios_version_range,
+            geckolib_version         : geckolib_version,
+            geckolib_version_range   : geckolib_version_range,
+            topolib_version          : topolib_version,
+            topolib_version_range    : topolib_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties
@@ -135,7 +91,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     into "build/generated/sources/modMetadata"
 }
 sourceSets.main.resources.srcDir generateModMetadata
-legacyForge.ideSyncTask generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
 publishing {
     publications {
@@ -148,19 +104,4 @@ publishing {
             url "file://${project.projectDir}/repo"
         }
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
-}
-
-processResources {
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
