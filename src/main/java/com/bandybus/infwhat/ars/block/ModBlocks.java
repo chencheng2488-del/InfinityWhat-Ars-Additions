@@ -47,7 +47,11 @@ public final class ModBlocks {
                     .noOcclusion()
                     .requiresCorrectToolForDrops()));
 
-    public static final BetterRitualBrazierBlock BETTER_RITUAL_BRAZIER = new BetterRitualBrazierBlock();
+    public static final RegistryObject<Block> BETTER_RITUAL_BRAZIER = BLOCKS.register(
+            "better_ritual_brazier", () -> new BetterRitualBrazierBlock(BlockBehaviour.Properties
+                    .of(Material.STONE).noOcclusion()
+                    .lightLevel(state -> state.getValue(BetterRitualBrazierBlock.LIT) ? 15 : 0)
+                    .strength(2.0F, 6.0F)));
 
     public static final RegistryObject<Block> ARCANE_ACCELERATOR = BLOCKS.register(
             "arcane_accelerator", () -> new ArcaneAcceleratorBlock(BlockBehaviour.Properties.of(Material.STONE)
@@ -66,7 +70,7 @@ public final class ModBlocks {
                 () -> new SourceEndpointBlockItem(SOURCE_ANCHOR.get(), new Item.Properties(),
                         "tooltip.infwhat_ars.source_anchor"));
         ModItems.ITEMS.register("better_ritual_brazier",
-                () -> new BetterRitualBrazierBlockItem(BETTER_RITUAL_BRAZIER,
+                () -> new BetterRitualBrazierBlockItem(BETTER_RITUAL_BRAZIER.get(),
                         new Item.Properties()));
         ModItems.ITEMS.register("arcane_accelerator",
                 () -> new BlockItem(ARCANE_ACCELERATOR.get(), new Item.Properties()));

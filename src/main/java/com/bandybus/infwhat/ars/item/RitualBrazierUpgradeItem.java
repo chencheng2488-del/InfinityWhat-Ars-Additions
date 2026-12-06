@@ -62,7 +62,7 @@ public class RitualBrazierUpgradeItem extends Item {
                 && state.getValue(RitualBrazierBlock.LIT);
         CompoundTag saved = blockEntity.saveWithoutMetadata();
 
-        BlockState upgraded = ModBlocks.BETTER_RITUAL_BRAZIER.defaultBlockState();
+        BlockState upgraded = ModBlocks.BETTER_RITUAL_BRAZIER.get().defaultBlockState();
         if (upgraded.hasProperty(RitualBrazierBlock.LIT)) {
             upgraded = upgraded.setValue(RitualBrazierBlock.LIT, lit);
         }

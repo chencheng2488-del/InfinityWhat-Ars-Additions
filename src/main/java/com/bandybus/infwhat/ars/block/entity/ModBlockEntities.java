@@ -28,7 +28,7 @@ public final class ModBlockEntities {
 
     public static final RegistryObject<BlockEntityType<BetterRitualBrazierTile>> BETTER_RITUAL_BRAZIER =
             BLOCK_ENTITIES.register("better_ritual_brazier", () -> BlockEntityType.Builder.of(
-                    BetterRitualBrazierTile::new, ModBlocks.BETTER_RITUAL_BRAZIER).build(null));
+                    BetterRitualBrazierTile::new, ModBlocks.BETTER_RITUAL_BRAZIER.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<ArcaneAcceleratorTile>> ARCANE_ACCELERATOR =
             BLOCK_ENTITIES.register("arcane_accelerator", () -> BlockEntityType.Builder.of(
