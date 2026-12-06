@@ -41,11 +41,11 @@ base {
 }
 
 tasks.named('jar', Jar).configure {
-    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-Forge-${project.mod_version}.jar"
+    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-NeoForge-${project.mod_version}.jar"
 }
 
 tasks.matching { it.name == 'reobfJar' }.configureEach {
-    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-Forge-${project.mod_version}.jar"
+    archiveFileName = "Infwhat_Ars_Additions-${project.minecraft_version}-NeoForge-${project.mod_version}.jar"
 }
 
 // Mojang ships Java 17 to end users in 1.20.1.
@@ -53,7 +53,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 legacyForge {
     enable {
-        forgeVersion = project.minecraft_version + '-' + project.forge_version
+        neoForgeVersion = project.minecraft_version + '-' + project.neo_version
     }
 
     parchment {
@@ -110,7 +110,7 @@ dependencies {
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
     // 运行期仍需把 topolib-forge 作为独立模组放进 mods（mods.toml 已声明依赖）。
-    implementation "com.github.chencheng2488-del.Bandybus-Topolib:topolib-forge-1.20.1:${topolib_version}"
+    implementation "com.github.chencheng2488-del.Bandybus-Topolib:${topolib_module}:${topolib_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
