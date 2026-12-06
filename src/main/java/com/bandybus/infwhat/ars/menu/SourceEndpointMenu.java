@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.NetworkHooks;
 
 /** Slot-less menu backing the endpoint GUI; all state is synced through packets. */
 public class SourceEndpointMenu extends AbstractContainerMenu {
@@ -23,7 +22,7 @@ public class SourceEndpointMenu extends AbstractContainerMenu {
     public static void open(ServerPlayer player, BlockPos pos, SourceDeviceKind kind) {
         com.bandybus.infwhat.ars.InfinityWhatArs.LOGGER.info(
                 "[topolib] open endpoint menu {} kind={}", pos, kind);
-        NetworkHooks.openScreen(player, new SimpleMenuProvider(
+        player.openMenu( new SimpleMenuProvider(
                         (windowId, inventory, p) -> new SourceEndpointMenu(windowId, inventory,
                                 pos, kind),
                         kind.title()),

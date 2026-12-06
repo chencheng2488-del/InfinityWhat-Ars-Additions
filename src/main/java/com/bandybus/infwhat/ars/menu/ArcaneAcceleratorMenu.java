@@ -10,7 +10,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.NetworkHooks;
 
 /** Slot-less menu backing the Arcane Accelerator panel. */
 public class ArcaneAcceleratorMenu extends AbstractContainerMenu {
@@ -18,7 +17,7 @@ public class ArcaneAcceleratorMenu extends AbstractContainerMenu {
     private final BlockPos pos;
 
     public static void open(ServerPlayer player, BlockPos pos) {
-        NetworkHooks.openScreen(player, new SimpleMenuProvider(
+        player.openMenu( new SimpleMenuProvider(
                         (windowId, inventory, p) -> new ArcaneAcceleratorMenu(windowId, inventory, pos),
                         Component.translatable("block.infwhat_ars.arcane_accelerator")),
                 buffer -> buffer.writeBlockPos(pos));

@@ -27,6 +27,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import org.joml.Matrix4f;
 
 import java.util.HashSet;
@@ -41,8 +42,8 @@ import java.util.Set;
  * beam without any shader or texture dependency. The block selected as the linker's source is
  * outlined so the player can see what will be connected next.
  */
-@Mod.EventBusSubscriber(modid = InfinityWhatArs.MOD_ID,
-        bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@EventBusSubscriber(modid = InfinityWhatArs.MOD_ID,
+        bus = EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class SourceLinkRenderer {
 
     private static final int CHUNK_RADIUS = 3;

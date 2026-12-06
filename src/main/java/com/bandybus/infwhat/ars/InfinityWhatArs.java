@@ -9,6 +9,7 @@ import com.bandybus.infwhat.ars.menu.ModMenus;
 import com.bandybus.infwhat.ars.network.ModNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.ModContainer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

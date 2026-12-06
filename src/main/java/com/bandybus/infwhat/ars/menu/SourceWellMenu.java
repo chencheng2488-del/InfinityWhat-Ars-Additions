@@ -10,7 +10,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.NetworkHooks;
 
 /** Slot-less menu backing the Source Well panel; state lives in the block entity. */
 public class SourceWellMenu extends AbstractContainerMenu {
@@ -20,7 +19,7 @@ public class SourceWellMenu extends AbstractContainerMenu {
     public static void open(ServerPlayer player, BlockPos pos) {
         com.bandybus.infwhat.ars.InfinityWhatArs.LOGGER.info(
                 "[topolib] open well menu {}", pos);
-        NetworkHooks.openScreen(player, new SimpleMenuProvider(
+        player.openMenu( new SimpleMenuProvider(
                         (windowId, inventory, p) -> new SourceWellMenu(windowId, inventory, pos),
                         Component.translatable("block.infwhat_ars.source_well")),
                 buffer -> buffer.writeBlockPos(pos));

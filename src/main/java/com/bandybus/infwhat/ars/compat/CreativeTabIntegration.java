@@ -8,12 +8,13 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 /**
  * Puts the add-on's items into the Infinity What core mod's creative tab instead of registering
  * a separate tab.
  */
-@Mod.EventBusSubscriber(modid = InfinityWhatArs.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = InfinityWhatArs.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class CreativeTabIntegration {
 
     private static final String CORE_MOD_ID = "infwhat";
