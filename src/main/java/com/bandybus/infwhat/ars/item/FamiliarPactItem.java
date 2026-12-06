@@ -35,9 +35,9 @@ public class FamiliarPactItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip,
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> tooltip,
                                 TooltipFlag flag) {
-        super.appendHoverText(stack, level, tooltip, flag);
+        super.appendHoverText(stack, context, tooltip, flag);
         tooltip.add(Component.translatable("tooltip.infwhat_ars.familiar_pact")
                 .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tooltip.infwhat_ars.familiar_pact.hint")

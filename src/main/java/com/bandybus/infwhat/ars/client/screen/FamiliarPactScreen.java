@@ -89,7 +89,7 @@ public final class FamiliarPactScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics);
+        this.renderBackground(graphics, mouseX, mouseY, partialTick);
         graphics.fill(this.left, this.top, this.left + PANEL_W, this.top + PANEL_H, 0xE0181020);
         graphics.renderOutline(this.left, this.top, PANEL_W, PANEL_H, 0xFF8A6A3A);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
@@ -114,9 +114,7 @@ public final class FamiliarPactScreen extends Screen {
             }
 
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
-                    rowX + 22, rowY + ROW_H - 5, 17,
-                    (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H - 5 - mouseY),
-                    entry.entity);
+                    rowX + 22, rowY + ROW_H - 5, 17, 0, 0, 0, 0.0F, 0.0F, entry.entity);
 
             graphics.drawString(this.font, entry.holder.getLangName(),
                     rowX + 48, rowY + 6, 0xFFF2E5C8, false);

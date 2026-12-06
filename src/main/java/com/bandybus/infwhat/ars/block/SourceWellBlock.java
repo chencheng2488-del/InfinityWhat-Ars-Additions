@@ -41,6 +41,13 @@ import org.joml.Vector3f;
  * The front panel faces the player who placed it, and the basin visibly empties when disabled.
  */
 public class SourceWellBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<SourceWellBlock> CODEC =
+            simpleCodec(SourceWellBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
 
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty ENABLED = BooleanProperty.create("enabled");
