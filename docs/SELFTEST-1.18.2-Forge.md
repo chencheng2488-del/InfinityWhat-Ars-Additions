@@ -25,34 +25,25 @@ Infinity What 1.18.2-forge 2.2.0
 ## 生产服务端
 
 ```text
-[Server thread/INFO] [minecraft/DedicatedServer]: Done (3.000s)!
+[Server thread/INFO] [minecraft/DedicatedServer]: Done (11.676s)!
 [TopolibSetup]: [topolib] registered 7 node types
 RCON infwhatars events -> settlements=0 networks=0 links=0
 ```
 
-'## 客户端
+## 真实客户端
 
-真实客户端通过：
+`D:\xrk\versions\1.18.2-Forge_40.3.12`，Java 17，LWJGL 3.2.2。
 
 ```text
-Connected to a modded server.
-[InfinityWhatArs]: [SELFTEST] gui_open familiar_pact
-[InfinityWhatArs]: [SELFTEST] screenshot_saved
+[Render thread/INFO] [minecraft/ConnectScreen]: Connecting to 127.0.0.1, 25601
+[Netty Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[Render thread/INFO] [InfinityWhatArs/]: [SELFTEST] gui_open familiar_pact
+[Render thread/INFO] [InfinityWhatArs/]: [SELFTEST] screenshot_saved
 ```
 
 截图：`docs/client-gui-familiar-pact-1.18.2-forge.png`
 
-说明：Ars 2.9 只有 Bookwyrm / Drygmy / Starbuncle 三个 familiar，
-界面和模型正常显示。'
-
-`D:\xrk\versions\1.18.2-Forge_40.3.12` 启动失败：
-
-```text
-[LWJGL] [ERROR] Incompatible Java and native library versions detected.
-EXCEPTION_ACCESS_VIOLATION
-```
-
-尚未进入游戏，客户端未验收。
+Ars 2.9 只有 Bookwyrm / Drygmy / Starbuncle 三个 familiar，界面和模型正常显示。
 
 ## 功能处理
 
