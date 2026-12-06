@@ -5,7 +5,7 @@ It turns the repetitive parts of Ars Nouveau — source production, source routi
 ritual waiting, glyph knowledge and familiar binding — into configurable quality-of-life
 blocks and items.
 
-一只 **Ars Nouveau（新生魔艺）** 的联动附属，依赖 **Infinity What** 本体。
+**Infinity What**与**Ars Nouveau（新生魔艺）** 的联动附属，依赖 **Infinity What** 本体。
 目标是把魔源生产、魔源布线、仪式读条、法术解锁、附魔/灌注等待和使魔绑定这些重复流程
 变成可跳过的“轮椅”；所有跳过类功能默认关闭或低倍率，服务器可整体禁用。
 
