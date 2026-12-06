@@ -50,7 +50,7 @@ Ars 没有 Fabric、1.16.5、1.12.2 版本，因此本附属**不做 Fabric / 1.
 
 ## 2. 代码耦合度（当前 1.20.1 Forge）
 
-扫描 `Forge/1.20.1/src/main/java`：
+扫描 `src/main/java`：
 
 ```text
 Java 文件        59
@@ -277,4 +277,4 @@ main                 1.20.1 Forge（当前）
 - Modrinth API：`project/ars-nouveau`、`project/ars-nouveau/version`（2026-12-06）
 - GitHub：`Infinity-What` 分支列表、本仓库源码扫描
 - Topolib：`docs/status/VERSION_MATRIX.md`、`v1.0.2` JitPack 模块
-- 本仓库：`Forge/1.20.1/src/main` 统计（59 文件 / 6,581 行 / 45 Ars import / 0 mixin）
+- 本仓库：`src/main` 统计（59 文件 / 6,581 行 / 45 Ars import / 0 mixin）
