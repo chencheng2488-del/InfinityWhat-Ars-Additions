@@ -253,13 +253,13 @@ public class SourceWellTile extends SourceJarTile {
 
     @Override
     public void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
         settings.save(tag);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         settings.load(tag);
         targets.clear();
         ListTag list = tag.getList(TAG_TARGETS, Tag.TAG_LONG);
@@ -275,7 +275,7 @@ public class SourceWellTile extends SourceJarTile {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
         CompoundTag tag = super.getUpdateTag();
         ListTag list = new ListTag();
         for (BlockPos target : targets) {

@@ -237,8 +237,8 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         settings.save(tag);
         if (owner != null) {
             tag.putUUID(TAG_OWNER, owner);
@@ -252,8 +252,8 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         settings.load(tag);
         owner = tag.hasUUID(TAG_OWNER) ? tag.getUUID(TAG_OWNER) : null;
         clientLinks.clear();
@@ -263,8 +263,8 @@ public abstract class AbstractSourceEndpointTile extends BlockEntity implements 
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     @Override

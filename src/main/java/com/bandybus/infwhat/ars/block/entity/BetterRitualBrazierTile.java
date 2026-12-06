@@ -167,13 +167,13 @@ public class BetterRitualBrazierTile extends RitualBrazierTile {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     @Override
     public void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
         tag.putInt(TAG_MULTIPLIER, speedMultiplier);
         tag.putBoolean(TAG_FREE_SOURCE, freeSource);
         tag.putBoolean(TAG_FREE_ITEMS, freeItems);
@@ -182,8 +182,8 @@ public class BetterRitualBrazierTile extends RitualBrazierTile {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         speedMultiplier = Mth.clamp(tag.getInt(TAG_MULTIPLIER), 1,
                 ArsAdditionConfig.betterBrazierMaxMultiplier());
         freeSource = tag.getBoolean(TAG_FREE_SOURCE);

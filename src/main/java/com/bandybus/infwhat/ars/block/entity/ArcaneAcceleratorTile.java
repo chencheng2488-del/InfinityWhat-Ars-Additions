@@ -164,13 +164,13 @@ public class ArcaneAcceleratorTile extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     @Override
     public void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
         tag.putInt(TAG_MULTIPLIER, speedMultiplier);
         tag.putBoolean(TAG_ENABLED, enabled);
         tag.putBoolean(TAG_OPERATIONAL, level != null
@@ -178,8 +178,8 @@ public class ArcaneAcceleratorTile extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         speedMultiplier = Mth.clamp(tag.getInt(TAG_MULTIPLIER), 1,
                 ArsAdditionConfig.arcaneAcceleratorMaxMultiplier());
         enabled = !tag.contains(TAG_ENABLED) || tag.getBoolean(TAG_ENABLED);
