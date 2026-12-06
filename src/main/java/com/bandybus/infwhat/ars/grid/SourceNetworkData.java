@@ -7,7 +7,7 @@ import com.bandybus.topolib.api.TypeId;
 import com.bandybus.topolib.core.Network;
 import com.bandybus.topolib.core.Topology;
 import com.bandybus.topolib.forge.v1_18_2.discovery.NodeBindings;
-import com.bandybus.topolib.mc.convert.Converters;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -351,7 +351,7 @@ public final class SourceNetworkData {
             if (kind == null || (filter != null && !filter.contains(kind))) {
                 continue;
             }
-            result.add(Converters.blockPosOf(other));
+            result.add(new BlockPos(other.x(), other.y(), other.z()));
         }
         return result;
     }

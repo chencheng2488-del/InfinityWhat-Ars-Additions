@@ -22,7 +22,7 @@ import java.util.Objects;
 public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
 
     private static final ResourceLocation TEXTURE = Objects.requireNonNull(
-            ResourceLocation.tryBuild(InfinityWhatArs.MOD_ID, "textures/gui/source_well.png"));
+            new ResourceLocation(InfinityWhatArs.MOD_ID, "textures/gui/source_well.png"));
 
     private static final int WIDTH = 220;
     private static final int HEIGHT = 206;

@@ -29,7 +29,7 @@ public final class FamiliarPactColors {
     }
 
     private static ResourceLocation id(String path) {
-        return ResourceLocation.tryBuild("ars_nouveau", "familiar_" + path);
+        return new ResourceLocation("ars_nouveau", "familiar_" + path);
     }
 
     public static List<String> colorsFor(ResourceLocation familiarId) {

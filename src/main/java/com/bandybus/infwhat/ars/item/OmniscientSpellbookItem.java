@@ -56,8 +56,7 @@ public class OmniscientSpellbookItem extends Item {
                 .filter(item -> item instanceof Glyph)
                 .map(item -> ((Glyph) item).spellPart)
                 .filter(part -> part != null && !part.defaultedStarterGlyph())
-                .filter(AbstractSpellPart::shouldShowInSpellBook)
-                .toList();
+                                .toList();
         Set<AbstractSpellPart> unlocked = new HashSet<>(cap.getKnownGlyphs());
         int added = 0;
         for (AbstractSpellPart part : available) {

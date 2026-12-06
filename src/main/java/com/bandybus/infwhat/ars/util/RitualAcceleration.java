@@ -3,7 +3,6 @@ package com.bandybus.infwhat.ars.util;
 import com.hollingsworth.arsnouveau.api.ritual.AbstractRitual;
 import com.hollingsworth.arsnouveau.api.util.SourceUtil;
 import com.hollingsworth.arsnouveau.common.block.ITickable;
-import com.hollingsworth.arsnouveau.common.block.tile.BrazierRelayTile;
 import com.hollingsworth.arsnouveau.common.block.tile.RitualBrazierTile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -53,7 +52,7 @@ public final class RitualAcceleration {
                 if (!paySource(tile, ritual, freeSource)) {
                     return;
                 }
-                ritual.tryTick(relayOrSelf(tile, level));
+                ritual.tryTick();
             }
         } catch (IllegalAccessException ignored) {
             // Reflection was blocked; the caller may still have advanced progress-based rituals.
@@ -84,14 +83,14 @@ public final class RitualAcceleration {
 
     private static boolean paySource(RitualBrazierTile tile, AbstractRitual ritual,
                                      boolean freeSource) {
-        if (!ritual.consumesSource() || !ritual.needsManaNow()) {
+        if (!ritual.consumesMana() || !ritual.needsManaNow()) {
             return true;
         }
         if (freeSource) {
             ritual.setNeedsMana(false);
             return true;
         }
-        if (SourceUtil.takeSource(tile.getBlockPos(), tile.getLevel(), 6,
+        if (SourceUtil.takeSourceNearby(tile.getBlockPos(), tile.getLevel(), 6,
                 ritual.getManaCost()) == null) {
             return false;
         }
@@ -100,10 +99,7 @@ public final class RitualAcceleration {
     }
 
     private static RitualBrazierTile relayOrSelf(RitualBrazierTile tile, Level level) {
-        if (tile.relayPos != null && level.isLoaded(tile.relayPos)
-                && level.getBlockEntity(tile.relayPos) instanceof BrazierRelayTile relay) {
-            return relay;
-        }
+        // 1.18.2 has no BrazierRelayTile; the brazier itself is the tick target.
         return tile;
     }
 

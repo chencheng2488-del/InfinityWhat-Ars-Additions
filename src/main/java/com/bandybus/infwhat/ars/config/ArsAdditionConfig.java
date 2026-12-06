@@ -393,8 +393,8 @@ public final class ArsAdditionConfig {
         return isDimensionAllowed(level.dimension().location());
     }
 
-    public static void register(FMLJavaModLoadingContext context) {
-        context.registerConfig(ModConfig.Type.COMMON, SPEC, "infwhat_ars.toml");
+    public static void register() {
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, SPEC, "infwhat_ars.toml");
     }
 
     private ArsAdditionConfig() {

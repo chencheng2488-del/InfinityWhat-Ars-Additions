@@ -25,8 +25,8 @@ public class InfinityWhatArs {
     public static final String MOD_ID = "infwhat_ars";
     public static final Logger LOGGER = LoggerFactory.getLogger("InfinityWhatArs");
 
-    public InfinityWhatArs(FMLJavaModLoadingContext context) {
-        IEventBus modEventBus = context.getModEventBus();
+    public InfinityWhatArs() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlockEntities.register(modEventBus);
@@ -35,7 +35,7 @@ public class InfinityWhatArs {
         ModNetwork.register();
         // 魔源网络交给 Topolib：注册节点类型、规则、别名、方块绑定与容器适配器
         TopolibSetup.register();
-        ArsAdditionConfig.register(context);
+        ArsAdditionConfig.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (net.minecraftforge.event.RegisterCommandsEvent event) ->
                         com.bandybus.infwhat.ars.command.ArsDebugCommand.register(event.getDispatcher()));

@@ -55,7 +55,7 @@ public final class ModNetwork {
     private static final String PROTOCOL = "8";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            Objects.requireNonNull(ResourceLocation.tryBuild(InfinityWhatArs.MOD_ID, "main")),
+            Objects.requireNonNull(new ResourceLocation(InfinityWhatArs.MOD_ID, "main")),
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
     private ModNetwork() {
@@ -66,57 +66,57 @@ public final class ModNetwork {
         CHANNEL.messageBuilder(SetSettings.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetSettings::encode)
                 .decoder(SetSettings::new)
-                .consumerMainThread(SetSettings::handle)
+                .consumer(SetSettings::handle)
                 .add();
         CHANNEL.messageBuilder(ToggleEnabled.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ToggleEnabled::encode)
                 .decoder(ToggleEnabled::new)
-                .consumerMainThread(ToggleEnabled::handle)
+                .consumer(ToggleEnabled::handle)
                 .add();
         CHANNEL.messageBuilder(RequestState.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(RequestState::encode)
                 .decoder(RequestState::new)
-                .consumerMainThread(RequestState::handle)
+                .consumer(RequestState::handle)
                 .add();
         CHANNEL.messageBuilder(SetRate.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetRate::encode)
                 .decoder(SetRate::new)
-                .consumerMainThread(SetRate::handle)
+                .consumer(SetRate::handle)
                 .add();
         CHANNEL.messageBuilder(SetRange.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetRange::encode)
                 .decoder(SetRange::new)
-                .consumerMainThread(SetRange::handle)
+                .consumer(SetRange::handle)
                 .add();
         CHANNEL.messageBuilder(ClearExcluded.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ClearExcluded::encode)
                 .decoder(ClearExcluded::new)
-                .consumerMainThread(ClearExcluded::handle)
+                .consumer(ClearExcluded::handle)
                 .add();
         CHANNEL.messageBuilder(ToggleDevice.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ToggleDevice::encode)
                 .decoder(ToggleDevice::new)
-                .consumerMainThread(ToggleDevice::handle)
+                .consumer(ToggleDevice::handle)
                 .add();
         CHANNEL.messageBuilder(StateMessage.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(StateMessage::encode)
                 .decoder(StateMessage::new)
-                .consumerMainThread(StateMessage::handle)
+                .consumer(StateMessage::handle)
                 .add();
         CHANNEL.messageBuilder(SetBrazierSettings.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetBrazierSettings::encode)
                 .decoder(SetBrazierSettings::new)
-                .consumerMainThread(SetBrazierSettings::handle)
+                .consumer(SetBrazierSettings::handle)
                 .add();
         CHANNEL.messageBuilder(SetAcceleratorSettings.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SetAcceleratorSettings::encode)
                 .decoder(SetAcceleratorSettings::new)
-                .consumerMainThread(SetAcceleratorSettings::handle)
+                .consumer(SetAcceleratorSettings::handle)
                 .add();
         CHANNEL.messageBuilder(SelectFamiliar.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(SelectFamiliar::encode)
                 .decoder(SelectFamiliar::new)
-                .consumerMainThread(SelectFamiliar::handle)
+                .consumer(SelectFamiliar::handle)
                 .add();
     }
 
@@ -627,7 +627,7 @@ public final class ModNetwork {
                     .filter(item -> item instanceof FamiliarScript)
                     .map(item -> (AbstractFamiliarHolder) ((FamiliarScript) item).familiar)
                     .filter(candidate -> candidate != null
-                            && candidate.getRegistryName().toString().equals(message.familiarId))
+                            && candidate.getId().equals(message.familiarId))
                     .findFirst().orElse(null);
             if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)
                     || !FamiliarPactColors.allows(message.familiarId, message.color)) {
@@ -654,7 +654,7 @@ public final class ModNetwork {
                 context.setPacketHandled(true);
                 return;
             }
-            FamiliarData data = cap.getFamiliarData(message.familiarId);
+            FamiliarData data = cap.getFamiliarData(message.familiarId.toString());
             if (data == null) {
                 player.displayClientMessage(
                         new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.invalid"), true);
@@ -682,10 +682,7 @@ public final class ModNetwork {
 
             level.addFreshEntity(entity);
             ParticleUtil.spawnPoof(level, entity.blockPosition());
-            cap.setLastSummonedFamiliar(message.familiarId);
-            Networking.INSTANCE.send(
-                    PacketDistributor.PLAYER.with(() -> player),
-                    new PacketSyncPlayerCap(cap.serializeNBT()));
+            com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry.EventHandler.syncPlayerCap(player);
 
             if (ArsAdditionConfig.consumeFamiliarPact() && !player.getAbilities().instabuild) {
                 ItemStack stack = player.getItemInHand(hand);

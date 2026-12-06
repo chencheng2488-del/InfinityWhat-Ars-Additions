@@ -21,6 +21,10 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class BetterRitualBrazierBlock extends RitualBrazierBlock {
 
+    public BetterRitualBrazierBlock() {
+        super("better_ritual_brazier");
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BetterRitualBrazierTile(pos, state);
@@ -29,6 +33,10 @@ public class BetterRitualBrazierBlock extends RitualBrazierBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BetterRitualBrazierTile tile
+                && tile.tryBurnFreeItem(player.getItemInHand(hand))) {
+            return InteractionResult.SUCCESS;
+        }
         if (hand == InteractionHand.MAIN_HAND && player.isShiftKeyDown()
                 && player.getMainHandItem().isEmpty()
                 && level.getBlockEntity(pos) instanceof BetterRitualBrazierTile) {

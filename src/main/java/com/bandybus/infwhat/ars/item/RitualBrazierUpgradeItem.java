@@ -4,7 +4,6 @@ import com.bandybus.infwhat.ars.block.ModBlocks;
 import com.bandybus.infwhat.ars.block.entity.BetterRitualBrazierTile;
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.hollingsworth.arsnouveau.common.block.RitualBrazierBlock;
-import com.hollingsworth.arsnouveau.common.block.tile.BrazierRelayTile;
 import com.hollingsworth.arsnouveau.common.block.tile.RitualBrazierTile;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -50,7 +49,7 @@ public class RitualBrazierUpgradeItem extends Item {
             message(player, level, "message.infwhat_ars.brazier.already_upgraded");
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (blockEntity instanceof BrazierRelayTile) {
+        if (false) {
             message(player, level, "message.infwhat_ars.brazier.upgrade_invalid");
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -63,7 +62,7 @@ public class RitualBrazierUpgradeItem extends Item {
                 && state.getValue(RitualBrazierBlock.LIT);
         CompoundTag saved = blockEntity.saveWithoutMetadata();
 
-        BlockState upgraded = ModBlocks.BETTER_RITUAL_BRAZIER.get().defaultBlockState();
+        BlockState upgraded = ModBlocks.BETTER_RITUAL_BRAZIER.defaultBlockState();
         if (upgraded.hasProperty(RitualBrazierBlock.LIT)) {
             upgraded = upgraded.setValue(RitualBrazierBlock.LIT, lit);
         }

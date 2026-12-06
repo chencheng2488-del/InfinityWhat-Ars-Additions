@@ -2,7 +2,6 @@ package com.bandybus.infwhat.ars.block.entity;
 
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.util.RitualAcceleration;
-import com.hollingsworth.arsnouveau.common.block.tile.BrazierRelayTile;
 import com.hollingsworth.arsnouveau.common.block.tile.EnchantingApparatusTile;
 import com.hollingsworth.arsnouveau.common.block.tile.ImbuementTile;
 import com.hollingsworth.arsnouveau.common.block.tile.RitualBrazierTile;
@@ -81,7 +80,7 @@ public class ArcaneAcceleratorTile extends BlockEntity {
                 origin.offset(-radius, -radius, -radius),
                 origin.offset(radius, radius, radius))) {
             BlockEntity blockEntity = level.getBlockEntity(candidate);
-            if (blockEntity instanceof BrazierRelayTile) {
+            if (false) {
                 continue;
             }
             if (blockEntity instanceof RitualBrazierTile
@@ -105,7 +104,7 @@ public class ArcaneAcceleratorTile extends BlockEntity {
                 RitualAcceleration.advanceRitual(better, (effective - 1) * own,
                         better.freeSourceActive());
             }
-        } else if (blockEntity instanceof BrazierRelayTile) {
+        } else if (false) {
             // Relays are driven by their own brazier.
         } else if (blockEntity instanceof RitualBrazierTile brazier) {
             if (brazier.ritual != null && brazier.ritual.isRunning()) {

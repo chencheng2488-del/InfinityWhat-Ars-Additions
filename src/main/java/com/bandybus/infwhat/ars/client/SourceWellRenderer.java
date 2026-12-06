@@ -30,7 +30,7 @@ import java.util.Objects;
 public class SourceWellRenderer implements BlockEntityRenderer<SourceWellTile> {
 
     private static final ResourceLocation SOURCE_TEXTURE = Objects.requireNonNull(
-            ResourceLocation.tryBuild("ars_nouveau", "block/source_still"));
+            new ResourceLocation("ars_nouveau", "block/source_still"));
 
     @Override
     public void render(SourceWellTile well, float partialTick, PoseStack poseStack,
@@ -64,7 +64,7 @@ public class SourceWellRenderer implements BlockEntityRenderer<SourceWellTile> {
         BlockState state = well.getBlockState();
         BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.cutout());
-        Random random = Random.create(42L);
+        Random random = new Random(42L);
         PoseStack.Pose pose = poseStack.last();
         for (Direction direction : Direction.values()) {
             for (BakedQuad quad : model.getQuads(state, direction, random)) {

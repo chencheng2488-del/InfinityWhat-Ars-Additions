@@ -18,7 +18,7 @@ public class ArcaneAcceleratorMenu extends AbstractContainerMenu {
     private final BlockPos pos;
 
     public static void open(ServerPlayer player, BlockPos pos) {
-        NetworkHooks.openScreen(player, new SimpleMenuProvider(
+        NetworkHooks.openGui(player, new SimpleMenuProvider(
                         (windowId, inventory, p) -> new ArcaneAcceleratorMenu(windowId, inventory, pos),
                         new net.minecraft.network.chat.TranslatableComponent("block.infwhat_ars.arcane_accelerator")),
                 buffer -> buffer.writeBlockPos(pos));

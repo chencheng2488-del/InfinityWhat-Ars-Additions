@@ -4,7 +4,6 @@ import com.bandybus.infwhat.ars.block.entity.ArcaneAcceleratorTile;
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.menu.ArcaneAcceleratorMenu;
 import com.bandybus.infwhat.ars.network.ModNetwork;
-import com.hollingsworth.arsnouveau.common.block.tile.BrazierRelayTile;
 import com.hollingsworth.arsnouveau.common.block.tile.EnchantingApparatusTile;
 import com.hollingsworth.arsnouveau.common.block.tile.ImbuementTile;
 import com.hollingsworth.arsnouveau.common.block.tile.RitualBrazierTile;
@@ -87,7 +86,7 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
                 origin.offset(-radius, -radius, -radius),
                 origin.offset(radius, radius, radius))) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
-            if (blockEntity instanceof BrazierRelayTile) {
+            if (false) {
                 continue;
             }
             if (blockEntity instanceof RitualBrazierTile

@@ -135,8 +135,8 @@ public class BetterRitualBrazierTile extends RitualBrazierTile {
             return;
         }
         // Clear the request before the vanilla step so free source does not pay for it.
-        if (!level.isClientSide && ritual != null && effectiveFreeSource() && ritual.needsSourceNow()) {
-            ritual.setNeedsSource(false);
+        if (!level.isClientSide && ritual != null && effectiveFreeSource() && ritual.needsManaNow()) {
+            ritual.setNeedsMana(false);
         }
         super.tick();
         if (level.isClientSide || ritual == null || isOff || ritual.getContext().isDone
@@ -146,8 +146,8 @@ public class BetterRitualBrazierTile extends RitualBrazierTile {
         RitualAcceleration.advanceRitual(this, effectiveMultiplier() - 1, effectiveFreeSource());
     }
 
-    @Override
-    public boolean tryBurnStack(ItemStack stack) {
+
+    public boolean tryBurnFreeItem(ItemStack stack) {
         if (effectiveFreeItems() && level != null && !level.isClientSide && ritual != null
                 && !ritual.isRunning() && ritual.canConsumeItem(stack)) {
             ritual.onItemConsumed(stack.copy());
@@ -156,7 +156,7 @@ public class BetterRitualBrazierTile extends RitualBrazierTile {
                     0.3F, 1.0F);
             return true;
         }
-        return super.tryBurnStack(stack);
+        return false;
     }
 
     // ---- persistence ----

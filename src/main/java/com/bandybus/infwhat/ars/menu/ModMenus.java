@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModMenus {
 
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, InfinityWhatArs.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.CONTAINERS, InfinityWhatArs.MOD_ID);
 
     public static final RegistryObject<MenuType<SourceWellMenu>> SOURCE_WELL =
             MENUS.register("source_well", () -> IForgeMenuType.create(SourceWellMenu::new));
