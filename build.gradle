@@ -65,6 +65,10 @@ legacyForge {
         client {
             client()
             systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'infwhat_ars.gui_test', System.getenv('INFWHAT_GUI_TEST') ?: 'false'
+            if (System.getenv('INFWHAT_QUICKPLAY')) {
+                programArguments.addAll('--quickPlayMultiplayer', '127.0.0.1:25599')
+            }
         }
 
         server {
@@ -106,6 +110,10 @@ dependencies {
     // RitualBrazierTile implements GeckoLib's GeoBlockEntity, so the type has to be on the
     // compile classpath. The jar is already shipped by Ars at runtime and is not bundled.
     compileOnly 'software.bernie.geckolib:geckolib-forge-1.20.1:4.8.5'
+    runtimeOnly 'software.bernie.geckolib:geckolib-forge-1.20.1:4.8.5'
+    runtimeOnly 'io.github.llamalad7:mixinextras-forge:0.5.5'
+    runtimeOnly "com.hollingsworth.ars_nouveau:ars_nouveau-1.20.1:${ars_version}"
+    runtimeOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
     compileOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
