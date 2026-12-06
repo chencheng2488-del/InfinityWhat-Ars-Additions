@@ -9,7 +9,7 @@ import com.bandybus.infwhat.ars.menu.ModMenus;
 import com.bandybus.infwhat.ars.network.ModNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.fml.ModContainer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,8 +25,8 @@ public class InfinityWhatArs {
     public static final String MOD_ID = "infwhat_ars";
     public static final Logger LOGGER = LoggerFactory.getLogger("InfinityWhatArs");
 
-    public InfinityWhatArs(FMLJavaModLoadingContext context) {
-        IEventBus modEventBus = context.getModEventBus();
+    public InfinityWhatArs(IEventBus modEventBus, ModContainer modContainer) {
+        
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlockEntities.register(modEventBus);
@@ -35,7 +35,7 @@ public class InfinityWhatArs {
         ModNetwork.register();
         // 魔源网络交给 Topolib：注册节点类型、规则、别名、方块绑定与容器适配器
         TopolibSetup.register();
-        ArsAdditionConfig.register(context);
+        ArsAdditionConfig.register(modContainer);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.RegisterCommandsEvent event) ->
                         com.bandybus.infwhat.ars.command.ArsDebugCommand.register(event.getDispatcher()));

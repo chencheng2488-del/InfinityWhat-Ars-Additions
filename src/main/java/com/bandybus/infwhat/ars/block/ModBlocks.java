@@ -13,16 +13,16 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.ForgeRegistries;
-import net.neoforged.neoforge.registries.RegistryObject;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /** Block and block-item registration for the Ars Nouveau addition. */
 public final class ModBlocks {
 
     public static final DeferredRegister<Block> BLOCKS =
-            DeferredRegister.create(ForgeRegistries.BLOCKS, InfinityWhatArs.MOD_ID);
+            DeferredRegister.create(Registries.BLOCK, InfinityWhatArs.MOD_ID);
 
-    public static final RegistryObject<Block> SOURCE_WELL = BLOCKS.register("source_well",
+    public static final DeferredHolder<Block, Block> SOURCE_WELL = BLOCKS.register("source_well",
             () -> new SourceWellBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(2.5F, 6.0F)
@@ -31,7 +31,7 @@ public final class ModBlocks {
                     .noOcclusion()
                     .requiresCorrectToolForDrops()));
 
-    public static final RegistryObject<Block> SOURCE_BEACON = BLOCKS.register("source_beacon",
+    public static final DeferredHolder<Block, Block> SOURCE_BEACON = BLOCKS.register("source_beacon",
             () -> new SourceBeaconBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(3.0F, 6.0F)
@@ -40,7 +40,7 @@ public final class ModBlocks {
                     .noOcclusion()
                     .requiresCorrectToolForDrops()));
 
-    public static final RegistryObject<Block> SOURCE_ANCHOR = BLOCKS.register("source_anchor",
+    public static final DeferredHolder<Block, Block> SOURCE_ANCHOR = BLOCKS.register("source_anchor",
             () -> new SourceAnchorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(3.0F, 6.0F)
@@ -49,10 +49,10 @@ public final class ModBlocks {
                     .noOcclusion()
                     .requiresCorrectToolForDrops()));
 
-    public static final RegistryObject<Block> BETTER_RITUAL_BRAZIER = BLOCKS.register(
+    public static final DeferredHolder<Block, Block> BETTER_RITUAL_BRAZIER = BLOCKS.register(
             "better_ritual_brazier", BetterRitualBrazierBlock::new);
 
-    public static final RegistryObject<Block> ARCANE_ACCELERATOR = BLOCKS.register(
+    public static final DeferredHolder<Block, Block> ARCANE_ACCELERATOR = BLOCKS.register(
             "arcane_accelerator", () -> new ArcaneAcceleratorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(2.5F, 6.0F)

@@ -3,9 +3,9 @@ package com.bandybus.infwhat.ars.config;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.fml.ModContainer;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 
@@ -20,49 +20,49 @@ import java.util.List;
  */
 public final class ArsAdditionConfig {
 
-    public static final ForgeConfigSpec SPEC;
+    public static final ModConfigSpec SPEC;
     public static final Common COMMON;
 
     static {
-        Pair<Common, ForgeConfigSpec> pair = new ForgeConfigSpec.Builder().configure(Common::new);
+        Pair<Common, ModConfigSpec> pair = new ModConfigSpec.Builder().configure(Common::new);
         COMMON = pair.getLeft();
         SPEC = pair.getRight();
     }
 
     public static final class Common {
-        public final ForgeConfigSpec.BooleanValue enableSourceWell;
-        public final ForgeConfigSpec.BooleanValue allowOnDedicatedServer;
-        public final ForgeConfigSpec.IntValue sourcePerTick;
-        public final ForgeConfigSpec.IntValue maxSourcePerTick;
-        public final ForgeConfigSpec.IntValue radius;
-        public final ForgeConfigSpec.BooleanValue enableWireless;
-        public final ForgeConfigSpec.IntValue maxPerChannel;
-        public final ForgeConfigSpec.IntValue lossPercent;
-        public final ForgeConfigSpec.BooleanValue allowCrossDimension;
-        public final ForgeConfigSpec.BooleanValue enforceUniqueStrongSource;
-        public final ForgeConfigSpec.BooleanValue showAdvancedFilter;
-        public final ForgeConfigSpec.IntValue maxEndpoints;
-        public final ForgeConfigSpec.IntValue wirelessRate;
-        public final ForgeConfigSpec.BooleanValue enableOmniscientSpellbook;
-        public final ForgeConfigSpec.BooleanValue consumeOmniscientSpellbook;
-        public final ForgeConfigSpec.BooleanValue enableBetterBrazier;
-        public final ForgeConfigSpec.BooleanValue betterBrazierOnDedicatedServer;
-        public final ForgeConfigSpec.IntValue betterBrazierMaxMultiplier;
-        public final ForgeConfigSpec.BooleanValue betterBrazierAllowFreeSource;
-        public final ForgeConfigSpec.BooleanValue betterBrazierAllowFreeItems;
-        public final ForgeConfigSpec.BooleanValue consumeBrazierUpgrade;
-        public final ForgeConfigSpec.BooleanValue enableArcaneAccelerator;
-        public final ForgeConfigSpec.BooleanValue arcaneAcceleratorOnDedicatedServer;
-        public final ForgeConfigSpec.IntValue arcaneAcceleratorMaxMultiplier;
-        public final ForgeConfigSpec.IntValue arcaneAcceleratorRadius;
-        public final ForgeConfigSpec.BooleanValue enableManaRing;
-        public final ForgeConfigSpec.IntValue manaRingRegen;
-        public final ForgeConfigSpec.BooleanValue enableFamiliarPact;
-        public final ForgeConfigSpec.BooleanValue consumeFamiliarPact;
-        public final ForgeConfigSpec.ConfigValue<List<? extends String>> allowedFamiliars;
-        public final ForgeConfigSpec.ConfigValue<List<? extends String>> dimensionBlacklist;
+        public final ModConfigSpec.BooleanValue enableSourceWell;
+        public final ModConfigSpec.BooleanValue allowOnDedicatedServer;
+        public final ModConfigSpec.IntValue sourcePerTick;
+        public final ModConfigSpec.IntValue maxSourcePerTick;
+        public final ModConfigSpec.IntValue radius;
+        public final ModConfigSpec.BooleanValue enableWireless;
+        public final ModConfigSpec.IntValue maxPerChannel;
+        public final ModConfigSpec.IntValue lossPercent;
+        public final ModConfigSpec.BooleanValue allowCrossDimension;
+        public final ModConfigSpec.BooleanValue enforceUniqueStrongSource;
+        public final ModConfigSpec.BooleanValue showAdvancedFilter;
+        public final ModConfigSpec.IntValue maxEndpoints;
+        public final ModConfigSpec.IntValue wirelessRate;
+        public final ModConfigSpec.BooleanValue enableOmniscientSpellbook;
+        public final ModConfigSpec.BooleanValue consumeOmniscientSpellbook;
+        public final ModConfigSpec.BooleanValue enableBetterBrazier;
+        public final ModConfigSpec.BooleanValue betterBrazierOnDedicatedServer;
+        public final ModConfigSpec.IntValue betterBrazierMaxMultiplier;
+        public final ModConfigSpec.BooleanValue betterBrazierAllowFreeSource;
+        public final ModConfigSpec.BooleanValue betterBrazierAllowFreeItems;
+        public final ModConfigSpec.BooleanValue consumeBrazierUpgrade;
+        public final ModConfigSpec.BooleanValue enableArcaneAccelerator;
+        public final ModConfigSpec.BooleanValue arcaneAcceleratorOnDedicatedServer;
+        public final ModConfigSpec.IntValue arcaneAcceleratorMaxMultiplier;
+        public final ModConfigSpec.IntValue arcaneAcceleratorRadius;
+        public final ModConfigSpec.BooleanValue enableManaRing;
+        public final ModConfigSpec.IntValue manaRingRegen;
+        public final ModConfigSpec.BooleanValue enableFamiliarPact;
+        public final ModConfigSpec.BooleanValue consumeFamiliarPact;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> allowedFamiliars;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> dimensionBlacklist;
 
-        private Common(ForgeConfigSpec.Builder builder) {
+        private Common(ModConfigSpec.Builder builder) {
             builder.comment("Infinity What: Ars Nouveau Additions settings.").push("source_well");
             this.enableSourceWell = builder
                     .comment("Master switch for the Source Well.",
@@ -393,7 +393,7 @@ public final class ArsAdditionConfig {
         return isDimensionAllowed(level.dimension().location());
     }
 
-    public static void register(FMLJavaModLoadingContext context) {
+    public static void register(ModContainer context) {
         context.registerConfig(ModConfig.Type.COMMON, SPEC, "infwhat_ars.toml");
     }
 
