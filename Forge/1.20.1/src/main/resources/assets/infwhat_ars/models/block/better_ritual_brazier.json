@@ -1,11 +1,12 @@
-﻿{
+{
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
+	"render_type": "cutout",
 	"texture_size": [32, 32],
 	"textures": {
 		"2": "infwhat_ars:block/better_ritual_brazier",
 		"particle": "infwhat_ars:block/better_ritual_brazier"
 	},
-	"render_type": "cutout",
 	"elements": [
 		{
 			"from": [3, 12, 3],
@@ -258,7 +259,7 @@
 			"scale": [0.4, 0.4, 0.4]
 		},
 		"firstperson_lefthand": {
-			"rotation": [0, 225, 0],
+			"rotation": [0, -135, 0],
 			"scale": [0.4, 0.4, 0.4]
 		},
 		"ground": {
@@ -266,7 +267,7 @@
 			"scale": [0.25, 0.25, 0.25]
 		},
 		"gui": {
-			"rotation": [30, 225, 0],
+			"rotation": [30, -135, 0],
 			"scale": [0.625, 0.625, 0.625]
 		},
 		"head": {
@@ -281,6 +282,7 @@
 		{
 			"name": "VoxelShapes",
 			"origin": [0, 0, 0],
+			"scope": 0,
 			"color": 0,
 			"children": [
 				0,
@@ -288,24 +290,28 @@
 				{
 					"name": "brazier_1",
 					"origin": [0, 0, 0],
+					"scope": 0,
 					"color": 0,
 					"children": [2, 3, 4, 5]
 				},
 				{
 					"name": "brazier_1",
 					"origin": [0, 0, 0],
+					"scope": 0,
 					"color": 0,
 					"children": [6, 7, 8, 9]
 				},
 				{
 					"name": "brazier_1",
 					"origin": [0, 0, 0],
+					"scope": 0,
 					"color": 0,
 					"children": [10, 11, 12, 13]
 				},
 				{
 					"name": "brazier_1",
 					"origin": [0, 0, 0],
+					"scope": 0,
 					"color": 0,
 					"children": [14, 15, 16, 17]
 				}
