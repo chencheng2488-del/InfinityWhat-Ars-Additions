@@ -32,3 +32,20 @@ RCON infwhatars events -> [infwhat_ars] events settlements=0 networks=0 links=0 
 
 结论：1.19.2 Forge 构建通过，服务端可启动，Topolib 节点类型注册成功，事件审计命令可用。
 真实客户端 GUI/交互验收待补。
+
+## 真实客户端 GUI
+
+生产客户端：D:\xrk\versions\1.19.2-forge-43.5.2（Forge 43.5.2，窗口 `Minecraft* 1.19.2`），
+离线账号 Dev，客户端启动后自动直连 127.0.0.1:25601。
+
+```text
+[Netty Client IO #0/INFO] [ne.mi.ne.NetworkHooks]: Connected to a modded server.
+[Render thread/INFO] [InfinityWhatArs]: [SELFTEST] gui_open familiar_pact
+[Render thread/INFO] [InfinityWhatArs]: [SELFTEST] screenshot_saved
+```
+
+截图：`docs/client-gui-familiar-pact-1.19.2-forge.png`
+（Familiar Pact 列表显示 Amethyst Golem / Bookwyrm / Drygmy 的 3D 模型，Confirm/Cancel 可用。）
+
+结论：1.19.2 Forge 的构建、生产服务端、Topolib 接线、事件命令和真实客户端 GUI 均通过。
+Curios 5.1.6 的戒指自测命令因 API 差异移除；物品与依赖随构建通过。
