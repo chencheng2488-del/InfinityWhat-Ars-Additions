@@ -116,7 +116,7 @@ public class SourceWellBlock extends BaseEntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
         // 手持链接器时先走链接器：否则方块会把右键吃掉，泉永远选不中
         if (player.getItemInHand(hand).is(com.bandybus.infwhat.ars.item.ModItems.CHANNEL_LINKER.get())) {
@@ -124,7 +124,7 @@ public class SourceWellBlock extends BaseEntityBlock {
                     level, player, player.getItemInHand(hand), pos);
         }
         if (!(level.getBlockEntity(pos) instanceof SourceWellTile well)) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (player.isShiftKeyDown()) {
             boolean enabled = well.toggleEnabled();
@@ -134,7 +134,7 @@ public class SourceWellBlock extends BaseEntityBlock {
         } else if (player instanceof ServerPlayer serverPlayer) {
             SourceWellMenu.open(serverPlayer, pos);
         }
-        return InteractionResult.CONSUME;
+        return net.minecraft.world.ItemInteractionResult.CONSUME;
     }
 
     @Override

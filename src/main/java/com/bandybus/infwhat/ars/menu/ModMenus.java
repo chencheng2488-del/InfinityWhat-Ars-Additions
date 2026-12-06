@@ -14,17 +14,17 @@ public final class ModMenus {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, InfinityWhatArs.MOD_ID);
 
-    public static final DeferredHolder<MenuType<SourceWellMenu>, MenuType<SourceWellMenu>> SOURCE_WELL =
+    public static final DeferredHolder<MenuType<?>, MenuType<SourceWellMenu>> SOURCE_WELL =
             MENUS.register("source_well", () -> IMenuTypeExtension.create(SourceWellMenu::new));
 
-    public static final DeferredHolder<MenuType<SourceEndpointMenu>, MenuType<SourceEndpointMenu>> SOURCE_ENDPOINT =
+    public static final DeferredHolder<MenuType<?>, MenuType<SourceEndpointMenu>> SOURCE_ENDPOINT =
             MENUS.register("source_endpoint", () -> IMenuTypeExtension.create(SourceEndpointMenu::new));
 
-    public static final DeferredHolder<MenuType<BetterRitualBrazierMenu>, MenuType<BetterRitualBrazierMenu>> BETTER_RITUAL_BRAZIER =
+    public static final DeferredHolder<MenuType<?>, MenuType<BetterRitualBrazierMenu>> BETTER_RITUAL_BRAZIER =
             MENUS.register("better_ritual_brazier",
                     () -> IMenuTypeExtension.create(BetterRitualBrazierMenu::new));
 
-    public static final DeferredHolder<MenuType<ArcaneAcceleratorMenu>, MenuType<ArcaneAcceleratorMenu>> ARCANE_ACCELERATOR =
+    public static final DeferredHolder<MenuType<?>, MenuType<ArcaneAcceleratorMenu>> ARCANE_ACCELERATOR =
             MENUS.register("arcane_accelerator",
                     () -> IMenuTypeExtension.create(ArcaneAcceleratorMenu::new));
 

@@ -27,6 +27,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -36,11 +46,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.network.NetworkDirection;
-import net.neoforged.neoforge.network.NetworkEvent;
-import net.neoforged.neoforge.network.NetworkRegistry;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.simple.SimpleChannel;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -53,72 +58,144 @@ public final class ModNetwork {
 
     private static final String PROTOCOL = "8";
 
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            Objects.requireNonNull(ResourceLocation.tryBuild(InfinityWhatArs.MOD_ID, "main")),
-            () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+    public static final CustomPacketPayload.Type<LegacyPayload> PAYLOAD_TYPE =
+            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(
+                    InfinityWhatArs.MOD_ID, "legacy"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, LegacyPayload> PAYLOAD_CODEC =
+            StreamCodec.of((buffer, payload) -> {
+                buffer.writeVarInt(payload.id());
+                buffer.writeByteArray(payload.data());
+            }, buffer -> new LegacyPayload(buffer.readVarInt(), buffer.readByteArray()));
 
     private ModNetwork() {
     }
 
-    public static void register() {
-        int id = 0;
-        CHANNEL.messageBuilder(SetSettings.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SetSettings::encode)
-                .decoder(SetSettings::new)
-                .consumerMainThread(SetSettings::handle)
-                .add();
-        CHANNEL.messageBuilder(ToggleEnabled.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ToggleEnabled::encode)
-                .decoder(ToggleEnabled::new)
-                .consumerMainThread(ToggleEnabled::handle)
-                .add();
-        CHANNEL.messageBuilder(RequestState.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(RequestState::encode)
-                .decoder(RequestState::new)
-                .consumerMainThread(RequestState::handle)
-                .add();
-        CHANNEL.messageBuilder(SetRate.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SetRate::encode)
-                .decoder(SetRate::new)
-                .consumerMainThread(SetRate::handle)
-                .add();
-        CHANNEL.messageBuilder(SetRange.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SetRange::encode)
-                .decoder(SetRange::new)
-                .consumerMainThread(SetRange::handle)
-                .add();
-        CHANNEL.messageBuilder(ClearExcluded.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ClearExcluded::encode)
-                .decoder(ClearExcluded::new)
-                .consumerMainThread(ClearExcluded::handle)
-                .add();
-        CHANNEL.messageBuilder(ToggleDevice.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ToggleDevice::encode)
-                .decoder(ToggleDevice::new)
-                .consumerMainThread(ToggleDevice::handle)
-                .add();
-        CHANNEL.messageBuilder(StateMessage.class, id++, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(StateMessage::encode)
-                .decoder(StateMessage::new)
-                .consumerMainThread(StateMessage::handle)
-                .add();
-        CHANNEL.messageBuilder(SetBrazierSettings.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SetBrazierSettings::encode)
-                .decoder(SetBrazierSettings::new)
-                .consumerMainThread(SetBrazierSettings::handle)
-                .add();
-        CHANNEL.messageBuilder(SetAcceleratorSettings.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SetAcceleratorSettings::encode)
-                .decoder(SetAcceleratorSettings::new)
-                .consumerMainThread(SetAcceleratorSettings::handle)
-                .add();
-        CHANNEL.messageBuilder(SelectFamiliar.class, id++, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(SelectFamiliar::encode)
-                .decoder(SelectFamiliar::new)
-                .consumerMainThread(SelectFamiliar::handle)
-                .add();
+    public static void register(IEventBus modBus) {
+        modBus.addListener(ModNetwork::onRegisterPayloads);
     }
 
+    private static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar(PROTOCOL);
+        registrar.playBidirectional(PAYLOAD_TYPE, PAYLOAD_CODEC, ModNetwork::handlePayload);
+    }
+
+    private static void handlePayload(LegacyPayload payload, IPayloadContext context) {
+        Object message = decode(payload.id(), payload.data());
+        ServerPlayer sender = context.player() instanceof ServerPlayer serverPlayer
+                ? serverPlayer : null;
+        LegacyContext legacy = new LegacyContext(sender);
+        context.enqueueWork(() -> dispatch(message, legacy));
+    }
+
+    private static void dispatch(Object message, LegacyContext context) {
+        if (message instanceof SetSettings value) {
+            SetSettings.handle(value, () -> context);
+        } else if (message instanceof ToggleEnabled value) {
+            ToggleEnabled.handle(value, () -> context);
+        } else if (message instanceof RequestState value) {
+            RequestState.handle(value, () -> context);
+        } else if (message instanceof SetRate value) {
+            SetRate.handle(value, () -> context);
+        } else if (message instanceof SetRange value) {
+            SetRange.handle(value, () -> context);
+        } else if (message instanceof ClearExcluded value) {
+            ClearExcluded.handle(value, () -> context);
+        } else if (message instanceof ToggleDevice value) {
+            ToggleDevice.handle(value, () -> context);
+        } else if (message instanceof StateMessage value) {
+            StateMessage.handle(value, () -> context);
+        } else if (message instanceof SetBrazierSettings value) {
+            SetBrazierSettings.handle(value, () -> context);
+        } else if (message instanceof SetAcceleratorSettings value) {
+            SetAcceleratorSettings.handle(value, () -> context);
+        } else if (message instanceof SelectFamiliar value) {
+            SelectFamiliar.handle(value, () -> context);
+        }
+    }
+
+    public static void sendToServer(Object message) {
+        PacketDistributor.sendToServer(new LegacyPayload(idOf(message), encodeBytes(message)));
+    }
+
+    public static void sendToPlayer(ServerPlayer player, Object message) {
+        PacketDistributor.sendToPlayer(player,
+                new LegacyPayload(idOf(message), encodeBytes(message)));
+    }
+
+    private static int idOf(Object message) {
+        if (message instanceof SetSettings) return 0;
+        if (message instanceof ToggleEnabled) return 1;
+        if (message instanceof RequestState) return 2;
+        if (message instanceof SetRate) return 3;
+        if (message instanceof SetRange) return 4;
+        if (message instanceof ClearExcluded) return 5;
+        if (message instanceof ToggleDevice) return 6;
+        if (message instanceof StateMessage) return 7;
+        if (message instanceof SetBrazierSettings) return 8;
+        if (message instanceof SetAcceleratorSettings) return 9;
+        if (message instanceof SelectFamiliar) return 10;
+        throw new IllegalArgumentException("Unknown message " + message.getClass());
+    }
+
+    private static byte[] encodeBytes(Object message) {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        if (message instanceof SetSettings value) value.encode(buffer);
+        else if (message instanceof ToggleEnabled value) value.encode(buffer);
+        else if (message instanceof RequestState value) value.encode(buffer);
+        else if (message instanceof SetRate value) value.encode(buffer);
+        else if (message instanceof SetRange value) value.encode(buffer);
+        else if (message instanceof ClearExcluded value) value.encode(buffer);
+        else if (message instanceof ToggleDevice value) value.encode(buffer);
+        else if (message instanceof StateMessage value) value.encode(buffer);
+        else if (message instanceof SetBrazierSettings value) value.encode(buffer);
+        else if (message instanceof SetAcceleratorSettings value) value.encode(buffer);
+        else if (message instanceof SelectFamiliar value) value.encode(buffer);
+        byte[] data = new byte[buffer.readableBytes()];
+        buffer.readBytes(data);
+        return data;
+    }
+
+    private static Object decode(int id, byte[] data) {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(data));
+        return switch (id) {
+            case 0 -> new SetSettings(buffer);
+            case 1 -> new ToggleEnabled(buffer);
+            case 2 -> new RequestState(buffer);
+            case 3 -> new SetRate(buffer);
+            case 4 -> new SetRange(buffer);
+            case 5 -> new ClearExcluded(buffer);
+            case 6 -> new ToggleDevice(buffer);
+            case 7 -> new StateMessage(buffer);
+            case 8 -> new SetBrazierSettings(buffer);
+            case 9 -> new SetAcceleratorSettings(buffer);
+            case 10 -> new SelectFamiliar(buffer);
+            default -> throw new IllegalArgumentException("Unknown message id " + id);
+        };
+    }
+
+    public record LegacyPayload(int id, byte[] data) implements CustomPacketPayload {
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return PAYLOAD_TYPE;
+        }
+    }
+
+    public static final class LegacyContext {
+        private final ServerPlayer sender;
+
+        private LegacyContext(ServerPlayer sender) {
+            this.sender = sender;
+        }
+
+        public ServerPlayer getSender() {
+            return sender;
+        }
+
+        public void setPacketHandled(boolean handled) {
+            // 1.21 payload handlers do not need this flag.
+        }
+    }
     private static SourceWellTile wellAt(ServerPlayer player, BlockPos pos) {
         if (player.distanceToSqr(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D) > 64.0D) {
             return null;
@@ -199,8 +276,8 @@ public final class ModNetwork {
             buffer.writeBoolean(showRange);
         }
 
-        public static void handle(SetSettings message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(SetSettings message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 SourceWellTile well = wellAt(player, message.pos);
@@ -230,8 +307,8 @@ public final class ModNetwork {
             buffer.writeBlockPos(pos);
         }
 
-        public static void handle(ToggleEnabled message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(ToggleEnabled message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 SourceWellTile well = wellAt(player, message.pos);
@@ -262,8 +339,8 @@ public final class ModNetwork {
             buffer.writeBlockPos(pos);
         }
 
-        public static void handle(RequestState message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(RequestState message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 BlockEntity blockEntity = deviceAt(player, message.pos);
@@ -294,8 +371,8 @@ public final class ModNetwork {
             buffer.writeVarInt(rate);
         }
 
-        public static void handle(SetRate message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(SetRate message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 BlockEntity blockEntity = deviceAt(player, message.pos);
@@ -354,8 +431,8 @@ public final class ModNetwork {
             buffer.writeBoolean(showRange);
         }
 
-        public static void handle(SetRange message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(SetRange message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 BlockEntity blockEntity = deviceAt(player, message.pos);
@@ -389,8 +466,8 @@ public final class ModNetwork {
             buffer.writeBlockPos(pos);
         }
 
-        public static void handle(ClearExcluded message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(ClearExcluded message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 BlockEntity blockEntity = deviceAt(player, message.pos);
@@ -420,8 +497,8 @@ public final class ModNetwork {
             buffer.writeBlockPos(pos);
         }
 
-        public static void handle(ToggleDevice message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(ToggleDevice message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null) {
                 BlockEntity blockEntity = deviceAt(player, message.pos);
@@ -504,8 +581,8 @@ public final class ModNetwork {
             return text.length() <= maxLength ? text : text.substring(0, maxLength);
         }
 
-        public static void handle(StateMessage message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(StateMessage message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
                     () -> () -> ClientStateReceiver.receive(message.pos, message.state));
             context.setPacketHandled(true);
@@ -540,8 +617,8 @@ public final class ModNetwork {
             buffer.writeBoolean(freeItems);
         }
 
-        public static void handle(SetBrazierSettings message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(SetBrazierSettings message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null
                     && player.distanceToSqr(message.pos.getX() + 0.5D, message.pos.getY() + 0.5D,
@@ -577,8 +654,8 @@ public final class ModNetwork {
         }
 
         public static void handle(SetAcceleratorSettings message,
-                                  Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+                                  Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player != null
                     && player.distanceToSqr(message.pos.getX() + 0.5D, message.pos.getY() + 0.5D,
@@ -609,8 +686,8 @@ public final class ModNetwork {
             buffer.writeUtf(color, 32);
         }
 
-        public static void handle(SelectFamiliar message, Supplier<NetworkEvent.Context> supplier) {
-            NetworkEvent.Context context = supplier.get();
+        public static void handle(SelectFamiliar message, Supplier<LegacyContext> supplier) {
+            LegacyContext context = supplier.get();
             ServerPlayer player = context.getSender();
             if (player == null) {
                 context.setPacketHandled(true);

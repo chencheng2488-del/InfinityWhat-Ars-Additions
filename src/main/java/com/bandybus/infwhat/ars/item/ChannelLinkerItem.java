@@ -43,7 +43,7 @@ public class ChannelLinkerItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null || !player.isShiftKeyDown()) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         return handle(context.getLevel(), player, stack, context.getClickedPos());
     }
@@ -52,20 +52,20 @@ public class ChannelLinkerItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         return handle(context.getLevel(), player, context.getItemInHand(),
                 context.getClickedPos());
     }
 
     /** Shared with the endpoint block so sneak-right-click works even though vanilla skips useOn. */
-    public static InteractionResult handle(Level level, Player player, ItemStack stack,
+    public static net.minecraft.world.ItemInteractionResult handle(Level level, Player player, ItemStack stack,
                                            BlockPos pos) {
         if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
         if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
         SourceNodeKind kind = SourceNetworkData.kindAt(serverLevel, pos);
@@ -76,14 +76,14 @@ public class ChannelLinkerItem extends Item {
                     serverLevel.getBlockEntity(pos));
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.invalid"), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         BlockEntity blockEntity = serverLevel.getBlockEntity(pos);
         if (blockEntity instanceof AbstractSourceEndpointTile endpoint
                 && endpoint.getOwnerId() != null && !endpoint.isOwnedBy(player.getUUID())) {
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.not_owner"), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
         if (player.isShiftKeyDown()) {
@@ -92,28 +92,28 @@ public class ChannelLinkerItem extends Item {
             tag.putLong(TAG_SOURCE_POS, pos.asLong());
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.selected", label(serverLevel, pos)), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
         CompoundTag tag = stack.getTag();
         if (tag == null || !tag.contains(TAG_SOURCE_POS)) {
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.no_source"), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         String dimension = tag.getString(TAG_SOURCE_DIMENSION);
         if (!dimension.equals(serverLevel.dimension().location().toString())) {
             clearSource(stack);
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.missing"), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         BlockPos source = BlockPos.of(tag.getLong(TAG_SOURCE_POS));
         if (SourceNetworkData.kindAt(serverLevel, source) == null) {
             clearSource(stack);
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.linker.missing"), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
         SourceNetworkData network = SourceNetworkData.get(serverLevel);
@@ -133,7 +133,7 @@ public class ChannelLinkerItem extends Item {
                     excluded ? "message.infwhat_ars.linker.unlinked_auto"
                             : "message.infwhat_ars.linker.unlinked",
                     sourceLabel, targetLabel), true);
-            return InteractionResult.CONSUME;
+            return net.minecraft.world.ItemInteractionResult.CONSUME;
         }
 
         SourceNetworkData.ConnectResult result = network.connect(serverLevel, source, pos);
@@ -162,7 +162,7 @@ public class ChannelLinkerItem extends Item {
                         "message.infwhat_ars.linker.missing"), true);
             }
         }
-        return InteractionResult.CONSUME;
+        return net.minecraft.world.ItemInteractionResult.CONSUME;
     }
 
     @Override

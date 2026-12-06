@@ -10,13 +10,13 @@ import com.bandybus.infwhat.ars.client.screen.BetterRitualBrazierScreen;
 import com.bandybus.infwhat.ars.client.screen.SourceEndpointScreen;
 import com.bandybus.infwhat.ars.client.screen.SourceWellScreen;
 import com.bandybus.infwhat.ars.menu.ModMenus;
-import net.minecraft.client.gui.screens.MenuScreens;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+
 
 /** Client-only registrations: the well renderer and its menu screen. */
 @EventBusSubscriber(modid = InfinityWhatArs.MOD_ID,
@@ -37,12 +37,10 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
-    public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            MenuScreens.register(ModMenus.SOURCE_WELL.get(), SourceWellScreen::new);
-            MenuScreens.register(ModMenus.SOURCE_ENDPOINT.get(), SourceEndpointScreen::new);
-            MenuScreens.register(ModMenus.BETTER_RITUAL_BRAZIER.get(), BetterRitualBrazierScreen::new);
-            MenuScreens.register(ModMenus.ARCANE_ACCELERATOR.get(), ArcaneAcceleratorScreen::new);
-        });
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.SOURCE_WELL.get(), SourceWellScreen::new);
+        event.register(ModMenus.SOURCE_ENDPOINT.get(), SourceEndpointScreen::new);
+        event.register(ModMenus.BETTER_RITUAL_BRAZIER.get(), BetterRitualBrazierScreen::new);
+        event.register(ModMenus.ARCANE_ACCELERATOR.get(), ArcaneAcceleratorScreen::new);
     }
 }

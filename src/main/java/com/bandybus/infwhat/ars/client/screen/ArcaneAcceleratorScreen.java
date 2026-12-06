@@ -228,7 +228,7 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
             multiplier = tile.storedMultiplier();
         }
         multiplierField.setValue(Integer.toString(multiplier));
-        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SetAcceleratorSettings(menu.pos(),
+        ModNetwork.sendToServer(new ModNetwork.SetAcceleratorSettings(menu.pos(),
                 multiplier, enabled));
     }
 }

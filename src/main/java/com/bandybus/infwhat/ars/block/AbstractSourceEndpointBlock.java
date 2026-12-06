@@ -67,7 +67,7 @@ public abstract class AbstractSourceEndpointBlock extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    public net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
         if (held.is(ModItems.CHANNEL_LINKER.get())) {
@@ -75,7 +75,7 @@ public abstract class AbstractSourceEndpointBlock extends BaseEntityBlock {
         }
         if (player.isShiftKeyDown()) {
             toggle(level, pos, player);
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return level.isClientSide ? net.minecraft.world.ItemInteractionResult.SUCCESS : net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             if (level.getBlockEntity(pos) instanceof AbstractSourceEndpointTile endpoint
@@ -87,7 +87,7 @@ public abstract class AbstractSourceEndpointBlock extends BaseEntityBlock {
                 SourceEndpointMenu.open(serverPlayer, pos, kind());
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return level.isClientSide ? net.minecraft.world.ItemInteractionResult.SUCCESS : net.minecraft.world.ItemInteractionResult.CONSUME;
     }
 
     protected void toggle(Level level, BlockPos pos, Player player) {

@@ -172,7 +172,7 @@ public class BetterRitualBrazierTile extends RitualBrazierTile {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt(TAG_MULTIPLIER, speedMultiplier);
         tag.putBoolean(TAG_FREE_SOURCE, freeSource);

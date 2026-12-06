@@ -169,7 +169,7 @@ public class ArcaneAcceleratorTile extends BlockEntity {
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt(TAG_MULTIPLIER, speedMultiplier);
         tag.putBoolean(TAG_ENABLED, enabled);

@@ -215,7 +215,7 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
             multiplier = tile.storedMultiplier();
         }
         multiplierField.setValue(Integer.toString(multiplier));
-        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SetBrazierSettings(menu.pos(), multiplier,
+        ModNetwork.sendToServer(new ModNetwork.SetBrazierSettings(menu.pos(), multiplier,
                 freeSource, freeItems));
     }
 }

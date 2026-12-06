@@ -209,7 +209,7 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
             offsetZField.setFocused(false);
 
             if (x >= 162 && x < 210 && y >= 6 && y < 20) {
-                ModNetwork.CHANNEL.sendToServer(new ModNetwork.ToggleEnabled(menu.pos()));
+                ModNetwork.sendToServer(new ModNetwork.ToggleEnabled(menu.pos()));
                 return true;
             }
             if (x >= 162 && x < 210 && y >= 120 && y < 134) {
@@ -242,7 +242,7 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
         int offsetX = parseField(offsetXField, 0, -MAX_OFFSET, MAX_OFFSET);
         int offsetY = parseField(offsetYField, 0, -MAX_OFFSET, MAX_OFFSET);
         int offsetZ = parseField(offsetZField, 0, -MAX_OFFSET, MAX_OFFSET);
-        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SetSettings(menu.pos(), rate,
+        ModNetwork.sendToServer(new ModNetwork.SetSettings(menu.pos(), rate,
                 reachX, reachY, reachZ, offsetX, offsetY, offsetZ, showRange));
     }
 

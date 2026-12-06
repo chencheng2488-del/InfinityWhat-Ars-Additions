@@ -43,7 +43,7 @@ public class ArcaneAcceleratorBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+    public net.minecraft.world.ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
         if (hand == InteractionHand.MAIN_HAND
                 && (player.isShiftKeyDown() || player.getMainHandItem().isEmpty())
@@ -51,7 +51,7 @@ public class ArcaneAcceleratorBlock extends Block implements EntityBlock {
             if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
                 ArcaneAcceleratorMenu.open(serverPlayer, pos);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return level.isClientSide ? net.minecraft.world.ItemInteractionResult.SUCCESS : net.minecraft.world.ItemInteractionResult.CONSUME;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }

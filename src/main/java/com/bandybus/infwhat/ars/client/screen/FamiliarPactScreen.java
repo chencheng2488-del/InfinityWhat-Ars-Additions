@@ -244,7 +244,7 @@ public final class FamiliarPactScreen extends Screen {
             return;
         }
         ResourceLocation id = this.entries.get(this.selected).holder.getRegistryName();
-        ModNetwork.CHANNEL.sendToServer(new ModNetwork.SelectFamiliar(id, this.selectedColor));
+        ModNetwork.sendToServer(new ModNetwork.SelectFamiliar(id, this.selectedColor));
         this.onClose();
     }
 

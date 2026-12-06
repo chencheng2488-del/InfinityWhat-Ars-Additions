@@ -33,7 +33,7 @@ public class InfinityWhatArs {
         ModBlockEntities.register(modEventBus);
         ModMenus.register(modEventBus);
         com.bandybus.infwhat.ars.loot.UpgradeTemplateLootModifier.register(modEventBus);
-        ModNetwork.register();
+        ModNetwork.register(modEventBus);
         // 魔源网络交给 Topolib：注册节点类型、规则、别名、方块绑定与容器适配器
         TopolibSetup.register();
         ArsAdditionConfig.register(modContainer);
