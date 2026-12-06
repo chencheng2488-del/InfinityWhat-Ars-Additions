@@ -6,7 +6,7 @@ import com.bandybus.topolib.api.NodePos;
 import com.bandybus.topolib.api.TypeId;
 import com.bandybus.topolib.core.Network;
 import com.bandybus.topolib.core.Topology;
-import com.bandybus.topolib.forge.v1_19_2.discovery.NodeBindings;
+import com.bandybus.topolib.forge.v1_18_2.discovery.NodeBindings;
 import com.bandybus.topolib.mc.convert.Converters;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

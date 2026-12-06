@@ -1,7 +1,7 @@
 package com.bandybus.infwhat.ars.client.screen;
 
 import com.bandybus.infwhat.ars.menu.SourceEndpointMenu;
-import com.bandybus.topolib.forge.v1_19_2.client.TopolibEndpointScreen119;
+import com.bandybus.topolib.forge.v1_18_2.client.TopolibEndpointScreen118;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -10,7 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 /**
  * 1.19.2 端点界面适配：1.19.2 的 Topolib 提供独立的
- * {@link TopolibEndpointScreen119}（无 EndpointMenu），这里直接把
+ * {@link TopolibEndpointScreen118}（无 EndpointMenu），这里直接把
  * 方块菜单位置交给该界面；过滤/连接/状态由 Topolib 界面负责。
  */
 public final class SourceEndpointScreen extends AbstractContainerScreen<SourceEndpointMenu> {
@@ -24,12 +24,12 @@ public final class SourceEndpointScreen extends AbstractContainerScreen<SourceEn
 
     @Override
     protected void init() {
-        Minecraft.getInstance().setScreen(new TopolibEndpointScreen119(menu.pos()));
+        Minecraft.getInstance().setScreen(new TopolibEndpointScreen118(menu.pos()));
     }
 
     @Override
     protected void renderBg(PoseStack stack, float partialTick, int mouseX, int mouseY) {
-        // 真正的界面由 TopolibEndpointScreen119 渲染。
+        // 真正的界面由 TopolibEndpointScreen118 渲染。
     }
 
     @Override

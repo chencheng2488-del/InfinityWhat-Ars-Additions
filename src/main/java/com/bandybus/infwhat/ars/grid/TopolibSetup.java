@@ -16,9 +16,9 @@ import com.bandybus.topolib.api.TypeId;
 import com.bandybus.topolib.core.Topology;
 import com.bandybus.topolib.core.TopologySettings;
 
-import com.bandybus.topolib.forge.v1_19_2.TopolibApi;
-import com.bandybus.topolib.forge.v1_19_2.TopolibServer;
-import com.bandybus.topolib.forge.v1_19_2.discovery.NodeBindings;
+import com.bandybus.topolib.forge.v1_18_2.TopolibApi;
+import com.bandybus.topolib.forge.v1_18_2.TopolibServer;
+import com.bandybus.topolib.forge.v1_18_2.discovery.NodeBindings;
 import com.bandybus.topolib.graph.EdgeAttrs;
 import com.bandybus.topolib.mc.convert.Converters;
 import com.bandybus.topolib.mc.world.StorageResolver;

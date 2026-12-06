@@ -55,7 +55,7 @@ tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xmaxerrs'
 
 legacyForge {
     enable {
-        forgeVersion = '1.19.2-43.5.2'
+        forgeVersion = '1.18.2-40.3.12'
     }
 
 
@@ -100,10 +100,10 @@ obfuscation {
 dependencies {
     // Ars Nouveau is required at runtime. Its Maven artifact is already deobfuscated,
     // so it is a compile-only dependency and is never bundled into this add-on.
-    compileOnly "com.hollingsworth.ars_nouveau:ars_nouveau-1.19.2:${ars_version}"
+    compileOnly "com.hollingsworth.ars_nouveau:ars_nouveau-1.18.2:${ars_version}"
     // RitualBrazierTile implements GeckoLib's GeoBlockEntity, so the type has to be on the
     // compile classpath. The jar is already shipped by Ars at runtime and is not bundled.
-    compileOnly 'software.bernie.geckolib:geckolib-forge-1.19:3.1.40'
+    compileOnly 'software.bernie.geckolib:geckolib-forge-1.18:3.0.57'
     compileOnly "top.theillusivec4.curios:curios-forge:${curios_version}"
 
     // Topolib：魔源网络的图/缓冲/结算/扫描/存档全部由它承担。
