@@ -23,6 +23,12 @@ Infinity What 的可选 **Ars Nouveau（新生魔艺）** 联动附属。它把 
 
 > 炮塔核心已移出本附属；荒野护符留给 Infinity What 本体下一版。
 
+## 多版本计划
+
+多版本可行性、优先级和执行步骤见
+**[docs/PORTING_RESEARCH.md](docs/PORTING_RESEARCH.md)**（推荐顺序：1.20.1 NeoForge →
+1.19.2 Forge → 1.21.1 NeoForge → 1.18.2 Forge）。
+
 ## 支持的版本
 
 | 分支 | Minecraft | 加载器 | Ars Nouveau | Infinity What | Topolib | Java |
