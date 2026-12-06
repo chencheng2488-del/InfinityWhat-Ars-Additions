@@ -117,6 +117,11 @@ public final class FamiliarPactScreen extends Screen {
 
             
 
+            InventoryScreen.renderEntityInInventory(
+                    rowX + 22, rowY + ROW_H - 5, 17,
+                    (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H - 5 - mouseY),
+                    entry.entity);
+
             this.font.draw(graphics, entry.holder.getLangName(),
                     rowX + 48, rowY + 6, 0xFFF2E5C8);
             this.font.draw(graphics,
