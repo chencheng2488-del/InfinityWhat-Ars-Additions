@@ -25,7 +25,6 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> SOURCE_WELL = BLOCKS.register("source_well",
             () -> new SourceWellBlock(BlockBehaviour.Properties.of(Material.STONE)
-                    .mapColor(MaterialColor.COLOR_PURPLE)
                     .strength(2.5F, 6.0F)
                     .sound(SoundType.STONE)
                     .lightLevel(state -> state.getValue(SourceWellBlock.ENABLED) ? 15 : 6)
@@ -34,7 +33,6 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> SOURCE_BEACON = BLOCKS.register("source_beacon",
             () -> new SourceBeaconBlock(BlockBehaviour.Properties.of(Material.STONE)
-                    .mapColor(MaterialColor.COLOR_PURPLE)
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.STONE)
                     .lightLevel(state -> state.getValue(AbstractSourceEndpointBlock.ENABLED) ? 10 : 3)
@@ -43,7 +41,6 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> SOURCE_ANCHOR = BLOCKS.register("source_anchor",
             () -> new SourceAnchorBlock(BlockBehaviour.Properties.of(Material.STONE)
-                    .mapColor(MaterialColor.COLOR_PURPLE)
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.STONE)
                     .lightLevel(state -> state.getValue(AbstractSourceEndpointBlock.ENABLED) ? 7 : 2)
@@ -55,7 +52,6 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> ARCANE_ACCELERATOR = BLOCKS.register(
             "arcane_accelerator", () -> new ArcaneAcceleratorBlock(BlockBehaviour.Properties.of(Material.STONE)
-                    .mapColor(MaterialColor.COLOR_PURPLE)
                     .strength(2.5F, 6.0F)
                     .sound(SoundType.STONE)
                     .lightLevel(state -> 7)

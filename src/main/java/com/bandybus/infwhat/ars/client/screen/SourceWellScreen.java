@@ -122,7 +122,7 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
 
     @Override
     protected void renderBg(PoseStack graphics, float partialTick, int mouseX, int mouseY) {
-        blit(graphics, TEXTURE, leftPos, topPos, 0, 0, WIDTH, HEIGHT);
+        fill(graphics, leftPos, topPos, leftPos + WIDTH, topPos + HEIGHT, 0xF0181020);
         drawFieldFrame(graphics, leftPos + 62, topPos + 28, 60, 16);
         drawFieldFrame(graphics, leftPos + 62, topPos + 58, 32, 16);
         drawFieldFrame(graphics, leftPos + 102, topPos + 58, 32, 16);
@@ -140,7 +140,7 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
 
     @Override
     protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
-        font.draw(graphics, title, 10, 8, COLOR_TITLE, false);
+        font.draw(graphics, title, 10, 8, COLOR_TITLE);
 
         SourceWellTile well = well();
         boolean enabled = well != null && well.getBlockState().hasProperty(SourceWellBlock.ENABLED)
@@ -150,23 +150,23 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
                         ? "gui.infwhat_ars.source_well.on" : "gui.infwhat_ars.source_well.off"));
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.rate"),
-                10, 32, COLOR_LABEL, false);
-        font.draw(graphics, "/t", 128, 32, COLOR_HINT, false);
+                10, 32, COLOR_LABEL);
+        font.draw(graphics, "/t", 128, 32, COLOR_HINT);
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.range"),
-                10, 62, COLOR_LABEL, false);
-        font.draw(graphics, "X", 70, 50, COLOR_HINT, false);
-        font.draw(graphics, "Y", 110, 50, COLOR_HINT, false);
-        font.draw(graphics, "Z", 150, 50, COLOR_HINT, false);
+                10, 62, COLOR_LABEL);
+        font.draw(graphics, "X", 70, 50, COLOR_HINT);
+        font.draw(graphics, "Y", 110, 50, COLOR_HINT);
+        font.draw(graphics, "Z", 150, 50, COLOR_HINT);
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.offset"),
-                10, 92, COLOR_LABEL, false);
-        font.draw(graphics, "X", 70, 80, COLOR_HINT, false);
-        font.draw(graphics, "Y", 110, 80, COLOR_HINT, false);
-        font.draw(graphics, "Z", 150, 80, COLOR_HINT, false);
+                10, 92, COLOR_LABEL);
+        font.draw(graphics, "X", 70, 80, COLOR_HINT);
+        font.draw(graphics, "Y", 110, 80, COLOR_HINT);
+        font.draw(graphics, "Z", 150, 80, COLOR_HINT);
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.source_well.show_range"),
-                10, 124, COLOR_LABEL, false);
+                10, 124, COLOR_LABEL);
         drawButton(graphics, 162, 120, 48, 14, showRange,
                 Component.translatable(showRange
                         ? "gui.infwhat_ars.source_well.on" : "gui.infwhat_ars.source_well.off"));
@@ -175,11 +175,11 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
                 Component.translatable("gui.infwhat_ars.source_well.apply"));
 
         Component hint = Component.translatable("gui.infwhat_ars.source_well.hint");
-        font.draw(graphics, hint, 10, 176, COLOR_HINT, false);
+        font.draw(graphics, hint, 10, 176, COLOR_HINT);
         if (well != null) {
             Component buffer = Component.translatable("gui.infwhat_ars.source_well.buffer",
                     well.getSource(), well.getMaxSource());
-            font.draw(graphics, buffer, 10, 188, COLOR_HINT, false);
+            font.draw(graphics, buffer, 10, 188, COLOR_HINT);
         }
     }
 
@@ -192,7 +192,7 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
                 active ? 0xFFDCC545 : 0xFF684B6D);
         int color = active ? 0xFF2B1F3B : 0xFFE8D8FF;
         font.draw(graphics, label, x + width / 2 - font.width(label) / 2,
-                y + (height - 8) / 2, color, false);
+                y + (height - 8) / 2, color);
     }
 
     @Override
@@ -200,13 +200,6 @@ public class SourceWellScreen extends AbstractContainerScreen<SourceWellMenu> {
         int x = (int) mouseX - leftPos;
         int y = (int) mouseY - topPos;
         if (button == 0 && x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT) {
-            rateField.setFocused(false);
-            reachXField.setFocused(false);
-            reachYField.setFocused(false);
-            reachZField.setFocused(false);
-            offsetXField.setFocused(false);
-            offsetYField.setFocused(false);
-            offsetZField.setFocused(false);
 
             if (x >= 162 && x < 210 && y >= 6 && y < 20) {
                 ModNetwork.CHANNEL.sendToServer(new ModNetwork.ToggleEnabled(menu.pos()));

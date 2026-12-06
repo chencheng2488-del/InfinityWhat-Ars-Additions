@@ -41,7 +41,7 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="ars_nouveau"
     mandatory=true
-    versionRange="[4.12,)"
+    versionRange="[3.22,)"
     ordering="AFTER"
     side="BOTH"
 
@@ -53,8 +53,8 @@ description='''${mod_description}'''
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="geckolib"
+    modId="geckolib3"
     mandatory=true
-    versionRange="[4.4.0,)"
+    versionRange="[3.1.0,)"
     ordering="AFTER"
     side="BOTH"

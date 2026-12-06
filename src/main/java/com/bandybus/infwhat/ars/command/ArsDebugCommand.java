@@ -105,6 +105,6 @@ public final class ArsDebugCommand {
     }
 
     private static void line(CommandSourceStack source, String text) {
-        source.sendSuccess(() -> Component.literal("[infwhat_ars] " + text), false);
+        source.sendSuccess(Component.literal("[infwhat_ars] " + text), false);
     }
 }

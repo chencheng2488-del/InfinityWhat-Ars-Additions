@@ -54,7 +54,10 @@ public final class FamiliarPactScreen extends Screen {
         if (Minecraft.getInstance().level == null) {
             return;
         }
-        FamiliarRegistry.getFamiliarHolderMap().values().stream()
+        ForgeRegistries.ITEMS.getValues().stream()
+                .filter(item -> item instanceof FamiliarScript)
+                .map(item -> (AbstractFamiliarHolder) ((FamiliarScript) item).familiar)
+                .filter(holder -> holder != null)
                 .sorted(Comparator.comparing(holder -> holder.getRegistryName().toString()))
                 .forEach(holder -> {
                     try {
@@ -76,25 +79,23 @@ public final class FamiliarPactScreen extends Screen {
     protected void init() {
         this.left = (this.width - PANEL_W) / 2;
         this.top = (this.height - PANEL_H) / 2;
-        this.confirmButton = this.addRenderableWidget(Button.builder(
-                        Component.translatable("gui.infwhat_ars.familiar_pact.confirm"),
-                        button -> confirm())
-                .bounds(this.left + PANEL_W / 2 - 85, this.top + PANEL_H - 30, 80, 20)
-                .build());
-        this.cancelButton = this.addRenderableWidget(Button.builder(
-                        Component.translatable("gui.infwhat_ars.familiar_pact.cancel"),
-                        button -> this.onClose())
-                .bounds(this.left + PANEL_W / 2 + 5, this.top + PANEL_H - 30, 80, 20)
-                .build());
+        this.confirmButton = this.addRenderableWidget(new Button(
+                this.left + PANEL_W / 2 - 85, this.top + PANEL_H - 30, 80, 20,
+                Component.translatable("gui.infwhat_ars.familiar_pact.confirm"),
+                button -> confirm()));
+        this.cancelButton = this.addRenderableWidget(new Button(
+                this.left + PANEL_W / 2 + 5, this.top + PANEL_H - 30, 80, 20,
+                Component.translatable("gui.infwhat_ars.familiar_pact.cancel"),
+                button -> this.onClose()));
     }
 
     @Override
     public void render(PoseStack graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);
         fill(graphics, this.left, this.top, this.left + PANEL_W, this.top + PANEL_H, 0xE0181020);
-        graphics.renderOutline(this.left, this.top, PANEL_W, PANEL_H, 0xFF8A6A3A);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
-        graphics.drawCenteredString(this.font,
+        
+        drawCenteredString(graphics, this.font, this.title, this.width / 2, this.top + 10, 0xFFE8D6B0);
+        drawCenteredString(graphics, this.font,
                 Component.translatable("gui.infwhat_ars.familiar_pact.hint"),
                 this.width / 2, this.top + 24, 0xFF9A8A70);
 
@@ -109,36 +110,33 @@ public final class FamiliarPactScreen extends Screen {
                     && mouseY >= rowY && mouseY < rowY + ROW_H - 2;
             if (index == this.selected) {
                 fill(graphics, rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x803A2A12);
-                graphics.renderOutline(rowX, rowY, rowW, ROW_H - 2, 0xFFD6B05A);
+                
             } else if (hovered) {
                 fill(graphics, rowX, rowY, rowX + rowW, rowY + ROW_H - 2, 0x403A2A12);
             }
 
-            InventoryScreen.renderEntityInInventoryFollowsMouse(graphics,
-                    rowX + 22, rowY + ROW_H - 5, 17,
-                    (float) (rowX + 22 - mouseX), (float) (rowY + ROW_H - 5 - mouseY),
-                    entry.entity);
+            
 
             this.font.draw(graphics, entry.holder.getLangName(),
-                    rowX + 48, rowY + 6, 0xFFF2E5C8, false);
-            graphics.drawString(this.font,
+                    rowX + 48, rowY + 6, 0xFFF2E5C8);
+            this.font.draw(graphics,
                     Component.literal(entry.holder.getRegistryName().toString())
                             .withStyle(ChatFormatting.GRAY),
-                    rowX + 48, rowY + 18, 0xFF8A7A64, false);
+                    rowX + 48, rowY + 18, 0xFF8A7A64);
 
             if (isUnlocked(entry.holder)) {
-                graphics.drawString(this.font,
+                this.font.draw(graphics,
                         Component.translatable("gui.infwhat_ars.familiar_pact.owned")
                                 .withStyle(ChatFormatting.GREEN),
-                        rowX + rowW - 50, rowY + 12, 0xFF7FD08A, false);
+                        rowX + rowW - 50, rowY + 12, 0xFF7FD08A);
             }
         }
 
         if (this.entries.size() > VISIBLE_ROWS) {
-            graphics.drawString(this.font,
+            this.font.draw(graphics,
                     Component.translatable("gui.infwhat_ars.familiar_pact.scroll",
                             this.scroll + 1, Math.max(1, this.entries.size() - VISIBLE_ROWS + 1)),
-                    this.left + PANEL_W - 74, this.top + 8, 0xFF9A8A70, false);
+                    this.left + PANEL_W - 74, this.top + 8, 0xFF9A8A70);
         }
         renderColors(graphics, mouseX, mouseY);
         this.confirmButton.active = this.selected >= 0;
@@ -199,14 +197,14 @@ public final class FamiliarPactScreen extends Screen {
         Entry entry = this.entries.get(this.selected);
         List<String> colors = FamiliarPactColors.colorsFor(entry.holder.getRegistryName());
         if (colors.isEmpty()) {
-            graphics.drawString(this.font,
+            this.font.draw(graphics,
                     Component.translatable("gui.infwhat_ars.familiar_pact.no_colors"),
-                    this.left + 12, this.top + COLOR_Y + 2, 0xFF8A7A64, false);
+                    this.left + 12, this.top + COLOR_Y + 2, 0xFF8A7A64);
             return;
         }
-        graphics.drawString(this.font,
+        this.font.draw(graphics,
                 Component.translatable("gui.infwhat_ars.familiar_pact.color"),
-                this.left + 12, this.top + COLOR_Y + 2, 0xFFE8D6B0, false);
+                this.left + 12, this.top + COLOR_Y + 2, 0xFFE8D6B0);
         for (int i = 0; i < colors.size(); i++) {
             String color = colors.get(i);
             int x = this.left + 60 + i * 14;
@@ -214,9 +212,9 @@ public final class FamiliarPactScreen extends Screen {
             fill(graphics, x, y, x + 11, y + 11, 0xFF201810);
             fill(graphics, x + 1, y + 1, x + 10, y + 10, FamiliarPactColors.swatchColor(color));
             if (color.equals(this.selectedColor)) {
-                graphics.renderOutline(x - 1, y - 1, 13, 13, 0xFFFFFFFF);
+                
             } else if (mouseX >= x && mouseX < x + 11 && mouseY >= y && mouseY < y + 11) {
-                graphics.renderOutline(x - 1, y - 1, 13, 13, 0xFFD6B05A);
+                
             }
         }
     }

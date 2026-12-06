@@ -1,7 +1,8 @@
 package com.bandybus.infwhat.ars.item;
 
 import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
-import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
+import com.hollingsworth.arsnouveau.common.items.Glyph;
+import net.minecraftforge.registries.ForgeRegistries;
 import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
 import com.hollingsworth.arsnouveau.common.capability.IPlayerCap;
 import com.hollingsworth.arsnouveau.common.capability.CapabilityRegistry;
@@ -51,8 +52,10 @@ public class OmniscientSpellbookItem extends Item {
             return InteractionResultHolder.fail(stack);
         }
 
-        List<AbstractSpellPart> available = GlyphRegistry.getSpellpartMap().values().stream()
-                .filter(part -> !part.defaultedStarterGlyph())
+        List<AbstractSpellPart> available = ForgeRegistries.ITEMS.getValues().stream()
+                .filter(item -> item instanceof Glyph)
+                .map(item -> ((Glyph) item).spellPart)
+                .filter(part -> part != null && !part.defaultedStarterGlyph())
                 .filter(AbstractSpellPart::shouldShowInSpellBook)
                 .toList();
         Set<AbstractSpellPart> unlocked = new HashSet<>(cap.getKnownGlyphs());

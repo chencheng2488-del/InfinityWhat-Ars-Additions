@@ -135,24 +135,24 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
 
     @Override
     protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
-        font.draw(graphics, title, 10, 8, COLOR_TITLE, false);
+        font.draw(graphics, title, 10, 8, COLOR_TITLE);
         ArcaneAcceleratorTile tile = accelerator();
         boolean operational = tile != null && tile.displayEnabled();
         int max = tile == null ? 1 : tile.maxMultiplier();
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.speed"),
-                10, 32, COLOR_LABEL, false);
-        font.draw(graphics, "x", 124, 32, COLOR_HINT, false);
-        font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT, false);
+                10, 32, COLOR_LABEL);
+        font.draw(graphics, "x", 124, 32, COLOR_HINT);
+        font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT);
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.enabled"),
-                10, 58, COLOR_LABEL, false);
+                10, 58, COLOR_LABEL);
         drawButton(graphics, 162, 54, 44, 14, enabled && operational, !operational,
                 Component.translatable(enabled && operational
                         ? "gui.infwhat_ars.on" : "gui.infwhat_ars.off"));
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.targets",
-                targets), 10, 84, COLOR_LABEL, false);
+                targets), 10, 84, COLOR_LABEL);
 
         drawButton(graphics, 70, 104, 80, 18, operational, !operational,
                 Component.translatable("gui.infwhat_ars.apply"));
@@ -162,13 +162,13 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
         }
         if (!operational) {
             font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.disabled"),
-                    10, 130, 0xFFFF5555, false);
+                    10, 130, 0xFFFF5555);
         } else {
             font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.status",
-                    tile.storedMultiplier()), 10, 130, COLOR_LABEL, false);
+                    tile.storedMultiplier()), 10, 130, COLOR_LABEL);
         }
         font.draw(graphics, Component.translatable("gui.infwhat_ars.accelerator.hint"),
-                10, 144, COLOR_HINT, false);
+                10, 144, COLOR_HINT);
     }
 
     private void drawButton(PoseStack graphics, int x, int y, int width, int height,
@@ -180,7 +180,7 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
                 locked ? 0xFF4B3B5D : active ? 0xFFDCC545 : 0xFF684B6D);
         int color = locked ? 0xFF8E7FAF : active ? 0xFF2B1F3B : 0xFFE8D8FF;
         font.draw(graphics, label, x + width / 2 - font.width(label) / 2,
-                y + (height - 8) / 2, color, false);
+                y + (height - 8) / 2, color);
     }
 
     @Override
@@ -188,7 +188,7 @@ public class ArcaneAcceleratorScreen extends AbstractContainerScreen<ArcaneAccel
         int x = (int) mouseX - leftPos;
         int y = (int) mouseY - topPos;
         if (button == 0 && x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT) {
-            multiplierField.setFocused(false);
+            setFocused(null);
             ArcaneAcceleratorTile tile = accelerator();
             if (tile == null) {
                 return super.mouseClicked(mouseX, mouseY, button);

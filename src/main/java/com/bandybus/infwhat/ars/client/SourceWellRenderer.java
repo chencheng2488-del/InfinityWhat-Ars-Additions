@@ -68,7 +68,7 @@ public class SourceWellRenderer implements BlockEntityRenderer<SourceWellTile> {
         PoseStack.Pose pose = poseStack.last();
         for (Direction direction : Direction.values()) {
             for (BakedQuad quad : model.getQuads(state, direction, random)) {
-                if (!quad.getSprite().contents().name().equals(SOURCE_TEXTURE)) {
+                if (!quad.getSprite().getName().equals(SOURCE_TEXTURE)) {
                     continue;
                 }
                 consumer.putBulkData(pose, quad, 1.0F, 1.0F, 1.0F, 1.0F,

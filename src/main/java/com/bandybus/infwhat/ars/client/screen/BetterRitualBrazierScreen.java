@@ -98,7 +98,7 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
 
     @Override
     protected void renderLabels(PoseStack graphics, int mouseX, int mouseY) {
-        font.draw(graphics, title, 10, 8, COLOR_TITLE, false);
+        font.draw(graphics, title, 10, 8, COLOR_TITLE);
 
         BetterRitualBrazierTile tile = brazier();
         boolean enabled = tile != null && tile.displayEnabled();
@@ -107,12 +107,12 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
         int max = tile == null ? 1 : tile.maxMultiplier();
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.speed"),
-                10, 32, COLOR_LABEL, false);
-        font.draw(graphics, "x", 124, 32, COLOR_HINT, false);
-        font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT, false);
+                10, 32, COLOR_LABEL);
+        font.draw(graphics, "x", 124, 32, COLOR_HINT);
+        font.draw(graphics, "/ " + max, 134, 32, COLOR_HINT);
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_source"),
-                10, 58, COLOR_LABEL, false);
+                10, 58, COLOR_LABEL);
         drawButton(graphics, 162, 54, 44, 14, freeSource && freeSourceAllowed,
                 !freeSourceAllowed || !enabled,
                 Component.translatable(freeSource && freeSourceAllowed
@@ -120,14 +120,14 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
                         : "gui.infwhat_ars.source_well.off"));
 
         font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_items"),
-                10, 82, COLOR_LABEL, false);
+                10, 82, COLOR_LABEL);
         drawButton(graphics, 162, 78, 44, 14, freeItems && freeItemsAllowed,
                 !freeItemsAllowed || !enabled,
                 Component.translatable(freeItems && freeItemsAllowed
                         ? "gui.infwhat_ars.source_well.on"
                         : "gui.infwhat_ars.source_well.off"));
         font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.free_items.hint"),
-                10, 96, COLOR_HINT, false);
+                10, 96, COLOR_HINT);
 
         drawButton(graphics, 70, 112, 80, 18, enabled, !enabled,
                 Component.translatable("gui.infwhat_ars.brazier.apply"));
@@ -136,20 +136,20 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
         font.draw(graphics, ritualName == null
                         ? Component.translatable("gui.infwhat_ars.brazier.no_ritual")
                         : Component.translatable("gui.infwhat_ars.brazier.ritual", ritualName),
-                10, 134, COLOR_HINT, false);
+                10, 134, COLOR_HINT);
 
         if (tile == null) {
             return;
         }
         if (!enabled) {
             font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.disabled"),
-                    10, 146, 0xFFFF5555, false);
+                    10, 146, 0xFFFF5555);
         } else {
             font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.status",
-                    tile.storedMultiplier(), max), 10, 146, COLOR_LABEL, false);
+                    tile.storedMultiplier(), max), 10, 146, COLOR_LABEL);
         }
         font.draw(graphics, Component.translatable("gui.infwhat_ars.brazier.warning"),
-                10, 158, COLOR_HINT, false);
+                10, 158, COLOR_HINT);
     }
 
     private void drawButton(PoseStack graphics, int x, int y, int width, int height,
@@ -161,7 +161,7 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
                 locked ? 0xFF4B3B5D : active ? 0xFFDCC545 : 0xFF684B6D);
         int color = locked ? 0xFF8E7FAF : active ? 0xFF2B1F3B : 0xFFE8D8FF;
         font.draw(graphics, label, x + width / 2 - font.width(label) / 2,
-                y + (height - 8) / 2, color, false);
+                y + (height - 8) / 2, color);
     }
 
     @Override
@@ -169,7 +169,7 @@ public class BetterRitualBrazierScreen extends AbstractContainerScreen<BetterRit
         int x = (int) mouseX - leftPos;
         int y = (int) mouseY - topPos;
         if (button == 0 && x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT) {
-            multiplierField.setFocused(false);
+            setFocused(null);
             BetterRitualBrazierTile tile = brazier();
             if (tile == null) {
                 return super.mouseClicked(mouseX, mouseY, button);

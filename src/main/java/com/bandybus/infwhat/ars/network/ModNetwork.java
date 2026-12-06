@@ -15,7 +15,8 @@ import com.bandybus.infwhat.ars.item.ModItems;
 import com.hollingsworth.arsnouveau.api.event.FamiliarSummonEvent;
 import com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder;
 import com.hollingsworth.arsnouveau.api.familiar.IFamiliar;
-import com.hollingsworth.arsnouveau.api.registry.FamiliarRegistry;
+import com.hollingsworth.arsnouveau.common.items.FamiliarScript;
+import net.minecraftforge.registries.ForgeRegistries;
 import com.hollingsworth.arsnouveau.client.particle.ParticleUtil;
 import com.hollingsworth.arsnouveau.common.capability.FamiliarData;
 import com.hollingsworth.arsnouveau.common.capability.IPlayerCap;
@@ -143,7 +144,7 @@ public final class ModNetwork {
     }
 
     private static void sendState(ServerPlayer player, BlockPos pos, SourceDeviceHost host) {
-        if (player.getLevel() instanceof ServerLevel level) {
+        if ((Object) player.getLevel() instanceof ServerLevel level) {
             CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
                     new StateMessage(pos, host.createState(level)));
         }
@@ -622,7 +623,12 @@ public final class ModNetwork {
                 context.setPacketHandled(true);
                 return;
             }
-            AbstractFamiliarHolder holder = FamiliarRegistry.getFamiliarHolderMap().get(message.familiarId);
+            AbstractFamiliarHolder holder = ForgeRegistries.ITEMS.getValues().stream()
+                    .filter(item -> item instanceof FamiliarScript)
+                    .map(item -> (AbstractFamiliarHolder) ((FamiliarScript) item).familiar)
+                    .filter(candidate -> candidate != null
+                            && candidate.getRegistryName().toString().equals(message.familiarId))
+                    .findFirst().orElse(null);
             if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)
                     || !FamiliarPactColors.allows(message.familiarId, message.color)) {
                 player.displayClientMessage(
