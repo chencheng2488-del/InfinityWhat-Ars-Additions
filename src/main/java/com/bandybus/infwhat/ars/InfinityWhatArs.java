@@ -7,9 +7,9 @@ import com.bandybus.infwhat.ars.config.ArsAdditionConfig;
 import com.bandybus.infwhat.ars.item.ModItems;
 import com.bandybus.infwhat.ars.menu.ModMenus;
 import com.bandybus.infwhat.ars.network.ModNetwork;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,12 +36,12 @@ public class InfinityWhatArs {
         // 魔源网络交给 Topolib：注册节点类型、规则、别名、方块绑定与容器适配器
         TopolibSetup.register();
         ArsAdditionConfig.register(context);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                (net.minecraftforge.event.RegisterCommandsEvent event) ->
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.event.RegisterCommandsEvent event) ->
                         com.bandybus.infwhat.ars.command.ArsDebugCommand.register(event.getDispatcher()));
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 com.bandybus.infwhat.ars.grid.TopolibEventAudit::onServerStarted);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 com.bandybus.infwhat.ars.grid.TopolibEventAudit::onServerStopping);
         LOGGER.info("Infinity What: Ars Nouveau Additions loaded");
     }

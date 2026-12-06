@@ -33,14 +33,14 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.fml.DistExecutor;
+import net.neoforged.neoforge.network.NetworkDirection;
+import net.neoforged.neoforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.NetworkRegistry;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.simple.SimpleChannel;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -666,7 +666,7 @@ public final class ModNetwork {
             entity.setPos(player.getX(), player.getY(), player.getZ());
 
             FamiliarSummonEvent summonEvent = new FamiliarSummonEvent(entity, player);
-            MinecraftForge.EVENT_BUS.post(summonEvent);
+            NeoForge.EVENT_BUS.post(summonEvent);
             if (summonEvent.isCanceled()) {
                 player.displayClientMessage(
                         Component.translatable("message.infwhat_ars.familiar_pact.summon_failed"), true);

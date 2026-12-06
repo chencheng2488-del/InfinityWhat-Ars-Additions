@@ -6,8 +6,8 @@ import com.bandybus.topolib.api.NetworkChangedEvent;
 import com.bandybus.topolib.api.SettlementEvent;
 import com.bandybus.topolib.core.Topology;
 import net.minecraft.server.MinecraftServer;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.atomic.AtomicLong;
