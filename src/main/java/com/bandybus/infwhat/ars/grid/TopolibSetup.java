@@ -15,7 +15,7 @@ import com.bandybus.topolib.api.ResourceStorage;
 import com.bandybus.topolib.api.TypeId;
 import com.bandybus.topolib.core.Topology;
 import com.bandybus.topolib.core.TopologySettings;
-import com.bandybus.topolib.forge.v1_19_2.NodeRegistration;
+
 import com.bandybus.topolib.forge.v1_19_2.TopolibApi;
 import com.bandybus.topolib.forge.v1_19_2.TopolibServer;
 import com.bandybus.topolib.forge.v1_19_2.discovery.NodeBindings;
@@ -58,61 +58,57 @@ public final class TopolibSetup {
         }
         registered = true;
 
-        // 容器（井、罐、池）：被动存储，能被信标拉、被锚点推。
-        NodeRegistration.of(STORAGE)
+        // 1.19.2 没有 NodeRegistration DSL：用 NodeType.builder + NodeBindings 直接注册。
+        TopolibApi.registerNodeType(NodeType.builder(STORAGE, LocalizedText.literal("魔源容器"))
                 .alias("魔源容器")
                 .rule(NodeRules.STORAGE)
-                .linkRule(LinkRule.outbound(BEACON), LinkRule.inbound(ANCHOR))
-                .bindResolver((level, pos) -> level.isLoaded(pos)
-                        && SourceTileHelper.find(level, pos, null) != null
-                        ? STORAGE : null)
-                .register();
+                .linkRule(LinkRule.outbound(BEACON))
+                .linkRule(LinkRule.inbound(ANCHOR))
+                .build());
+        NodeBindings.bindResolver((level, pos) -> level.isLoaded(pos)
+                && SourceTileHelper.find(level, pos, null) != null ? STORAGE : null);
 
-        // 信标：从相连容器拉进网络缓冲（旧实现里它自己 tick 做这件事）。
-        NodeRegistration.of(BEACON)
+        TopolibApi.registerNodeType(NodeType.builder(BEACON, LocalizedText.literal("魔源信标"))
                 .alias("魔源信标")
-                .rule(NodeRules.SINK_PULL, NodeRules.WIRELESS_TX)
-                .linkRule(LinkRule.inbound(STORAGE), LinkRule.outbound(ANCHOR),
-                        LinkRule.both(BEACON))
-                .settings(NodeSettings.DEFAULT.withRate(1000))
-                .bindBlockEntity(com.bandybus.infwhat.ars.block.entity.SourceBeaconTile.class)
-                .register();
+                .rule(NodeRules.SINK_PULL)
+                .rule(NodeRules.WIRELESS_TX)
+                .linkRule(LinkRule.inbound(STORAGE))
+                .linkRule(LinkRule.outbound(ANCHOR))
+                .linkRule(LinkRule.both(BEACON))
+                .defaultSettings(NodeSettings.DEFAULT.withRate(1000))
+                .build());
+        NodeBindings.bindBlockEntity(com.bandybus.infwhat.ars.block.entity.SourceBeaconTile.class, BEACON);
 
-        // 锚点：从缓冲推给相连容器 + 范围自动发现（旧实现里它自己 tick 做这两件事）。
-        NodeRegistration.of(ANCHOR)
+        TopolibApi.registerNodeType(NodeType.builder(ANCHOR, LocalizedText.literal("魔源锚点"))
                 .alias("魔源锚点")
-                // 锚点是消费端：不允许它自立网络
                 .notCore()
-                .rule(NodeRules.WIRELESS_RX, NodeRules.SOURCE_PUSH, NodeRules.AUTO_SCAN)
-                .linkRule(LinkRule.outbound(STORAGE), LinkRule.inbound(BEACON),
-                        LinkRule.both(ANCHOR))
-                .settings(NodeSettings.DEFAULT.withRate(1000)
+                .rule(NodeRules.WIRELESS_RX)
+                .rule(NodeRules.SOURCE_PUSH)
+                .rule(NodeRules.AUTO_SCAN)
+                .linkRule(LinkRule.outbound(STORAGE))
+                .linkRule(LinkRule.inbound(BEACON))
+                .linkRule(LinkRule.both(ANCHOR))
+                .defaultSettings(NodeSettings.DEFAULT.withRate(1000)
                         .withRange(1, 1, 1).withShowRange(true))
-                .bindBlockEntity(com.bandybus.infwhat.ars.block.entity.SourceAnchorTile.class)
-                .register();
+                .build());
+        NodeBindings.bindBlockEntity(com.bandybus.infwhat.ars.block.entity.SourceAnchorTile.class, ANCHOR);
 
-        // 魔源之泉：网络里的创造/无限源（输出速率受限），对外仍由方块自己扮演 ISourceTile。
-        NodeRegistration.of(WELL)
+        TopolibApi.registerNodeType(NodeType.builder(WELL, LocalizedText.literal("魔源之泉"))
                 .alias("魔源之泉")
                 .rule(NodeRules.CREATIVE)
                 .resource(SOURCE)
                 .linkRule(LinkRule.outbound(BEACON))
-                // 默认速率只是个占位：方块每 tick 会把真实速率同步过来
-                .settings(NodeSettings.DEFAULT.withRate(100))
-                .bindResolver((level, pos) -> level.isLoaded(pos)
-                        && level.getBlockEntity(pos)
-                                instanceof com.bandybus.infwhat.ars.block.entity.SourceWellTile
-                        ? WELL : null)
-                .register();
+                .defaultSettings(NodeSettings.DEFAULT.withRate(100))
+                .build());
+        NodeBindings.bindResolver((level, pos) -> level.isLoaded(pos)
+                && level.getBlockEntity(pos) instanceof com.bandybus.infwhat.ars.block.entity.SourceWellTile
+                ? WELL : null);
 
         TopolibApi.addStorageResolver(new ArsStorageResolver());
-        // 引擎参数由附属给：网络容量、默认速率、上限、默认边损耗都来自 Ars 的配置。
-        TopolibApi.engineSettings(TopolibSetup::engineSettings);
         org.apache.logging.log4j.LogManager.getLogger("TopolibSetup").info(
                 "[topolib] registered {} node types (storage/beacon/anchor/source_well)",
                 TopolibApi.nodeTypes().all().size());
     }
-
     /** 把 Ars 的配置翻译成引擎参数（服务端启动时求值，此时配置已加载）。 */
     private static TopologySettings engineSettings() {
         int lossBasisPoints = Math.max(0, Math.min(100, ArsAdditionConfig.lossPercent())) * 100;
