@@ -42,7 +42,8 @@ public final class ClientGuiSmokeTest {
         }
         if (!opened) {
             opened = true;
-            FamiliarPactScreen.open();
+            FamiliarPactScreen screen = FamiliarPactScreen.open();
+            screen.selectFirstSupported();
             InfinityWhatArs.LOGGER.info("[SELFTEST] gui_open familiar_pact");
             return;
         }

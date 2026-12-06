@@ -15,10 +15,7 @@ import java.util.Map;
 public final class FamiliarPactColors {
 
     private static final Map<ResourceLocation, List<String>> COLORS = Map.of(
-            id("starbuncle"), List.of(
-                    "white", "orange", "magenta", "light_blue", "yellow", "lime",
-                    "pink", "gray", "light_gray", "cyan", "purple", "blue",
-                    "brown", "green", "red", "black"),
+            id("starbuncle"), List.of("orange", "purple", "red", "yellow", "blue", "green"),
             id("bookwyrm"), List.of("purple", "green", "blue", "black", "red", "white"),
             id("drygmy"), List.of("brown", "cyan", "orange"),
             id("wixie"), List.of("white", "green", "blue", "black", "red"),

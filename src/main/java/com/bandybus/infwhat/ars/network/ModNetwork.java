@@ -627,7 +627,7 @@ public final class ModNetwork {
                     .filter(item -> item instanceof FamiliarScript)
                     .map(item -> (AbstractFamiliarHolder) ((FamiliarScript) item).familiar)
                     .filter(candidate -> candidate != null
-                            && candidate.getId().equals(message.familiarId))
+                            && candidate.getId().equals(message.familiarId.getPath().replaceFirst("^familiar_", "")))
                     .findFirst().orElse(null);
             if (holder == null || !ArsAdditionConfig.familiarPactAllowed(message.familiarId)
                     || !FamiliarPactColors.allows(message.familiarId, message.color)) {
@@ -654,7 +654,7 @@ public final class ModNetwork {
                 context.setPacketHandled(true);
                 return;
             }
-            FamiliarData data = cap.getFamiliarData(message.familiarId.toString());
+            FamiliarData data = cap.getFamiliarData(message.familiarId.getPath().replaceFirst("^familiar_", ""));
             if (data == null) {
                 player.displayClientMessage(
                         new net.minecraft.network.chat.TranslatableComponent("message.infwhat_ars.familiar_pact.invalid"), true);

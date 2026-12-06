@@ -45,8 +45,27 @@ public final class FamiliarPactScreen extends Screen {
     private Button confirmButton;
     private Button cancelButton;
 
-    public static void open() {
-        Minecraft.getInstance().setScreen(new FamiliarPactScreen());
+    private static ResourceLocation idOf(com.hollingsworth.arsnouveau.api.familiar.AbstractFamiliarHolder holder) {
+        String raw = holder.getId();
+        if (raw.contains(":")) {
+            return new ResourceLocation(raw);
+        }
+        return new ResourceLocation("ars_nouveau", raw.startsWith("familiar_") ? raw : "familiar_" + raw);
+    }
+
+    public static FamiliarPactScreen open() {
+        FamiliarPactScreen screen = new FamiliarPactScreen();
+        Minecraft.getInstance().setScreen(screen);
+        return screen;
+    }
+
+    public void selectFirstSupported() {
+        for (int i = 0; i < this.entries.size(); i++) {
+            if (!FamiliarPactColors.colorsFor(idOf(this.entries.get(i).holder)).isEmpty()) {
+                select(i);
+                return;
+            }
+        }
     }
 
     private FamiliarPactScreen() {
@@ -166,7 +185,7 @@ public final class FamiliarPactScreen extends Screen {
             }
             if (this.selected >= 0 && this.selected < this.entries.size()) {
                 Entry entry = this.entries.get(this.selected);
-                List<String> colors = FamiliarPactColors.colorsFor(new net.minecraft.resources.ResourceLocation(entry.holder.getId()));
+                List<String> colors = FamiliarPactColors.colorsFor(idOf(entry.holder));
                 for (int i = 0; i < colors.size(); i++) {
                     int x = this.left + 60 + i * 14;
                     int y = this.top + COLOR_Y;
@@ -200,7 +219,7 @@ public final class FamiliarPactScreen extends Screen {
             return;
         }
         Entry entry = this.entries.get(this.selected);
-        List<String> colors = FamiliarPactColors.colorsFor(new net.minecraft.resources.ResourceLocation(entry.holder.getId()));
+        List<String> colors = FamiliarPactColors.colorsFor(idOf(entry.holder));
         if (colors.isEmpty()) {
             this.font.draw(graphics,
                     new net.minecraft.network.chat.TranslatableComponent("gui.infwhat_ars.familiar_pact.no_colors"),
@@ -227,7 +246,7 @@ public final class FamiliarPactScreen extends Screen {
     private void select(int index) {
         this.selected = index;
         Entry entry = this.entries.get(index);
-        List<String> colors = FamiliarPactColors.colorsFor(new net.minecraft.resources.ResourceLocation(entry.holder.getId()));
+        List<String> colors = FamiliarPactColors.colorsFor(idOf(entry.holder));
         this.selectedColor = "";
         if (entry.entity instanceof FamiliarEntity familiar) {
             String current = familiar.getColor();
@@ -247,7 +266,7 @@ public final class FamiliarPactScreen extends Screen {
         if (this.selected < 0 || this.selected >= this.entries.size()) {
             return;
         }
-        ResourceLocation id = new ResourceLocation(this.entries.get(this.selected).holder.getId());
+        ResourceLocation id = idOf(this.entries.get(this.selected).holder);
         ModNetwork.CHANNEL.sendToServer(new ModNetwork.SelectFamiliar(id, this.selectedColor));
         this.onClose();
     }
