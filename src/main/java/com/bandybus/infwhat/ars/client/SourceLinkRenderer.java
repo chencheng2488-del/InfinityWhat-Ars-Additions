@@ -43,7 +43,7 @@ import java.util.Set;
  * outlined so the player can see what will be connected next.
  */
 @EventBusSubscriber(modid = InfinityWhatArs.MOD_ID,
-        bus = EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+        bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
 public final class SourceLinkRenderer {
 
     private static final int CHUNK_RADIUS = 3;

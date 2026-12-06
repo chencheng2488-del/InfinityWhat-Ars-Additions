@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.loot.LootModifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.ForgeRegistries;
-import net.neoforged.neoforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -27,7 +27,7 @@ public class UpgradeTemplateLootModifier extends LootModifier {
     public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> SERIALIZERS =
             DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, InfinityWhatArs.MOD_ID);
 
-    public static final RegistryObject<Codec<UpgradeTemplateLootModifier>> SERIALIZER =
+    public static final DeferredHolder<Codec<UpgradeTemplateLootModifier>, Codec<UpgradeTemplateLootModifier>> SERIALIZER =
             SERIALIZERS.register("upgrade_template", () -> UpgradeTemplateLootModifier.CODEC);
 
     public static final Codec<UpgradeTemplateLootModifier> CODEC = RecordCodecBuilder.create(instance ->
