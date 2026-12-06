@@ -127,7 +127,7 @@ public final class ArsDebugCommand {
                 .orElse(ItemStack.EMPTY);
         line(source, "ring_slot=" + equipped.getItem() + " count=" + equipped.getCount());
 
-        var mana = CapabilityRegistry.getMana(fake).resolve().orElse(null);
+        var mana = CapabilityRegistry.getMana(fake);
         if (mana == null) {
             line(source, "mana_capability=null");
             return 0;

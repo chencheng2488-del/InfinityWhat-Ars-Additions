@@ -221,7 +221,7 @@ public final class ModNetwork {
 
     private static void sendState(ServerPlayer player, BlockPos pos, SourceDeviceHost host) {
         if (player.level() instanceof ServerLevel level) {
-            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+            sendToPlayer(player,
                     new StateMessage(pos, host.createState(level)));
         }
     }
@@ -712,7 +712,7 @@ public final class ModNetwork {
                 context.setPacketHandled(true);
                 return;
             }
-            IPlayerCap cap = CapabilityRegistry.getPlayerDataCap(player).orElse(null);
+            IPlayerCap cap = CapabilityRegistry.getPlayerDataCap(player);
             if (cap == null) {
                 context.setPacketHandled(true);
                 return;

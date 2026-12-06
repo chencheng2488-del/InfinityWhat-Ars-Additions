@@ -44,7 +44,7 @@ public class OmniscientSpellbookItem extends Item {
             return InteractionResultHolder.fail(stack);
         }
 
-        IPlayerCap cap = CapabilityRegistry.getPlayerDataCap(player).orElse(null);
+        IPlayerCap cap = CapabilityRegistry.getPlayerDataCap(player);
         if (cap == null) {
             player.displayClientMessage(Component.translatable(
                     "message.infwhat_ars.spellbook.no_cap"), true);
