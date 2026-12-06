@@ -1,5 +1,10 @@
-# Changelog
+## 1.1.1 — 2026-12-06
 
+### Changed
+
+- 升级到 Topolib `1.0.0`（JitPack tag `v1.0.2`；`topolib-forge-1.20.1`）。
+- `mods.toml` 的 Topolib 依赖下限改为 `[1.0.0,)`。
+- 通过 Topolib 1.0.0 真实生产服务器回归：事件审计 `settlements=837`、`nodes=32`。
 ## 1.1.0 — 2026-11-29
 
 ### Added
